@@ -14,3 +14,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 13,2026-11-22T13:18:32+00:00,SP1~2026-11-22~Getafe~Ath Madrid~d_either,SP1,2026-11-22,Getafe,Ath Madrid,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6962,0.6255656108597285,,miss,2026-11-23T14:44:45+00:00,1.0
 14,2026-11-29T14:40:47+00:00,D1~2026-11-29~Hoffenheim~Augsburg~btts,D1,2026-11-29,Hoffenheim,Augsburg,btts,Obie strzelą (BTTS tak),BTTS,0.6387,0.5917496443812233,,open,,
 15,2026-11-29T14:41:02+00:00,D1~2026-11-29~Dortmund~Leverkusen~btts,D1,2026-11-29,Dortmund,Leverkusen,btts,Obie strzelą (BTTS tak),BTTS,0.6547,0.5917496443812233,,open,,
+16,2026-11-29T14:41:43+00:00,D1~2026-12-04~Bayern Munich~Paderborn~o2.5,D1,2026-12-04,Bayern Munich,Paderborn,o2.5,Over 2.5 goli,Over goli,0.7452,0.6258890469416786,,open,,
