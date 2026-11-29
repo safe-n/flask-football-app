@@ -18,3 +18,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 17,2026-11-29T14:42:19+00:00,I1~2026-11-29~Roma~Monza~y3.5,I1,2026-11-29,Roma,Monza,y3.5,Żółte kartki over 3.5,Kartki,0.6694,0.5181818181818182,,open,,
 18,2026-11-29T14:42:39+00:00,I1~2026-11-29~Como~Juventus~1,I1,2026-11-29,Como,Juventus,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.5067,0.5067,1.91,open,,
 19,2026-11-29T14:43:19+00:00,F1~2026-11-29~Toulouse~Rennes~d_either,F1,2026-11-29,Toulouse,Rennes,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6134,0.5716292134831461,,open,,
+21,2026-11-29T14:45:25+00:00,P1~2026-11-29~Porto~Sp Lisbon~btts,P1,2026-11-29,Porto,Sp Lisbon,btts,Obie strzelą (BTTS tak),BTTS,0.5333,0.48241912798874825,,open,,
