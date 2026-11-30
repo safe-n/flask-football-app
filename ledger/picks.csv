@@ -12,10 +12,10 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 11,2026-11-22T13:18:06+00:00,SP1~2026-11-22~Barcelona~Villarreal~btts,SP1,2026-11-22,Barcelona,Villarreal,btts,Obie strzelą (BTTS tak),BTTS,0.623,0.5542986425339367,,hit,2026-11-23T14:44:45+00:00,1
 12,2026-11-22T13:18:20+00:00,SP1~2026-11-22~Santander~Sociedad~c9.5,SP1,2026-11-22,Santander,Sociedad,c9.5,Rożne over 9.5,Rożne,0.7054,0.4789533560864619,,hit,2026-11-23T16:34:05+00:00,1
 13,2026-11-22T13:18:32+00:00,SP1~2026-11-22~Getafe~Ath Madrid~d_either,SP1,2026-11-22,Getafe,Ath Madrid,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6962,0.6255656108597285,,miss,2026-11-23T14:44:45+00:00,1
-14,2026-11-29T14:40:47+00:00,D1~2026-11-29~Hoffenheim~Augsburg~btts,D1,2026-11-29,Hoffenheim,Augsburg,btts,Obie strzelą (BTTS tak),BTTS,0.6387,0.5917496443812233,,open,,2
-15,2026-11-29T14:41:02+00:00,D1~2026-11-29~Dortmund~Leverkusen~btts,D1,2026-11-29,Dortmund,Leverkusen,btts,Obie strzelą (BTTS tak),BTTS,0.6547,0.5917496443812233,,open,,2
+14,2026-11-29T14:40:47+00:00,D1~2026-11-29~Hoffenheim~Augsburg~btts,D1,2026-11-29,Hoffenheim,Augsburg,btts,Obie strzelą (BTTS tak),BTTS,0.6387,0.5917496443812233,,miss,2026-11-30T15:43:46+00:00,2
+15,2026-11-29T14:41:02+00:00,D1~2026-11-29~Dortmund~Leverkusen~btts,D1,2026-11-29,Dortmund,Leverkusen,btts,Obie strzelą (BTTS tak),BTTS,0.6547,0.5917496443812233,,hit,2026-11-30T15:43:46+00:00,2
 16,2026-11-29T14:41:43+00:00,D1~2026-12-04~Bayern Munich~Paderborn~o2.5,D1,2026-12-04,Bayern Munich,Paderborn,o2.5,Over 2.5 goli,Over goli,0.7452,0.6258890469416786,,open,,2
-17,2026-11-29T14:42:19+00:00,I1~2026-11-29~Roma~Monza~y3.5,I1,2026-11-29,Roma,Monza,y3.5,Żółte kartki over 3.5,Kartki,0.6694,0.5181818181818182,,open,,2
-18,2026-11-29T14:42:39+00:00,I1~2026-11-29~Como~Juventus~1,I1,2026-11-29,Como,Juventus,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.5067,0.5067,1.91,open,,2
-19,2026-11-29T14:43:19+00:00,F1~2026-11-29~Toulouse~Rennes~d_either,F1,2026-11-29,Toulouse,Rennes,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6134,0.5716292134831461,,open,,2
-21,2026-11-29T14:45:25+00:00,P1~2026-11-29~Porto~Sp Lisbon~btts,P1,2026-11-29,Porto,Sp Lisbon,btts,Obie strzelą (BTTS tak),BTTS,0.5333,0.48241912798874825,,open,,2
+17,2026-11-29T14:42:19+00:00,I1~2026-11-29~Roma~Monza~y3.5,I1,2026-11-29,Roma,Monza,y3.5,Żółte kartki over 3.5,Kartki,0.6694,0.5181818181818182,,miss,2026-11-30T15:43:46+00:00,2
+18,2026-11-29T14:42:39+00:00,I1~2026-11-29~Como~Juventus~1,I1,2026-11-29,Como,Juventus,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.5067,0.5067,1.91,hit,2026-11-30T15:43:46+00:00,2
+19,2026-11-29T14:43:19+00:00,F1~2026-11-29~Toulouse~Rennes~d_either,F1,2026-11-29,Toulouse,Rennes,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6134,0.5716292134831461,,miss,2026-11-30T15:43:46+00:00,2
+21,2026-11-29T14:45:25+00:00,P1~2026-11-29~Porto~Sp Lisbon~btts,P1,2026-11-29,Porto,Sp Lisbon,btts,Obie strzelą (BTTS tak),BTTS,0.5333,0.48241912798874825,,miss,2026-11-30T15:43:46+00:00,2
