@@ -19,20 +19,20 @@ Symulacja typów (edge ≥ 3%): zakłady 28, ROI -20.32% _(mała próba = głów
 
 ## E0
 
-Rozliczone prognozy: **54**, oczekujące: **20**
+Rozliczone prognozy: **55**, oczekujące: **20**
 
 Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | rynek_ll | model_na_tych_samych | brier |
 |---|---|---|---|---|---|---|
-| 1X2 | 54 | 1.0312 | 1.0710 | 1.0916 | 1.0725 | – |
-| Over 2.5 | 54 | 0.7016 | 0.7109 | – | – | 0.2542 |
-| BTTS | 54 | 0.7252 | 0.6998 | – | – | 0.2657 |
-| Remis do przerwy | 54 | 0.6508 | 0.6599 | – | – | 0.2292 |
-| Remis HT lub 2H | 54 | 0.6609 | 0.6632 | – | – | 0.2340 |
-| Remis HT lub FT | 54 | 0.6918 | 0.6933 | – | – | 0.2493 |
+| 1X2 | 55 | 1.0361 | 1.0777 | 1.0976 | 1.0777 | – |
+| Over 2.5 | 55 | 0.7010 | 0.7127 | – | – | 0.2539 |
+| BTTS | 55 | 0.7234 | 0.6982 | – | – | 0.2648 |
+| Remis do przerwy | 55 | 0.6494 | 0.6569 | – | – | 0.2285 |
+| Remis HT lub 2H | 55 | 0.6657 | 0.6672 | – | – | 0.2364 |
+| Remis HT lub FT | 55 | 0.6901 | 0.6936 | – | – | 0.2485 |
 
-Symulacja typów (edge ≥ 3%): zakłady 20, ROI 39.1% _(mała próba = głównie szum)_
+Symulacja typów (edge ≥ 3%): zakłady 21, ROI 42.48% _(mała próba = głównie szum)_
 
 ## EL
 
@@ -42,9 +42,9 @@ Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | brier |
 |---|---|---|---|---|
-| 1X2 | 18 | 1.0544 | 1.0705 | – |
-| Over 2.5 | 18 | 0.6662 | 0.6546 | 0.2367 |
-| BTTS | 18 | 0.6601 | 0.6774 | 0.2337 |
+| 1X2 | 18 | 1.0544 | 1.0708 | – |
+| Over 2.5 | 18 | 0.6662 | 0.6515 | 0.2367 |
+| BTTS | 18 | 0.6601 | 0.6747 | 0.2337 |
 
 Symulacja typów (edge ≥ 3%): zakłady 0, ROI 0.0% _(mała próba = głównie szum)_
 
@@ -67,7 +67,7 @@ Symulacja typów (edge ≥ 3%): zakłady 27, ROI -15.3% _(mała próba = główn
 
 ## I1
 
-Rozliczone prognozy: **55**, oczekujące: **18**
+Rozliczone prognozy: **55**, oczekujące: **20**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -84,7 +84,7 @@ Symulacja typów (edge ≥ 3%): zakłady 39, ROI -16.33% _(mała próba = głów
 
 ## N1
 
-Rozliczone prognozy: **41**, oczekujące: **15**
+Rozliczone prognozy: **41**, oczekujące: **16**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -101,7 +101,7 @@ Symulacja typów (edge ≥ 3%): zakłady 27, ROI -13.11% _(mała próba = głów
 
 ## P1
 
-Rozliczone prognozy: **30**, oczekujące: **15**
+Rozliczone prognozy: **30**, oczekujące: **17**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -118,7 +118,7 @@ Symulacja typów (edge ≥ 3%): zakłady 13, ROI 118.62% _(mała próba = głów
 
 ## SP1
 
-Rozliczone prognozy: **47**, oczekujące: **20**
+Rozliczone prognozy: **47**, oczekujące: **21**
 
 Log-loss na żywo (mniej = lepiej):
 
