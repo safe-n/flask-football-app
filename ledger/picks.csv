@@ -22,3 +22,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 22,2026-12-05T10:14:51+00:00,E0~2026-12-05~Chelsea~Liverpool~btts,E0,2026-12-05,Chelsea,Liverpool,btts,Obie strzelą (BTTS tak),BTTS,0.6462,0.5584269662921348,,open,,
 23,2026-12-05T10:14:57+00:00,E0~2026-12-05~Bournemouth~Hull~1,E0,2026-12-05,Bournemouth,Hull,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.6973,0.6973,1.4,open,,
 24,2026-12-05T10:15:06+00:00,E0~2026-12-05~Bournemouth~Hull~y3.5,E0,2026-12-05,Bournemouth,Hull,y3.5,Żółte kartki over 3.5,Kartki,0.7578,0.5752808988764045,,open,,
+25,2026-12-05T10:51:31+00:00,E0~2026-12-05~Leeds~Ipswich~cu9.5,E0,2026-12-05,Leeds,Ipswich,cu9.5,Rożne under 9.5,Rożne,0.5751999999999999,0.4337078651685393,,open,,
