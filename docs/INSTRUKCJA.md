@@ -68,6 +68,8 @@ Dziennik **trafności bez stawek** (pieniądze prowadzisz w „Moich zakładach�
 5. **Zestawienie:** trafione vs oczekiwane (średnia z klikniętych procentów), osobno wg rodzaju typu (faworyt / underdog / remis / over / BTTS / połowy / kartki / rożne)
    i wg przedziału szansy; zysk przy stawce 1 j. tylko dla typów z kursem; Brier; pasek ✓/✗. **🖨 Drukuj / PDF** - wydruk z przeglądarki.
 Do ok. 100 typów różnice ±10 pp to zwykle przypadek. Typy z PC i z Rendera są osobne (jak zakłady).
+**Wydruk kuponu (od 0.10.4):** „🖨 Drukuj” przy szkicu lub przy kuponie otwiera kartkę z typami i procentami; w telefonie wybierz
+„Zapisz jako PDF”, by mieć plik.
 **Pomarańczowa ramka (od 0.10.3)** = odwrócony Over: gdy O2.5, Żółte O3.5 lub Rożne O9.5 wypada wyraźnie poniżej średniej ligi (czerwona ramka)
 i poniżej 50%, kafelek pokazuje Under (np. Żółte U3.5 71% zamiast O3.5 29%), a kliknięcie zapisuje Under.
 

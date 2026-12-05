@@ -40,6 +40,7 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-05 · piłka 0.10.4** (wątek piłki): wydruk pojedynczego kuponu z Moich typów (`/picks/print/<nr|szkic>`, `templates/picks_print.html`).
 - **2026-12-05 · piłka 0.10.3** (wątek piłki): odwrócone kafelki - czerwony Over < 50% pokazany jako Under w pomarańczowej ramce,
   klik zapisuje Under; nowe klucze typów `yu3.5`, `cu9.5` (rozliczane w `fbpred/bets.leg_won`). Plików tenisa nie ruszano.
 - **2026-11-28 · piłka 0.10.2** (wątek piłki): prawdziwa przyczyna „database is locked” na Renderze - piłka pracowała na SQLite w procesie

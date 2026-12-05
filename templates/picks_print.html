@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ c.title }} · {{ c.date }}</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.4 system-ui,sans-serif;color:#111;background:#fff;max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0 0 2px}.m{color:#555;font-size:13px}table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{padding:8px 6px;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}th{font-size:12px;color:#555;font-weight:600}
+td.p{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}td.k{text-align:right;white-space:nowrap}
+.typ{font-weight:700}.sum{display:flex;gap:18px;flex-wrap:wrap;border:2px solid #111;border-radius:8px;padding:10px 12px;margin:10px 0}
+.sum div b{display:block;font-size:20px}.r{font-weight:700;text-align:center;white-space:nowrap}.hit{color:#0b5d2a}.miss{color:#8b1e14}
+.bar{display:flex;gap:10px;margin:14px 0}.bar a,.bar button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #888;background:#f2f2f2;color:#111;text-decoration:none;cursor:pointer}
+.foot{font-size:11px;color:#666;margin-top:14px}
+@media print{.bar{display:none}body{padding:0;max-width:none}@page{margin:14mm}tr{break-inside:avoid}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">🖨 Drukuj / zapisz PDF</button><a href="/picks?league={{ league }}">← Moje typy</a></div>
+<h1>⚽ {{ c.title }}</h1>
+<div class="m">{{ c.date }} · {{ c.legs|length }} typ(ów){% if c.note %} · {{ c.note }}{% endif %}</div>
+{% set has_k = c.legs|selectattr('kurs')|list|length > 0 %}
+{% set done = c.legs|rejectattr('status', 'equalto', 'open')|list|length > 0 %}
+<table><tr><th>#</th><th>Mecz · typ</th><th style="text-align:right">szansa</th>{% if has_k %}<th style="text-align:right">kurs</th>{% endif %}{% if done %}<th>wynik</th>{% endif %}</tr>
+{% for r in c.legs %}<tr><td>{{ loop.index }}</td>
+<td><span class="m">{{ r.date[8:10] }}.{{ r.date[5:7] }} · {{ lname(r.league) }}</span><br>{{ r.home }} – {{ r.away }}<br><span class="typ">{{ r.label }}</span></td>
+<td class="p">{{ '%.0f'|format(100*r.p) }}%</td>
+{% if has_k %}<td class="k">{{ '%.2f'|format(r.kurs) if r.kurs else '–' }}</td>{% endif %}
+{% if done %}<td class="r {{ r.status }}">{{ {'open':'w grze','hit':'✓ wszedł','miss':'✗ nie wszedł','void':'zwrot'}[r.status] }}</td>{% endif %}</tr>{% endfor %}
+</table>
+<div class="sum">
+{% if c.p is not none %}<div>szansa całego kuponu wg modelu<b>{% if c.p >= 0.1 %}{{ '%.0f'|format(100*c.p) }}{% else %}{{ '%.1f'|format(100*c.p) }}{% endif %}%</b></div>
+<div>uczciwy kurs<b>{{ '%.2f'|format(1/c.p) if c.p > 0.001 else '–' }}</b></div>
+{% elif c.same %}<div>szansa całości<b>–</b><span class="m">typy z jednego meczu nie są niezależne</span></div>{% endif %}
+{% if c.odds %}<div>kurs {{ 'AKO' if c.legs|length > 1 else '' }}<b>{{ '%.2f'|format(c.odds) }}</b></div>{% endif %}
+</div>
+<div class="foot">Szanse z modelu statystycznego w chwili wytypowania - nie gwarancja wyniku. Wydruk {{ now }}.</div>
+{% if auto %}<script>window.addEventListener('load',function(){setTimeout(function(){window.print();},300);});</script>{% endif %}
+</body></html>

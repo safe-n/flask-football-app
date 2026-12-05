@@ -610,6 +610,28 @@ def create_app() -> Flask:
                                cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg"), persisted=gh_store.enabled(),
                                lname=lg_cat.name, now=pd.Timestamp.now(tz=config.TZ).strftime("%Y-%m-%d %H:%M"))
 
+    @app.get("/picks/print/<which>")
+    def picks_print(which):
+        """Kartka do druku jednego kuponu (numer albo „szkic”): mecze, typy i szanse wg modelu. Wydruk/PDF z przeglądarki."""
+        conn = db.connect(config.DB_PATH)
+        if which == "szkic":
+            legs = picks_mod._records(picks_mod.draft(conn))
+            live = picks_mod.draft(conn)
+            p_all, odds = picks_mod.joint(live)
+            c = {"title": "Kupon (szkic)", "date": pd.Timestamp.now(tz=config.TZ).strftime("%d.%m.%Y %H:%M"), "legs": legs,
+                 "p": p_all, "odds": odds, "note": "", "status": "open", "same": len(live) > 0 and not picks_mod.independent(live)}
+        else:
+            try:
+                c = next(x for x in picks_mod.coupons(conn) if x["id"] == int(which))
+            except (ValueError, StopIteration):
+                abort(404)
+            c = dict(c, title=f"Kupon nr {c['id']}", same=c["p"] is None and c["n"] > 1,
+                     date=pd.Timestamp(c["created_at"]).tz_convert(config.TZ).strftime("%d.%m.%Y %H:%M"))
+        if not c["legs"]:
+            abort(404, "Kupon jest pusty")
+        return render_template("picks_print.html", c=c, lname=lg_cat.name, league=league_arg(),
+                               now=pd.Timestamp.now(tz=config.TZ).strftime("%d.%m.%Y %H:%M"), auto=request.args.get("auto") == "1")
+
     @app.post("/picks/confirm")
     def picks_confirm():
         try:

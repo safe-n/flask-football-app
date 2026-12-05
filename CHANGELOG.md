@@ -1,3 +1,9 @@
+## 0.10.4 - wydruk kuponu z Moich typów
+- „🖨 Drukuj” przy szkicu i przy każdym zatwierdzonym kuponie: osobna, jasna kartka (`/picks/print/<nr|szkic>`) z meczami, typami
+  i szansą wg modelu, kursami (jeśli wpisane), szansą całego kuponu i uczciwym kursem, kursem AKO, a po meczach także wynikiem ✓/✗.
+  Okno druku otwiera się samo; w telefonie „Zapisz jako PDF” daje plik do wysłania.
+- Testy: `tests/test_v104.py`.
+
 ## 0.10.3 - odwrócone kafelki: mało prawdopodobny Over pokazany jako Under (pomarańczowa ramka)
 - Mecze: gdy kafelek O2.5, Żółte O3.5 albo Rożne O9.5 ma czerwoną ramkę (wyraźnie poniżej średniej ligi) i szansę poniżej 50%,
   pokazuje Under (U2.5 / Żółte U3.5 / Rożne U9.5) z szansą 1 − Over i średnią ligi dla Under, w pomarańczowej ramce.
