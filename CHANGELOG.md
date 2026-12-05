@@ -1,3 +1,11 @@
+## 0.10.3 - odwrócone kafelki: mało prawdopodobny Over pokazany jako Under (pomarańczowa ramka)
+- Mecze: gdy kafelek O2.5, Żółte O3.5 albo Rożne O9.5 ma czerwoną ramkę (wyraźnie poniżej średniej ligi) i szansę poniżej 50%,
+  pokazuje Under (U2.5 / Żółte U3.5 / Rożne U9.5) z szansą 1 − Over i średnią ligi dla Under, w pomarańczowej ramce.
+  Podpowiedź po przytrzymaniu mówi, z czego odwrócono (np. „Odwrócone z Żółte O3.5 29%”). Kliknięcie zapisuje typ Under.
+- Nowe rynki do rozliczania: `yu3.5` (Żółte kartki under), `cu9.5` (Rożne under); `u2.5` bierze kurs bukmachera, gdy jest w bazie.
+- Czerwony Over z szansą ≥ 50% zostaje bez zmian (Under byłby słabszym typem).
+- Testy: `tests/test_v103.py`.
+
 ## 0.10.2 - poprawka: „Serwer właśnie odświeża dane - typ NIE został zapisany” przy każdym kliknięciu na Renderze
 - Przyczyna (logi Rendera + odtworzenie): gunicorn na Renderze wczytuje aplikację w procesie głównym (pid w „[bootstrap] start” = pid mastera),
   a strony obsługuje proces potomny po fork(). Piłka przy wczytaniu wczytywała historię do SQLite i startowała wątek odświeżania -

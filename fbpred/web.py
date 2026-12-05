@@ -196,6 +196,13 @@ def create_app() -> Flask:
             for k, tname in picks_mod.TILE_OF.items():           # kafelki procentowe dostają identyfikator typu (klik = Moje typy)
                 if k in specs and tname in it["tiles"]:
                     it["tiles"][tname].update(leg=lid[k], on=lid[k] in mine)
+            for tname, (ok, uk, ulab, _) in picks_mod.FLIP.items():   # mało prawdopodobny Over -> Under (pomarańczowa ramka)
+                t = it["tiles"].get(tname)
+                if t and ok in specs and uk in specs:
+                    f = picks_mod.flip_tile(t, specs[ok]["p"], specs[ok]["ref"])
+                    if f:
+                        leg = bm.leg_id(league, r["date"], r["home"], r["away"], uk)
+                        it["tiles"][tname] = dict(f, label=ulab, leg=leg, on=leg in mine)
         items.sort(key=lambda it: (it["when"]["day"], it["when"]["sort"]))
         return render_template("index.html", items=items, base=base, margin=margin, league=league, leagues=league_options(), skipped=skipped,
                                title=f"Mecze · {lg_cat.name(league)}")

@@ -35,6 +35,11 @@ KINDS = ["Zwycięzca – faworyt", "Zwycięzca – underdog", "Remis (koniec mec
 TILE_OF = {"o2.5": "over25", "btts": "btts", "d_ht": "draw_ht", "d_2h": "draw_2h", "d_either": "draw_either_half",
            "d_htft": "draw_ht_or_ft", "d_ft": "draw_ft", "y3.5": "yellow35", "c9.5": "corners95"}
 X12 = ("1", "X", "2")
+# Odwrócone kafelki (0.10.3): Over z czerwoną ramką i szansą < 50% pokazujemy jako Under (pomarańczowa ramka).
+# nazwa kafelka -> (klucz Over, klucz Under, etykieta kafelka Under, etykieta typu Under)
+FLIP = {"over25": ("o2.5", "u2.5", "U2.5", "Under 2.5 goli"),
+        "yellow35": ("y3.5", "yu3.5", "Żółte U3.5", "Żółte kartki under 3.5"),
+        "corners95": ("c9.5", "cu9.5", "Rożne U9.5", "Rożne under 9.5")}
 
 
 def ensure(conn: sqlite3.Connection) -> None:
@@ -84,9 +89,9 @@ def kind(key: str, fav: bool | None = None) -> str:
         return "BTTS"
     if key.startswith("d_"):
         return "Remisy w połowach"
-    if _is_line(key, "y"):
+    if _is_line(key, "y") or (key[:2] == "yu" and _is_line(key[1:], "u")):
         return "Kartki"
-    if _is_line(key, "c"):
+    if _is_line(key, "c") or (key[:2] == "cu" and _is_line(key[1:], "u")):
         return "Rożne"
     return "Inne"
 
@@ -107,7 +112,23 @@ def tile_specs(pred: dict, base: dict | None = None) -> dict[str, dict]:
     for k, tname in TILE_OF.items():
         if k in cat:
             out[k] = {"label": cat[k]["label"], "p": cat[k]["p"], "ref": base.get(tname), "rl": "liga", "fav": None}
+    for tname, (ok, uk, _, ulabel) in FLIP.items():       # Under = 1 - Over (ta sama liczba, którą pokazuje odwrócony kafelek)
+        if ok in out:
+            ref = out[ok]["ref"]
+            out[uk] = {"label": ulabel, "p": 1 - out[ok]["p"], "ref": None if ref is None else 1 - ref, "rl": "liga", "fav": None}
     return out
+
+
+def flip_tile(tile: dict, p_over: float, base: float | None) -> dict | None:
+    """Czy kafelek Over odwrócić na Under: czerwona ramka (dn2 = wyraźnie poniżej ligi) i Over < 50%.
+    -> nowy kafelek (wartości dla Under, klasa „flip up1”) albo None."""
+    if tile.get("cls") != "dn2" or p_over is None or p_over >= 0.5:
+        return None
+    t = dict(tile, txt=f"{100 * (1 - p_over):.0f}%", cls="flip up1", flipped_from=f"{tile['label']} {tile['txt']}")
+    if base is not None:
+        dd = round(100 * (p_over - base)) * -1
+        t.update(base_txt=f"liga {100 * (1 - base):.0f}%", short=f"{dd:+d}", d_txt=f"{dd:+d} pp")
+    return t
 
 
 def legs(conn) -> set[str]:

@@ -52,6 +52,10 @@ def leg_won(key: str, r: dict) -> bool | None:
         h1 = ht_h == ht_a
         h2 = (hg - ht_h) == (ag - ht_a)
         return bool({"d_ht": h1, "d_2h": h2, "d_either": h1 or h2, "d_htft": h1 or hg == ag}.get(key))
+    for pre, a, b in (("yu", "h_yellow", "a_yellow"), ("cu", "h_corners", "a_corners")):   # under kartek / rożnych (0.10.3)
+        if key.startswith(pre) and key[2:].replace(".", "", 1).isdigit():
+            x, y = num(a), num(b)
+            return None if x is None or y is None else bool(x + y < float(key[2:]))
     for pre, a, b in (("y", "h_yellow", "a_yellow"), ("c", "h_corners", "a_corners")):
         if key.startswith(pre) and key[1:].replace(".", "", 1).isdigit():
             x, y = num(a), num(b)
