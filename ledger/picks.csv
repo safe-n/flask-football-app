@@ -20,3 +20,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 19,2026-11-29T14:43:19+00:00,F1~2026-11-29~Toulouse~Rennes~d_either,F1,2026-11-29,Toulouse,Rennes,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6134,0.5716292134831461,,miss,2026-11-30T15:43:46+00:00,2.0
 21,2026-11-29T14:45:25+00:00,P1~2026-11-29~Porto~Sp Lisbon~btts,P1,2026-11-29,Porto,Sp Lisbon,btts,Obie strzelą (BTTS tak),BTTS,0.5333,0.48241912798874825,,miss,2026-11-30T15:43:46+00:00,2.0
 22,2026-12-05T10:14:51+00:00,E0~2026-12-05~Chelsea~Liverpool~btts,E0,2026-12-05,Chelsea,Liverpool,btts,Obie strzelą (BTTS tak),BTTS,0.6462,0.5584269662921348,,open,,
+23,2026-12-05T10:14:57+00:00,E0~2026-12-05~Bournemouth~Hull~1,E0,2026-12-05,Bournemouth,Hull,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.6973,0.6973,1.4,open,,
