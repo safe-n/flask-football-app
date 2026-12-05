@@ -24,3 +24,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 24,2026-12-05T10:15:06+00:00,E0~2026-12-05~Bournemouth~Hull~y3.5,E0,2026-12-05,Bournemouth,Hull,y3.5,Żółte kartki over 3.5,Kartki,0.7578,0.5752808988764045,,open,,
 25,2026-12-05T10:51:31+00:00,E0~2026-12-05~Leeds~Ipswich~cu9.5,E0,2026-12-05,Leeds,Ipswich,cu9.5,Rożne under 9.5,Rożne,0.5751999999999999,0.4337078651685393,,open,,
 26,2026-12-05T10:51:40+00:00,E0~2026-12-05~Man United~Coventry~yu3.5,E0,2026-12-05,Man United,Coventry,yu3.5,Żółte kartki under 3.5,Kartki,0.712,0.42471910112359545,,open,,
+27,2026-12-05T10:51:46+00:00,E0~2026-12-05~Aston Villa~Crystal Palace~y3.5,E0,2026-12-05,Aston Villa,Crystal Palace,y3.5,Żółte kartki over 3.5,Kartki,0.696,0.5752808988764045,,open,,
