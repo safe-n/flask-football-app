@@ -1,3 +1,11 @@
+## 0.10.6 - ochrona „Moich typów” po restarcie Rendera
+- Po wdrożeniu baza na Renderze jest pusta, a typy wracały z GitHuba dopiero po pobraniu danych lig (~5 min). Klik kafelka w tym czasie
+  wysłałby na GitHuba listę z 1 typem i nadpisał całą historię. Teraz typy wczytują się na samym początku (kilka sekund), a do tego
+  czasu zapisy typów są zablokowane z komunikatem „Wczytuję Twoje typy z GitHuba…”.
+- Dodatkowo `picks_sync_up` odmawia zapisu, gdy lokalnie jest wyraźnie mniej typów niż na GitHubie (bezpiecznik).
+- Poprawka: dwa równoczesne zapytania tuż po starcie mogły dać błąd 500 („duplicate column name: kickoff”) przy migracji bazy.
+- Testy: `tests/test_v106.py`.
+
 ## 0.10.5 - kursy w zatwierdzonym kuponie
 - Przy każdym zatwierdzonym kuponie „✏️ Uzupełnij kursy” (lub „Popraw kursy”): jedno pole na typ, jeden przycisk „💾 Zapisz kursy”.
   Przecinek lub kropka; puste pole kasuje kurs. Gdy każdy typ ma kurs, kupon liczy się jako AKO (także na wydruku).

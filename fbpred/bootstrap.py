@@ -334,6 +334,7 @@ def _ledger_pull(conn, log) -> None:
         d["trwalosc"] = f"GitHub, gałąź {config.LEDGER_BRANCH}: wczytano {gh_store.sync_down(conn)} prognoz przy starcie"
         d["zaklady"] = f"wczytano {gh_store.bets_sync_down(conn)} zakładów z GitHuba"
         d["typy"] = f"wczytano {gh_store.picks_sync_down(conn)} typów (Moje typy) z GitHuba"
+        PICKS_READY.set()
     except Exception as e:  # noqa: BLE001 - problem z GitHubem nie może zatrzymać aplikacji
         d["trwalosc"] = f"błąd odczytu z GitHuba: {e}"
         log(f"[ledger] {e}")
@@ -398,6 +399,28 @@ def run_once(leagues_: list[str] | None = None, years: int | None = None, log=_l
 
 _bg_pid: int | None = None
 _pid_lock = threading.Lock()
+PICKS_READY = threading.Event()    # „Moje typy” wczytane z GitHuba w tym procesie - dopiero wtedy wolno je zapisywać (0.10.6)
+
+
+def pull_picks(log=_log) -> bool:
+    """Wczytuje „Moje typy” z GitHuba na samym początku pracy procesu (przed historią lig, kilka sekund).
+
+    Na Renderze baza po wdrożeniu jest pusta; wcześniej typy wracały dopiero po pobraniu danych lig (~5 min), a klik kafelka
+    w tym czasie wysłałby do GitHuba listę z 1 typem i nadpisał całą historię. Bez GitHuba (PC) - od razu gotowe."""
+    if not gh_store.enabled():
+        PICKS_READY.set()
+        return True
+    for i in range(3):
+        try:
+            n = gh_store.picks_sync_down(db.connect(config.DB_PATH))
+            DIAG.setdefault("dziennik", {})["typy"] = f"wczytano {n} typów (Moje typy) z GitHuba przy starcie"
+            log(f"[picks] wczytano {n} typów z GitHuba")
+            PICKS_READY.set()
+            return True
+        except Exception as e:  # noqa: BLE001
+            log(f"[picks] odczyt z GitHuba nie powiódł się (próba {i + 1}): {e}")
+            time.sleep(5 * (i + 1))
+    return False                                    # zapisy typów zostają zablokowane - bezpieczniej niż nadpisać kopię
 
 
 def under_preloading_server() -> bool:
@@ -427,6 +450,7 @@ def ensure_background(auto: bool, eager: bool = False) -> bool:
         _bg_pid = pid
 
     def first():
+        pull_picks()
         try:
             load_local()                         # historia z CSV -> SQLite (offline), niezależnie od AUTO_BOOTSTRAP
         except Exception as e:  # noqa: BLE001 - błąd odczytu historii nie może zablokować serwera

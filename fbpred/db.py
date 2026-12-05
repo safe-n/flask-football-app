@@ -50,8 +50,12 @@ def connect(path: str | Path) -> sqlite3.Connection:
         pass
     conn.executescript(SCHEMA)
     if "kickoff" not in {r[1] for r in conn.execute("PRAGMA table_info(matches)")}:
-        conn.execute("ALTER TABLE matches ADD COLUMN kickoff TEXT")      # migracja starszych baz
-        conn.commit()
+        try:
+            conn.execute("ALTER TABLE matches ADD COLUMN kickoff TEXT")  # migracja starszych baz
+            conn.commit()
+        except sqlite3.OperationalError as e:                            # dwa zapytania naraz przy starcie - drugie już ma kolumnę
+            if "duplicate column" not in str(e):
+                raise
     return conn
 
 

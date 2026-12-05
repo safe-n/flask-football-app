@@ -147,6 +147,10 @@ def picks_sync_down(conn) -> int:
     return picks_mod.import_text(conn, pull(PICKS_PATH)[0])
 
 
+def _rows(text: str) -> int:
+    return max(0, len([l for l in text.splitlines() if l.strip()]) - 1)
+
+
 def picks_sync_up(conn) -> str:
     from . import picks as picks_mod
     out = []
@@ -155,6 +159,8 @@ def picks_sync_up(conn) -> str:
         remote, _ = pull(path)
         if remote is None and n == 0:
             continue                                          # nic nie było i nic nie ma - nie twórz pustego pliku
+        if remote and n < _rows(remote) - 5:
+            raise RuntimeError(f"odmowa zapisu {path}: lokalnie {n} wierszy, na GitHubie {_rows(remote)} - wygląda na niewczytaną bazę")
         if (remote or "").strip() == local.strip():
             out.append(f"bez zmian ({n} {label})")
         else:

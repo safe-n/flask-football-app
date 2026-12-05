@@ -40,6 +40,9 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-05 · piłka 0.10.6** (wątek piłki): typy piłki wczytywane z GitHuba na początku startu procesu, zapisy zablokowane do tego czasu,
+  bezpiecznik przed nadpisaniem `ledger/picks.csv` mniejszą listą. **Dla wątku tenisa:** sprawdzić, czy `tennis/picks.csv` ma podobną lukę
+  (tenis wczytuje z GitHuba wcześnie - log „[tnpred] GitHub: odczyt” ~6 s po starcie - więc ryzyko mniejsze, ale bezpiecznika brak).
 - **2026-12-05 · piłka 0.10.5** (wątek piłki): kursy w zatwierdzonym kuponie można uzupełniać do rozliczenia typu
   (formularz zbiorczy `/picks/coupon/<nr>/kursy`). Odejście od wzorca tenisa (tam kurs zatwierdzonego kuponu zablokowany) - na prośbę użytkownika.
 - **2026-12-05 · piłka 0.10.4** (wątek piłki): wydruk pojedynczego kuponu z Moich typów (`/picks/print/<nr|szkic>`, `templates/picks_print.html`).

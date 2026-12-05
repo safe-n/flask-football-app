@@ -519,9 +519,14 @@ def create_app() -> Flask:
     # ---- Moje typy: klikalne kafelki -> szkic kuponu -> kupon zatwierdzony na stałe (wzorzec: tnpred, docs/WZORZEC-MOJE-TYPY.md)
     picks_push_lock = threading.Lock()
 
+    PICKS_WAIT = "Wczytuję Twoje typy z GitHuba po restarcie serwera - spróbuj za kilkanaście sekund."
+
+    def picks_ready() -> bool:
+        return bootstrap.PICKS_READY.is_set() or not gh_store.enabled()
+
     def persist_picks():
         """Wysyła typy i kupony do GitHuba w tle, po kolei (dwa szybkie kliknięcia nie mogą się ścigać)."""
-        if not gh_store.enabled():
+        if not gh_store.enabled() or not picks_ready():
             return
 
         def run():
@@ -535,6 +540,8 @@ def create_app() -> Flask:
     @app.post("/api/picks")
     def api_picks():
         """Przełącz typ z kafelka: dodaj (szansa modelu i odniesienie z chwili kliknięcia, liczone tutaj) albo usuń."""
+        if not picks_ready():
+            return jsonify({"ok": False, "blad": PICKS_WAIT}), 503
         d = request.get_json(silent=True) or request.form
         leg = str(d.get("leg") or "")
         try:
@@ -574,7 +581,7 @@ def create_app() -> Flask:
     @app.get("/picks")
     def picks_page():
         conn = db.connect(config.DB_PATH)
-        if picks_mod.settle_open(conn, picks_mod.db_lookup(conn)):
+        if picks_ready() and picks_mod.settle_open(conn, picks_mod.db_lookup(conn)):
             persist_picks()
         days, only = request.args.get("days") or "all", request.args.get("only") or ""
         df = picks_mod.load(conn)
@@ -607,12 +614,14 @@ def create_app() -> Flask:
         return render_template("picks.html", title="Moje typy", league=league, leagues=league_options(), s=picks_mod.summary(df),
                                filters=filters, days=days, only=only, draft=picks_mod._records(dr), d_p=d_p, d_odds=d_odds,
                                d_same=len(dr) > 0 and not picks_mod.independent(dr), coupons=cps,
-                               cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg"), persisted=gh_store.enabled(),
+                               cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg") or (None if picks_ready() else PICKS_WAIT), persisted=gh_store.enabled(),
                                lname=lg_cat.name, now=pd.Timestamp.now(tz=config.TZ).strftime("%Y-%m-%d %H:%M"))
 
     @app.post("/picks/coupon/<int:coupon_id>/kursy")
     def picks_coupon_odds(coupon_id):
         """Uzupełnienie/poprawa kursów całego kuponu naraz (np. przepisanych z bukmachera)."""
+        if not picks_ready():
+            return redirect(url_for("picks_page", league=league_arg(), msg=PICKS_WAIT))
         conn = db.connect(config.DB_PATH)
         picks_mod.ensure(conn)
         vals = {int(k[5:]): v for k, v in request.form.items() if k.startswith("kurs_") and k[5:].isdigit()}
@@ -646,6 +655,8 @@ def create_app() -> Flask:
 
     @app.post("/picks/confirm")
     def picks_confirm():
+        if not picks_ready():
+            return redirect(url_for("picks_page", league=league_arg(), msg=PICKS_WAIT))
         try:
             msg = f"Kupon nr {picks_mod.confirm(db.connect(config.DB_PATH), request.form.get('note') or '')} zatwierdzony"
         except ValueError as e:
@@ -655,6 +666,8 @@ def create_app() -> Flask:
 
     @app.post("/picks/<int:pick_id>/<action>")
     def picks_action(pick_id, action):
+        if not picks_ready():
+            return redirect(url_for("picks_page", league=league_arg(), msg=PICKS_WAIT))
         conn, msg = db.connect(config.DB_PATH), None
         picks_mod.ensure(conn)
         try:
