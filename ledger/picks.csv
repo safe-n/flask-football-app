@@ -36,3 +36,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 37,2026-12-05T10:57:20+00:00,I1~2026-12-05~Monza~Como~2,I1,2026-12-05,Monza,Como,2,2 – gość wygra,Zwycięzca – faworyt,0.697,0.697,1.4,open,,
 38,2026-12-05T10:57:39+00:00,I1~2026-12-05~Frosinone~Inter~2,I1,2026-12-05,Frosinone,Inter,2,2 – gość wygra,Zwycięzca – faworyt,0.6492,0.6492,1.5,open,,
 39,2026-12-05T10:57:44+00:00,I1~2026-12-05~Frosinone~Inter~c9.5,I1,2026-12-05,Frosinone,Inter,c9.5,Rożne over 9.5,Rożne,0.626,0.4393258426966292,,open,,
+40,2026-12-05T10:57:48+00:00,I1~2026-12-05~Napoli~Lecce~1,I1,2026-12-05,Napoli,Lecce,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7324,0.7324,1.33,open,,
