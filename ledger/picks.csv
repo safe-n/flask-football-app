@@ -29,3 +29,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 29,2026-12-05T10:52:01+00:00,E0~2026-12-05~Brentford~Man City~yu3.5,E0,2026-12-05,Brentford,Man City,yu3.5,Żółte kartki under 3.5,Kartki,0.5196000000000001,0.42471910112359545,,open,,
 30,2026-12-05T10:53:58+00:00,D1~2026-12-05~Augsburg~FC Koln~y3.5,D1,2026-12-05,Augsburg,FC Koln,y3.5,Żółte kartki over 3.5,Kartki,0.6076,0.5197183098591549,,open,,
 31,2026-12-05T10:54:18+00:00,D1~2026-12-05~Union Berlin~Hamburg~cu9.5,D1,2026-12-05,Union Berlin,Hamburg,cu9.5,Rożne under 9.5,Rożne,0.5667,0.4746478873239437,,open,,
+32,2026-12-05T10:54:30+00:00,D1~2026-12-05~RB Leipzig~Mainz~y3.5,D1,2026-12-05,RB Leipzig,Mainz,y3.5,Żółte kartki over 3.5,Kartki,0.6128,0.5197183098591549,,open,,
