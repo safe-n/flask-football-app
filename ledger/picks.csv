@@ -42,3 +42,12 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 43,2026-12-05T10:58:56+00:00,SP1~2026-12-05~Villarreal~Sociedad~y3.5,SP1,2026-12-05,Villarreal,Sociedad,y3.5,Żółte kartki over 3.5,Kartki,0.6988,0.6392896781354052,1.41,open,,3
 44,2026-12-05T10:59:07+00:00,SP1~2026-12-05~Barcelona~Celta~1,SP1,2026-12-05,Barcelona,Celta,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.8706,0.8706,1.2,open,,3
 45,2026-12-05T10:59:11+00:00,SP1~2026-12-05~Barcelona~Celta~o2.5,SP1,2026-12-05,Barcelona,Celta,o2.5,Over 2.5 goli,Over goli,0.671,0.5055432372505543,1.37,open,,3
+46,2026-12-05T15:06:07+00:00,SP1~2026-12-05~Vallecano~Levante~d_either,SP1,2026-12-05,Vallecano,Levante,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6426,,,open,,4
+47,2026-12-05T15:06:07+00:00,F1~2026-12-05~Lille~Auxerre~d_either,F1,2026-12-05,Lille,Auxerre,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6322,,,open,,4
+48,2026-12-05T15:06:07+00:00,F1~2026-12-05~Strasbourg~Lorient~d_either,F1,2026-12-05,Strasbourg,Lorient,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6109,,,open,,4
+49,2026-12-05T15:06:07+00:00,D1~2026-12-05~Union Berlin~Hamburg~d_either,D1,2026-12-05,Union Berlin,Hamburg,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6494,,,open,,4
+50,2026-12-05T15:06:07+00:00,N1~2026-12-05~AZ Alkmaar~PSV Eindhoven~btts,N1,2026-12-05,AZ Alkmaar,PSV Eindhoven,btts,Obie strzelą (BTTS tak),BTTS,0.678,,,open,,4
+51,2026-12-05T15:06:07+00:00,D1~2026-12-05~Freiburg~Hoffenheim~btts,D1,2026-12-05,Freiburg,Hoffenheim,btts,Obie strzelą (BTTS tak),BTTS,0.6408,,,open,,4
+52,2026-12-05T15:06:07+00:00,D1~2026-12-05~Ein Frankfurt~Werder Bremen~btts,D1,2026-12-05,Ein Frankfurt,Werder Bremen,btts,Obie strzelą (BTTS tak),BTTS,0.6365,,,open,,4
+53,2026-12-05T15:06:07+00:00,D1~2026-12-05~Leverkusen~M'gladbach~btts,D1,2026-12-05,Leverkusen,M'gladbach,btts,Obie strzelą (BTTS tak),BTTS,0.6335,,,open,,4
+54,2026-12-05T15:06:07+00:00,N1~2026-12-05~Sparta Rotterdam~Nijmegen~btts,N1,2026-12-05,Sparta Rotterdam,Nijmegen,btts,Obie strzelą (BTTS tak),BTTS,0.6143,,,open,,4
