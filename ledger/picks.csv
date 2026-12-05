@@ -30,3 +30,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 30,2026-12-05T10:53:58+00:00,D1~2026-12-05~Augsburg~FC Koln~y3.5,D1,2026-12-05,Augsburg,FC Koln,y3.5,Żółte kartki over 3.5,Kartki,0.6076,0.5197183098591549,,open,,
 31,2026-12-05T10:54:18+00:00,D1~2026-12-05~Union Berlin~Hamburg~cu9.5,D1,2026-12-05,Union Berlin,Hamburg,cu9.5,Rożne under 9.5,Rożne,0.5667,0.4746478873239437,,open,,
 32,2026-12-05T10:54:30+00:00,D1~2026-12-05~RB Leipzig~Mainz~y3.5,D1,2026-12-05,RB Leipzig,Mainz,y3.5,Żółte kartki over 3.5,Kartki,0.6128,0.5197183098591549,,open,,
+33,2026-12-05T10:55:59+00:00,F1~2026-12-05~Paris FC~Le Mans~cu9.5,F1,2026-12-05,Paris FC,Le Mans,cu9.5,Rożne under 9.5,Rożne,0.6348,0.5430555555555556,,open,,
