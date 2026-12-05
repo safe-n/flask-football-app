@@ -33,4 +33,3 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 33,2026-12-05T10:55:59+00:00,F1~2026-12-05~Paris FC~Le Mans~cu9.5,F1,2026-12-05,Paris FC,Le Mans,cu9.5,Rożne under 9.5,Rożne,0.6348,0.5430555555555556,,open,,
 34,2026-12-05T10:56:15+00:00,F1~2026-12-05~Monaco~Angers~yu3.5,F1,2026-12-05,Monaco,Angers,yu3.5,Żółte kartki under 3.5,Kartki,0.5698,0.4638888888888889,,open,,
 35,2026-12-05T10:56:32+00:00,F1~2026-12-06~Troyes~Lyon~yu3.5,F1,2026-12-06,Troyes,Lyon,yu3.5,Żółte kartki under 3.5,Kartki,0.5527,0.4638888888888889,,open,,
-36,2026-12-05T10:56:37+00:00,F1~2026-12-06~Troyes~Lyon~2,F1,2026-12-06,Troyes,Lyon,2,2 – gość wygra,Zwycięzca – faworyt,0.5042,0.5042,1.9,open,,
