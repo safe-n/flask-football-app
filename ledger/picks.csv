@@ -34,3 +34,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 34,2026-12-05T10:56:15+00:00,F1~2026-12-05~Monaco~Angers~yu3.5,F1,2026-12-05,Monaco,Angers,yu3.5,Żółte kartki under 3.5,Kartki,0.5698,0.4638888888888889,,open,,
 35,2026-12-05T10:56:32+00:00,F1~2026-12-06~Troyes~Lyon~yu3.5,F1,2026-12-06,Troyes,Lyon,yu3.5,Żółte kartki under 3.5,Kartki,0.5527,0.4638888888888889,,open,,
 37,2026-12-05T10:57:20+00:00,I1~2026-12-05~Monza~Como~2,I1,2026-12-05,Monza,Como,2,2 – gość wygra,Zwycięzca – faworyt,0.697,0.697,1.4,open,,
+38,2026-12-05T10:57:39+00:00,I1~2026-12-05~Frosinone~Inter~2,I1,2026-12-05,Frosinone,Inter,2,2 – gość wygra,Zwycięzca – faworyt,0.6492,0.6492,1.5,open,,
