@@ -41,3 +41,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 42,2026-12-05T10:58:34+00:00,SP1~2026-12-05~Santander~La Coruna~c9.5,SP1,2026-12-05,Santander,La Coruna,c9.5,Rożne over 9.5,Rożne,0.8118,0.4827968923418424,,open,,
 43,2026-12-05T10:58:56+00:00,SP1~2026-12-05~Villarreal~Sociedad~y3.5,SP1,2026-12-05,Villarreal,Sociedad,y3.5,Żółte kartki over 3.5,Kartki,0.6988,0.6392896781354052,,open,,
 44,2026-12-05T10:59:07+00:00,SP1~2026-12-05~Barcelona~Celta~1,SP1,2026-12-05,Barcelona,Celta,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.8706,0.8706,1.13,open,,
+45,2026-12-05T10:59:11+00:00,SP1~2026-12-05~Barcelona~Celta~o2.5,SP1,2026-12-05,Barcelona,Celta,o2.5,Over 2.5 goli,Over goli,0.671,0.5055432372505543,1.25,open,,
