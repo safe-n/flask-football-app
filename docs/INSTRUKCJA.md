@@ -62,12 +62,14 @@ Dziennik **trafności bez stawek** (pieniądze prowadzisz w „Moich zakładach�
 1. **Mecze:** kliknij kafelek z procentem (1/X/2, O2.5, BTTS, remisy, Żółte O3.5, Rożne O9.5) - dostaje niebieską ramkę i ✓. Drugie kliknięcie usuwa typ.
 2. **Moje typy → Szkic kuponu:** typy kliknięte od ostatniego zatwierdzenia, przy każdym szansa modelu, odniesienie (rynek dla 1X2, średnia ligi dla reszty) i pole kursu (opcjonalne).
    Pod spodem szansa wszystkich typów naraz i kurs AKO, gdy każdy typ ma kurs. Dwa typy z jednego meczu nie są niezależne - wtedy szansy łącznej nie liczymy.
-3. **✅ Zatwierdź kupon** zamyka szkic **na stałe** (nie usuniesz typu ani nie zmienisz kursu); kolejne kliknięcia tworzą nowy szkic.
+3. **✅ Zatwierdź kupon** zamyka szkic **na stałe** (nie usuniesz typu; kurs uzupełnisz do rozliczenia meczu); kolejne kliknięcia tworzą nowy szkic.
 4. Po meczu typy rozliczają się same: **zielony ✓ = wszedł, czerwony ✗ = nie wszedł**. Remisy w połowach, kartki i rożne czekają, aż źródło poda te dane
    (w Lidze Europy ich nie ma - popraw ręcznie pod „⋯”). Mecz odwołany: „⋯” → zwrot.
 5. **Zestawienie:** trafione vs oczekiwane (średnia z klikniętych procentów), osobno wg rodzaju typu (faworyt / underdog / remis / over / BTTS / połowy / kartki / rożne)
    i wg przedziału szansy; zysk przy stawce 1 j. tylko dla typów z kursem; Brier; pasek ✓/✗. **🖨 Drukuj / PDF** - wydruk z przeglądarki.
 Do ok. 100 typów różnice ±10 pp to zwykle przypadek. Typy z PC i z Rendera są osobne (jak zakłady).
+**Kursy w zatwierdzonym kuponie (od 0.10.5):** „✏️ Uzupełnij kursy” pod kuponem - wpisz kursy od bukmachera i „💾 Zapisz kursy”.
+Działa do rozliczenia typu; potem kurs jest zablokowany.
 **Wydruk kuponu (od 0.10.4):** „🖨 Drukuj” przy szkicu lub przy kuponie otwiera kartkę z typami i procentami; w telefonie wybierz
 „Zapisz jako PDF”, by mieć plik.
 **Pomarańczowa ramka (od 0.10.3)** = odwrócony Over: gdy O2.5, Żółte O3.5 lub Rożne O9.5 wypada wyraźnie poniżej średniej ligi (czerwona ramka)

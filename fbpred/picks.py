@@ -168,10 +168,46 @@ def set_status(conn, pick_id: int, status: str) -> None:
 
 
 def set_kurs(conn, pick_id: int, kurs: float | None) -> None:
-    if _locked(conn, pick_id=pick_id):
-        raise Locked("kupon jest zatwierdzony - kursu nie można już zmienić")
+    """Kurs można wpisać/poprawić także w zatwierdzonym kuponie (0.10.5: przepisywanie kursów od bukmachera),
+    ale tylko dopóki typ jest „w grze” - po rozliczeniu kurs zostaje, żeby zysk i ROI były uczciwe."""
+    r = conn.execute("SELECT coupon, status FROM picks WHERE id=?", (int(pick_id),)).fetchone()
+    if r and r[0] is not None and r[1] != "open":
+        raise Locked("typ jest już rozliczony - kursu nie można zmienić")
     conn.execute("UPDATE picks SET kurs=? WHERE id=?", (kurs if kurs and kurs > 1 else None, int(pick_id)))
     conn.commit()
+
+
+def parse_kurs(txt) -> float | None:
+    """'1,85' / '1.85' / ' 2 ' -> liczba > 1; puste -> None; bzdura -> ValueError."""
+    t = str(txt or "").strip().replace(",", ".")
+    if not t:
+        return None
+    k = float(t)
+    if not 1.0 < k < 1000:
+        raise ValueError(f"kurs {txt} poza zakresem")
+    return k
+
+
+def set_coupon_odds(conn, coupon_id: int, values: dict[int, str]) -> tuple[int, list[str]]:
+    """Zapis wielu kursów kuponu naraz. values: id typu -> tekst z pola. -> (ile zmieniono, problemy)."""
+    rows = conn.execute("SELECT id, kurs, status, home, away FROM picks WHERE coupon=?", (int(coupon_id),)).fetchall()
+    n, bad = 0, []
+    for pid, old, status, home, away in rows:
+        if pid not in values:
+            continue
+        try:
+            k = parse_kurs(values[pid])
+        except ValueError:
+            bad.append(f"{home} – {away}: „{values[pid]}” to nie kurs")
+            continue
+        if (k or None) == (old or None) or (k and old and abs(k - old) < 1e-9):
+            continue
+        if status != "open":
+            bad.append(f"{home} – {away}: już rozliczony, kurs bez zmian")
+            continue
+        set_kurs(conn, pid, k)
+        n += 1
+    return n, bad
 
 
 def draft(conn) -> pd.DataFrame:

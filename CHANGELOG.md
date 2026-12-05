@@ -1,3 +1,10 @@
+## 0.10.5 - kursy w zatwierdzonym kuponie
+- Przy każdym zatwierdzonym kuponie „✏️ Uzupełnij kursy” (lub „Popraw kursy”): jedno pole na typ, jeden przycisk „💾 Zapisz kursy”.
+  Przecinek lub kropka; puste pole kasuje kurs. Gdy każdy typ ma kurs, kupon liczy się jako AKO (także na wydruku).
+- Kurs można zmieniać do chwili rozliczenia typu; po rozliczeniu zostaje zablokowany, żeby zysk i ROI były uczciwe.
+  Usuwanie typów z zatwierdzonego kuponu nadal niemożliwe.
+- Testy: `tests/test_v105.py` (+ dostosowane 2 asercje w `test_v100.py`).
+
 ## 0.10.4 - wydruk kuponu z Moich typów
 - „🖨 Drukuj” przy szkicu i przy każdym zatwierdzonym kuponie: osobna, jasna kartka (`/picks/print/<nr|szkic>`) z meczami, typami
   i szansą wg modelu, kursami (jeśli wpisane), szansą całego kuponu i uczciwym kursem, kursem AKO, a po meczach także wynikiem ✓/✗.

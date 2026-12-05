@@ -72,8 +72,7 @@ class TestPicksModule(unittest.TestCase):
             picks.confirm(conn)                                                            # pusty szkic
         with self.assertRaises(picks.Locked):
             picks.remove(conn, leg=_leg("1"))
-        with self.assertRaises(picks.Locked):
-            picks.set_kurs(conn, 1, 3.0)
+        picks.set_kurs(conn, 1, 1.8)                                                       # 0.10.5: kurs do rozliczenia wolno poprawić
         c = picks.coupons(conn)[0]
         self.assertEqual((c["id"], c["kind"], c["status"], c["n"], c["note"]), (cid, "AKO", "open", 2, "notka"))
         picks.settle_open(conn, lambda *a: RES)
@@ -224,8 +223,9 @@ class TestPicksWeb(unittest.TestCase):
         self.assertEqual(r.status_code, 409)
         self.assertTrue(r.get_json()["on"])
         self.c.post(f"/picks/{pid}/delete?league=E0")
-        self.c.post(f"/picks/{pid}/kurs?league=E0", data={"kurs": "9"})
-        self.assertEqual(self.conn.execute("SELECT kurs, coupon FROM picks WHERE id=?", (pid,)).fetchone(), (1.95, 1))
+        self.c.post(f"/picks/{pid}/kurs?league=E0", data={"kurs": "1,9"})                  # 0.10.5: przed meczem można poprawić
+        self.assertEqual(self.conn.execute("SELECT kurs, coupon FROM picks WHERE id=?", (pid,)).fetchone(), (1.9, 1))
+        self.c.post(f"/picks/{pid}/kurs?league=E0", data={"kurs": "1,95"})
         self.assertEqual(self.c.post(f"/picks/{pid}/bzdura").status_code, 404)
 
         db.upsert_matches(self.conn, [{**m, "status": "FT", **RES}])                        # wynik 2:1 -> O2.5 i „1” wchodzą

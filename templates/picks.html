@@ -16,7 +16,7 @@
 <div class="printonly"><b>Moje typy (piłka nożna)</b> · wydruk {{ now }} · {{ 'ostatnie ' ~ days ~ ' dni' if days != 'all' else 'cały okres' }}{{ ' · ' ~ lname(only) if only else '' }}</div>
 {% if msg %}<div class="card noprint"><b>{{ msg }}</b></div>{% endif %}
 <div class="noprint">
-<p class="m">Kliknij kafelki z procentami w zakładce <a href="/?league={{ league }}">Mecze</a> - trafią do <b>szkicu kuponu</b> poniżej. „Zatwierdź kupon” zapisuje go na stałe (bez usuwania i zmiany kursów), a kolejne kliknięcia tworzą nowy szkic. Kursy są opcjonalne: gdy wpiszesz je przy każdym typie, kupon liczy się jako AKO (albo pojedynczy). Po meczach typy rozliczają się same: <b class="ok">zielony = wszedł</b>, <b class="bad">czerwony = nie wszedł</b>. To dziennik trafności bez stawek - pieniądze prowadzisz w „Moich zakładach”.
+<p class="m">Kliknij kafelki z procentami w zakładce <a href="/?league={{ league }}">Mecze</a> - trafią do <b>szkicu kuponu</b> poniżej. „Zatwierdź kupon” zapisuje go na stałe (bez usuwania typów; kursy możesz uzupełnić do rozliczenia meczu), a kolejne kliknięcia tworzą nowy szkic. Kursy są opcjonalne: gdy wpiszesz je przy każdym typie, kupon liczy się jako AKO (albo pojedynczy). Po meczach typy rozliczają się same: <b class="ok">zielony = wszedł</b>, <b class="bad">czerwony = nie wszedł</b>. To dziennik trafności bez stawek - pieniądze prowadzisz w „Moich zakładach”.
 {% if not persisted %}<span class="warn"> UWAGA: zapis trwały wyłączony (brak GITHUB_TOKEN/GITHUB_REPO) - typy znikną przy restarcie serwisu.</span>{% endif %}</p>
 <p class="tabs">{% for lab, href in filters.days %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% if filters.only|length > 2 %} · {% for lab, href in filters.only %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% endif %}
  · <a href="#" onclick="window.print();return false">🖨 Drukuj / PDF</a></p>
@@ -43,10 +43,17 @@
 <h2>Kupony</h2>
 {% if not coupons %}<div class="card"><p class="m">Brak zatwierdzonych kuponów.</p></div>{% endif %}
 {% for c in coupons %}
-<div class="card cp {{ c.status }}"><div class="hd"><b>Kupon nr {{ c.id }} · {{ c.kind }}{% if c.odds %} {{ '%.2f'|format(c.odds) }}{% endif %}</b> <a class="noprint" href="/picks/print/{{ c.id }}?league={{ league }}&auto=1">🖨 Drukuj</a>
+<div class="card cp {{ c.status }}" id="kupon{{ c.id }}"><div class="hd"><b>Kupon nr {{ c.id }} · {{ c.kind }}{% if c.odds %} {{ '%.2f'|format(c.odds) }}{% endif %}</b> <a class="noprint" href="/picks/print/{{ c.id }}?league={{ league }}&auto=1">🖨 Drukuj</a>
 <span><span class="st {{ c.status }}">{{ {'open':'w grze','won':'wszedł','lost':'nie wszedł','void':'zwrot'}[c.status] }}</span>{% if c.profit is not none %} <span class="{{ 'pos' if c.profit > 0 else 'neg' }}">{{ '%+.2f'|format(c.profit) }} j.</span>{% endif %}</span></div>
 <div class="m">{{ c.date }} · {{ c.n }} typ(ów){% if c.p is not none %} · szansa całości wg modelu {{ pc1(c.p) }}{% else %} · typy z jednego meczu (bez szansy łącznej){% endif %}{% if c.note %} · {{ c.note }}{% endif %}</div>
-<table class="pt">{% for r in c.legs %}{{ legrow(r, False) }}{% endfor %}</table></div>
+<table class="pt">{% for r in c.legs %}{{ legrow(r, False) }}{% endfor %}</table>
+{% set open_legs = c.legs|selectattr('status', 'equalto', 'open')|list %}
+{% if open_legs %}<details class="noprint kf"{% if c.legs|rejectattr('kurs')|list and c.status == 'open' %} open{% endif %}><summary><b>✏️ {{ 'Uzupełnij' if c.legs|rejectattr('kurs')|list else 'Popraw' }} kursy</b> <span class="m">(np. przepisane z bukmachera; do rozliczenia typu)</span></summary>
+<form method="post" action="/picks/coupon/{{ c.id }}/kursy?league={{ league }}">
+<table class="pt">{% for r in open_legs %}<tr><td class="l"><small class="m">{{ loop.index }}.</small> {{ r.home }} – {{ r.away }}<br><b>{{ r.label }}</b> <small class="m">{{ '%.0f'|format(100*r.p) }}%</small></td>
+<td class="c"><input name="kurs_{{ r.id }}" inputmode="decimal" autocomplete="off" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs" style="width:72px;font-size:16px;padding:6px"></td></tr>{% endfor %}</table>
+<button class="add" style="padding:8px 14px;margin-top:6px">💾 Zapisz kursy</button></form></details>{% endif %}
+</div>
 {% endfor %}
 
 {% if s.all %}

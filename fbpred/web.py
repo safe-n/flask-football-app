@@ -610,6 +610,18 @@ def create_app() -> Flask:
                                cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg"), persisted=gh_store.enabled(),
                                lname=lg_cat.name, now=pd.Timestamp.now(tz=config.TZ).strftime("%Y-%m-%d %H:%M"))
 
+    @app.post("/picks/coupon/<int:coupon_id>/kursy")
+    def picks_coupon_odds(coupon_id):
+        """Uzupełnienie/poprawa kursów całego kuponu naraz (np. przepisanych z bukmachera)."""
+        conn = db.connect(config.DB_PATH)
+        picks_mod.ensure(conn)
+        vals = {int(k[5:]): v for k, v in request.form.items() if k.startswith("kurs_") and k[5:].isdigit()}
+        n, bad = picks_mod.set_coupon_odds(conn, coupon_id, vals)
+        if n:
+            persist_picks()
+        msg = f"Kupon nr {coupon_id}: zapisano {n} kurs(ów)" + (" · " + "; ".join(bad) if bad else "")
+        return redirect(url_for("picks_page", league=league_arg(), msg=msg) + f"#kupon{coupon_id}")
+
     @app.get("/picks/print/<which>")
     def picks_print(which):
         """Kartka do druku jednego kuponu (numer albo „szkic”): mecze, typy i szanse wg modelu. Wydruk/PDF z przeglądarki."""
