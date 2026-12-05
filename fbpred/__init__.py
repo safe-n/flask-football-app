@@ -1,2 +1,2 @@
 """fbpred - modele prawdopodobieństw dla meczów piłkarskich."""
-__version__ = "0.10.6"
+__version__ = "0.10.7"

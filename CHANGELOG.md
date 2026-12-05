@@ -1,3 +1,10 @@
+## 0.10.7 - kupon z Zestawienia do Moich typów
+- Zestawienie: przycisk „📝 Zapisz jako kupon w Moich typach” - typy z Zestawienia trafiają od razu jako zatwierdzony kupon
+  (notatka „z Zestawienia”), z szansą modelu policzoną na serwerze i kursami wpisanymi w Zestawieniu (albo z bazy).
+- Typy wiszące w szkicu Moich typów zostają w szkicu (chyba że są też w Zestawieniu - wtedy przechodzą na ten kupon);
+  typy już zatwierdzone na innym kuponie są pomijane z informacją.
+- Testy: `tests/test_v107.py`.
+
 ## 0.10.6 - ochrona „Moich typów” po restarcie Rendera
 - Po wdrożeniu baza na Renderze jest pusta, a typy wracały z GitHuba dopiero po pobraniu danych lig (~5 min). Klik kafelka w tym czasie
   wysłałby na GitHuba listę z 1 typem i nadpisał całą historię. Teraz typy wczytują się na samym początku (kilka sekund), a do tego

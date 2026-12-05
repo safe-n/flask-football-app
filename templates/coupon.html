@@ -90,7 +90,17 @@ function render(d,c){
   var s=el('div',d.podsumowanie,'m');s.style.whiteSpace='pre-wrap';s.style.marginTop='10px';box.appendChild(s);
   var pdf=el('a','📄 Pobierz PDF');pdf.className='add';pdf.style.display='inline-block';pdf.style.marginTop='10px';pdf.style.marginRight='8px';pdf.style.textDecoration='none';
   var qp=query(c);try{qp.append('stake',localStorage.getItem('fb_stake')||'');}catch(e){}pdf.href='/export/coupon.pdf?'+qp.toString();pdf.target='_blank';box.appendChild(pdf);
-  var clr=el('button','Wyczyść zestawienie');clr.addEventListener('click',function(){fbSave([]);draw();});clr.style.marginTop='10px';box.appendChild(clr);
+  var tp=el('button','📝 Zapisz jako kupon w Moich typach');tp.className='add';tp.style.marginTop='10px';tp.style.marginRight='8px';tp.style.padding='6px 10px';
+  var tpm=el('div','','m');
+  tp.addEventListener('click',function(){var cc=fbLoad();if(!cc.length)return;tp.disabled=true;tpm.textContent='Zapisuję…';
+    fetch('/api/picks/from-coupon',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({legs:cc.map(function(l){return l.id;}),odds:cc.map(function(l){return l.odds||'';})})})
+      .then(function(r){return r.json().catch(function(){return {ok:false,blad:'błąd serwera (HTTP '+r.status+')'};});})
+      .then(function(x){if(x.ok){var k=parseInt(x.kupon,10);tpm.textContent='✓ Zapisano jako ';var a=el('a','kupon nr '+k);a.href='/picks#kupon'+k;tpm.appendChild(a);
+          tpm.appendChild(document.createTextNode(' ('+x.n+' typ(ów))'+(x.pominiete.length?'. Pominięto: '+x.pominiete.join('; '):'')));}
+        else{tp.disabled=false;tpm.textContent=x.blad||'Nie udało się zapisać';}})
+      .catch(function(){tp.disabled=false;tpm.textContent='Brak połączenia - kupon nie został zapisany';});});
+  box.appendChild(tp);
+  var clr=el('button','Wyczyść zestawienie');clr.addEventListener('click',function(){fbSave([]);draw();});clr.style.marginTop='10px';box.appendChild(clr);box.appendChild(tpm);
 }
 var ai=document.getElementById('aibtn');
 if(ai)ai.addEventListener('click',function(){

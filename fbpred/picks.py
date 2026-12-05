@@ -216,18 +216,40 @@ def draft(conn) -> pd.DataFrame:
     return pd.read_sql_query("SELECT * FROM picks WHERE coupon IS NULL ORDER BY date, id", conn)
 
 
-def confirm(conn, note: str = "") -> int:
-    """Zatwierdza szkic jako kupon (na stałe). -> numer kuponu."""
+def confirm(conn, note: str = "", ids: list[int] | None = None) -> int:
+    """Zatwierdza szkic jako kupon (na stałe). ids: tylko te typy ze szkicu (kupon z Zestawienia). -> numer kuponu."""
     ensure(conn)
-    ids = [r[0] for r in conn.execute("SELECT id FROM picks WHERE coupon IS NULL")]
+    draft_ids = [r[0] for r in conn.execute("SELECT id FROM picks WHERE coupon IS NULL")]
+    ids = draft_ids if ids is None else [i for i in ids if i in set(draft_ids)]
     if not ids:
-        raise ValueError("szkic jest pusty - najpierw kliknij kafelki z procentami")
+        raise ValueError("brak typów do zatwierdzenia - najpierw kliknij kafelki z procentami")
     cur = conn.execute("INSERT INTO pick_coupons (created_at, note) VALUES (?, ?)",
                        (datetime.now(timezone.utc).isoformat(timespec="seconds"), (note or "")[:200]))
     cid = int(cur.lastrowid)
     conn.execute(f"UPDATE picks SET coupon=? WHERE id IN ({','.join('?' * len(ids))})", (cid, *ids))
     conn.commit()
     return cid
+
+
+def add_coupon(conn, legs: list[dict], note: str = "") -> tuple[int, list[str]]:
+    """Kupon z Zestawienia: legs = [{id, rynek, p, ref, kurs, fav}] (szanse policzone na serwerze). Typy już zatwierdzone
+    na innym kuponie są pomijane; typ wiszący w szkicu przechodzi na ten kupon. -> (numer kuponu, pominięte)."""
+    ensure(conn)
+    ids, skipped = [], []
+    for l in legs:
+        r = conn.execute("SELECT id, coupon FROM picks WHERE leg=?", (l["id"],)).fetchone()
+        if r is None:
+            add(conn, l["id"], l["rynek"], l["p"], l.get("ref"), l.get("kurs"), l.get("fav"))
+            r = conn.execute("SELECT id, coupon FROM picks WHERE leg=?", (l["id"],)).fetchone()
+        elif r[1] is None and l.get("kurs"):
+            set_kurs(conn, r[0], l["kurs"])
+        if r[1] is not None:
+            skipped.append(f"{l.get('mecz', '')}: {l['rynek']} (już na kuponie nr {r[1]})")
+            continue
+        ids.append(r[0])
+    if not ids:
+        raise ValueError("wszystkie typy z Zestawienia są już na zatwierdzonych kuponach")
+    return confirm(conn, note, ids), skipped
 
 
 def independent(legs_df: pd.DataFrame) -> bool:

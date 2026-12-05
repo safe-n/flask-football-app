@@ -436,7 +436,11 @@ def create_app() -> Flask:
                 user_odds = None
             used = user_odds if user_odds and user_odds > 1 else book_odds(row, key)
             e = (m["p"] * used - 1) if used else None
+            mk1 = pred.get("market_1x2") or {}
+            cat = catalogue(pred)
+            fav = (m["p"] >= max(cat[k]["p"] for k in ("1", "X", "2") if k in cat)) if key in ("1", "2") else None
             out_legs.append({**base, "rynek": m["label"], "p": m["p"], "kurs_fair": 1 / m["p"], "kurs_uzyty": used,
+                             "ref": mk1.get(key) if key in ("1", "X", "2") else None, "fav": fav,
                              "kurs_zrodlo": "Twój" if user_odds and user_odds > 1 else ("z bazy" if used else None),
                              "ostrzezenia": sg.leg_flags(pred, row, games, 12, e)})
         good = [l for l in out_legs if not l.get("blad")]
@@ -616,6 +620,27 @@ def create_app() -> Flask:
                                d_same=len(dr) > 0 and not picks_mod.independent(dr), coupons=cps,
                                cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg") or (None if picks_ready() else PICKS_WAIT), persisted=gh_store.enabled(),
                                lname=lg_cat.name, now=pd.Timestamp.now(tz=config.TZ).strftime("%Y-%m-%d %H:%M"))
+
+    @app.post("/api/picks/from-coupon")
+    def api_picks_from_coupon():
+        """Zestawienie -> zatwierdzony kupon w „Moich typach” (szanse modelu liczone tutaj, kursy z Zestawienia lub z bazy)."""
+        if not picks_ready():
+            return jsonify({"ok": False, "blad": PICKS_WAIT}), 503
+        body = request.get_json(silent=True) or {}
+        data, loading = compute_coupon([str(x) for x in body.get("legs", [])], [str(x or "") for x in body.get("odds", [])])
+        if loading:
+            return jsonify({"ok": False, "blad": f"modele lig {', '.join(loading)} jeszcze się liczą - spróbuj za chwilę"}), 202
+        good = [l for l in data["legs"] if not l.get("blad")]
+        bad = [f"{l.get('mecz', l['id'])}: {l['blad']}" for l in data["legs"] if l.get("blad")]
+        if not good:
+            return jsonify({"ok": False, "blad": "brak typów do zapisania" + (" - " + "; ".join(bad) if bad else "")}), 400
+        legs = [{**l, "kurs": l.get("kurs_uzyty")} for l in good]
+        try:
+            cid, skipped = picks_mod.add_coupon(db.connect(config.DB_PATH), legs, str(body.get("note") or "z Zestawienia"))
+        except ValueError as e:
+            return jsonify({"ok": False, "blad": str(e)}), 400
+        persist_picks()
+        return jsonify({"ok": True, "kupon": cid, "n": len(good) - len(skipped), "pominiete": skipped + bad})
 
     @app.post("/picks/coupon/<int:coupon_id>/kursy")
     def picks_coupon_odds(coupon_id):
