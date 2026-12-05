@@ -5,7 +5,8 @@
     <a href="/suggest?leagues=ALL&key=d_either&min_p=55">Twoje remisy HT lub 2H</a> ·
     <a href="/suggest?leagues=ALL&key=d_either&profile=balanced_away&min_p=50">…tylko wyrównane z przewagą gości</a> ·
     <a href="/suggest?leagues=ALL&key=d_htft&min_p=45">HT lub FT</a> ·
-    <a href="/suggest?leagues=ALL&group=Podwójna+szansa&min_p=80">Pewniaki 1X/X2</a></p>
+    <a href="/suggest?leagues=ALL&group=Podwójna+szansa&min_p=80">Pewniaki 1X/X2</a> ·
+    <a href="/suggest?leagues=ALL&group=BTTS&min_p=60">BTTS</a></p>
   <div class="form">
     <label>Ligi<select name="leagues"><option value="ALL" {{ 'selected' if sel == 'ALL' }}>wszystkie</option>
       {% for code, lab in leagues %}{% if code != 'DEMO' %}<option value="{{ code }}" {{ 'selected' if sel == code }}>{{ lab }}</option>{% endif %}{% endfor %}</select></label>

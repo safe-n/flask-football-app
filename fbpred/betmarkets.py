@@ -1,7 +1,7 @@
 """Katalog rynków (typów) liczonych z prognozy meczu + identyfikatory nóg kuponu."""
 from __future__ import annotations
 
-GROUPS = ["1X2", "Podwójna szansa", "Gole", "Remisy", "Kartki", "Rożne"]
+GROUPS = ["1X2", "Podwójna szansa", "Gole", "BTTS", "Remisy", "Kartki", "Rożne"]   # BTTS osobno od 0.10.8
 SEP = "~"
 
 
@@ -24,8 +24,8 @@ def catalogue(pred: dict) -> dict[str, dict]:
     for line in ("1.5", "2.5", "3.5"):
         add(f"o{line}", f"Over {line} goli", "Gole", g.get(f"over_{line}"))
         add(f"u{line}", f"Under {line} goli", "Gole", g.get(f"under_{line}"))
-    add("btts", "Obie strzelą (BTTS tak)", "Gole", g.get("btts_yes"))
-    add("nobtts", "BTTS nie", "Gole", g.get("btts_no"))
+    add("btts", "Obie strzelą (BTTS tak)", "BTTS", g.get("btts_yes"))
+    add("nobtts", "BTTS nie", "BTTS", g.get("btts_no"))
     h = pred.get("halves")
     if h:
         add("d_ht", "Remis do przerwy", "Remisy", h["draw_ht"])

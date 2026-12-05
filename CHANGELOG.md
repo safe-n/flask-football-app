@@ -1,3 +1,7 @@
+## 0.10.8 - BTTS osobno w Podpowiedziach
+- BTTS (tak/nie) to teraz osobna grupa rynków: w Podpowiedziach własne pole „BTTS” obok „Gole” (Over/Under) i szybki link „BTTS”.
+- Testy: `tests/test_v108.py`.
+
 ## 0.10.7 - kupon z Zestawienia do Moich typów
 - Zestawienie: przycisk „📝 Zapisz jako kupon w Moich typach” - typy z Zestawienia trafiają od razu jako zatwierdzony kupon
   (notatka „z Zestawienia”), z szansą modelu policzoną na serwerze i kursami wpisanymi w Zestawieniu (albo z bazy).
