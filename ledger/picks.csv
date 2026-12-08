@@ -21,25 +21,25 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 21,2026-11-29T14:45:25+00:00,P1~2026-11-29~Porto~Sp Lisbon~btts,P1,2026-11-29,Porto,Sp Lisbon,btts,Obie strzelą (BTTS tak),BTTS,0.5333,0.48241912798874825,,miss,2026-11-30T15:43:46+00:00,2
 22,2026-12-05T10:14:51+00:00,E0~2026-12-05~Chelsea~Liverpool~btts,E0,2026-12-05,Chelsea,Liverpool,btts,Obie strzelą (BTTS tak),BTTS,0.6462,0.5584269662921348,,miss,2026-12-05T15:42:43+00:00,3
 23,2026-12-05T10:14:57+00:00,E0~2026-12-05~Bournemouth~Hull~1,E0,2026-12-05,Bournemouth,Hull,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.6973,0.6973,1.4,miss,2026-12-06T15:46:46+00:00,3
-24,2026-12-05T10:15:06+00:00,E0~2026-12-05~Bournemouth~Hull~y3.5,E0,2026-12-05,Bournemouth,Hull,y3.5,Żółte kartki over 3.5,Kartki,0.7578,0.5752808988764045,1.33,open,,3
-25,2026-12-05T10:51:31+00:00,E0~2026-12-05~Leeds~Ipswich~cu9.5,E0,2026-12-05,Leeds,Ipswich,cu9.5,Rożne under 9.5,Rożne,0.5751999999999999,0.4337078651685393,1.66,open,,3
-26,2026-12-05T10:51:40+00:00,E0~2026-12-05~Man United~Coventry~yu3.5,E0,2026-12-05,Man United,Coventry,yu3.5,Żółte kartki under 3.5,Kartki,0.712,0.42471910112359545,1.96,open,,3
-27,2026-12-05T10:51:46+00:00,E0~2026-12-05~Aston Villa~Crystal Palace~y3.5,E0,2026-12-05,Aston Villa,Crystal Palace,y3.5,Żółte kartki over 3.5,Kartki,0.696,0.5752808988764045,1.27,open,,3
-28,2026-12-05T10:51:52+00:00,E0~2026-12-05~Nott'm Forest~Brighton~cu9.5,E0,2026-12-05,Nott'm Forest,Brighton,cu9.5,Rożne under 9.5,Rożne,0.5385,0.4337078651685393,1.85,open,,3
-29,2026-12-05T10:52:01+00:00,E0~2026-12-05~Brentford~Man City~yu3.5,E0,2026-12-05,Brentford,Man City,yu3.5,Żółte kartki under 3.5,Kartki,0.5196000000000001,0.42471910112359545,2.2,open,,3
-30,2026-12-05T10:53:58+00:00,D1~2026-12-05~Augsburg~FC Koln~y3.5,D1,2026-12-05,Augsburg,FC Koln,y3.5,Żółte kartki over 3.5,Kartki,0.6076,0.5197183098591549,1.67,open,,3
-31,2026-12-05T10:54:18+00:00,D1~2026-12-05~Union Berlin~Hamburg~cu9.5,D1,2026-12-05,Union Berlin,Hamburg,cu9.5,Rożne under 9.5,Rożne,0.5667,0.4746478873239437,1.88,open,,3
-32,2026-12-05T10:54:30+00:00,D1~2026-12-05~RB Leipzig~Mainz~y3.5,D1,2026-12-05,RB Leipzig,Mainz,y3.5,Żółte kartki over 3.5,Kartki,0.6128,0.5197183098591549,1.92,open,,3
-33,2026-12-05T10:55:59+00:00,F1~2026-12-05~Paris FC~Le Mans~cu9.5,F1,2026-12-05,Paris FC,Le Mans,cu9.5,Rożne under 9.5,Rożne,0.6348,0.5430555555555556,1.62,open,,3
-34,2026-12-05T10:56:15+00:00,F1~2026-12-05~Monaco~Angers~yu3.5,F1,2026-12-05,Monaco,Angers,yu3.5,Żółte kartki under 3.5,Kartki,0.5698,0.4638888888888889,1.4,open,,3
-35,2026-12-05T10:56:32+00:00,F1~2026-12-06~Troyes~Lyon~yu3.5,F1,2026-12-06,Troyes,Lyon,yu3.5,Żółte kartki under 3.5,Kartki,0.5527,0.4638888888888889,,open,,3
+24,2026-12-05T10:15:06+00:00,E0~2026-12-05~Bournemouth~Hull~y3.5,E0,2026-12-05,Bournemouth,Hull,y3.5,Żółte kartki over 3.5,Kartki,0.7578,0.5752808988764045,1.33,miss,2026-12-08T18:23:50+00:00,3
+25,2026-12-05T10:51:31+00:00,E0~2026-12-05~Leeds~Ipswich~cu9.5,E0,2026-12-05,Leeds,Ipswich,cu9.5,Rożne under 9.5,Rożne,0.5751999999999999,0.4337078651685393,1.66,hit,2026-12-08T18:23:50+00:00,3
+26,2026-12-05T10:51:40+00:00,E0~2026-12-05~Man United~Coventry~yu3.5,E0,2026-12-05,Man United,Coventry,yu3.5,Żółte kartki under 3.5,Kartki,0.712,0.42471910112359545,1.96,hit,2026-12-08T18:23:51+00:00,3
+27,2026-12-05T10:51:46+00:00,E0~2026-12-05~Aston Villa~Crystal Palace~y3.5,E0,2026-12-05,Aston Villa,Crystal Palace,y3.5,Żółte kartki over 3.5,Kartki,0.696,0.5752808988764045,1.27,hit,2026-12-08T18:23:51+00:00,3
+28,2026-12-05T10:51:52+00:00,E0~2026-12-05~Nott'm Forest~Brighton~cu9.5,E0,2026-12-05,Nott'm Forest,Brighton,cu9.5,Rożne under 9.5,Rożne,0.5385,0.4337078651685393,1.85,hit,2026-12-08T18:23:51+00:00,3
+29,2026-12-05T10:52:01+00:00,E0~2026-12-05~Brentford~Man City~yu3.5,E0,2026-12-05,Brentford,Man City,yu3.5,Żółte kartki under 3.5,Kartki,0.5196000000000001,0.42471910112359545,2.2,hit,2026-12-08T18:23:51+00:00,3
+30,2026-12-05T10:53:58+00:00,D1~2026-12-05~Augsburg~FC Koln~y3.5,D1,2026-12-05,Augsburg,FC Koln,y3.5,Żółte kartki over 3.5,Kartki,0.6076,0.5197183098591549,1.67,hit,2026-12-08T18:23:51+00:00,3
+31,2026-12-05T10:54:18+00:00,D1~2026-12-05~Union Berlin~Hamburg~cu9.5,D1,2026-12-05,Union Berlin,Hamburg,cu9.5,Rożne under 9.5,Rożne,0.5667,0.4746478873239437,1.88,hit,2026-12-08T18:23:51+00:00,3
+32,2026-12-05T10:54:30+00:00,D1~2026-12-05~RB Leipzig~Mainz~y3.5,D1,2026-12-05,RB Leipzig,Mainz,y3.5,Żółte kartki over 3.5,Kartki,0.6128,0.5197183098591549,1.92,miss,2026-12-08T18:23:51+00:00,3
+33,2026-12-05T10:55:59+00:00,F1~2026-12-05~Paris FC~Le Mans~cu9.5,F1,2026-12-05,Paris FC,Le Mans,cu9.5,Rożne under 9.5,Rożne,0.6348,0.5430555555555556,1.62,hit,2026-12-08T18:23:51+00:00,3
+34,2026-12-05T10:56:15+00:00,F1~2026-12-05~Monaco~Angers~yu3.5,F1,2026-12-05,Monaco,Angers,yu3.5,Żółte kartki under 3.5,Kartki,0.5698,0.4638888888888889,1.4,hit,2026-12-08T18:23:51+00:00,3
+35,2026-12-05T10:56:32+00:00,F1~2026-12-06~Troyes~Lyon~yu3.5,F1,2026-12-06,Troyes,Lyon,yu3.5,Żółte kartki under 3.5,Kartki,0.5527,0.4638888888888889,,hit,2026-12-08T18:23:51+00:00,3
 37,2026-12-05T10:57:20+00:00,I1~2026-12-05~Monza~Como~2,I1,2026-12-05,Monza,Como,2,2 – gość wygra,Zwycięzca – faworyt,0.697,0.697,1.47,miss,2026-12-06T15:46:46+00:00,3
 38,2026-12-05T10:57:39+00:00,I1~2026-12-05~Frosinone~Inter~2,I1,2026-12-05,Frosinone,Inter,2,2 – gość wygra,Zwycięzca – faworyt,0.6492,0.6492,1.52,miss,2026-12-06T15:46:46+00:00,3
-39,2026-12-05T10:57:44+00:00,I1~2026-12-05~Frosinone~Inter~c9.5,I1,2026-12-05,Frosinone,Inter,c9.5,Rożne over 9.5,Rożne,0.626,0.4393258426966292,1.57,open,,3
+39,2026-12-05T10:57:44+00:00,I1~2026-12-05~Frosinone~Inter~c9.5,I1,2026-12-05,Frosinone,Inter,c9.5,Rożne over 9.5,Rożne,0.626,0.4393258426966292,1.57,hit,2026-12-08T18:23:51+00:00,3
 40,2026-12-05T10:57:48+00:00,I1~2026-12-05~Napoli~Lecce~1,I1,2026-12-05,Napoli,Lecce,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7324,0.7324,1.38,miss,2026-12-06T15:46:46+00:00,3
-41,2026-12-05T10:57:49+00:00,I1~2026-12-05~Napoli~Lecce~c9.5,I1,2026-12-05,Napoli,Lecce,c9.5,Rożne over 9.5,Rożne,0.5339,0.4393258426966292,1.69,open,,3
-42,2026-12-05T10:58:34+00:00,SP1~2026-12-05~Santander~La Coruna~c9.5,SP1,2026-12-05,Santander,La Coruna,c9.5,Rożne over 9.5,Rożne,0.8118,0.4827968923418424,1.54,open,,3
-43,2026-12-05T10:58:56+00:00,SP1~2026-12-05~Villarreal~Sociedad~y3.5,SP1,2026-12-05,Villarreal,Sociedad,y3.5,Żółte kartki over 3.5,Kartki,0.6988,0.6392896781354052,1.41,open,,3
+41,2026-12-05T10:57:49+00:00,I1~2026-12-05~Napoli~Lecce~c9.5,I1,2026-12-05,Napoli,Lecce,c9.5,Rożne over 9.5,Rożne,0.5339,0.4393258426966292,1.69,hit,2026-12-08T18:23:51+00:00,3
+42,2026-12-05T10:58:34+00:00,SP1~2026-12-05~Santander~La Coruna~c9.5,SP1,2026-12-05,Santander,La Coruna,c9.5,Rożne over 9.5,Rożne,0.8118,0.4827968923418424,1.54,hit,2026-12-08T18:23:51+00:00,3
+43,2026-12-05T10:58:56+00:00,SP1~2026-12-05~Villarreal~Sociedad~y3.5,SP1,2026-12-05,Villarreal,Sociedad,y3.5,Żółte kartki over 3.5,Kartki,0.6988,0.6392896781354052,1.41,miss,2026-12-08T18:23:51+00:00,3
 44,2026-12-05T10:59:07+00:00,SP1~2026-12-05~Barcelona~Celta~1,SP1,2026-12-05,Barcelona,Celta,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.8706,0.8706,1.2,hit,2026-12-06T15:46:46+00:00,3
 45,2026-12-05T10:59:11+00:00,SP1~2026-12-05~Barcelona~Celta~o2.5,SP1,2026-12-05,Barcelona,Celta,o2.5,Over 2.5 goli,Over goli,0.671,0.5055432372505543,1.37,hit,2026-12-06T15:46:46+00:00,3
 46,2026-12-05T15:06:07+00:00,SP1~2026-12-05~Vallecano~Levante~d_either,SP1,2026-12-05,Vallecano,Levante,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6426,,,hit,2026-12-06T15:46:46+00:00,4
@@ -50,4 +50,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 51,2026-12-05T15:06:07+00:00,D1~2026-12-05~Freiburg~Hoffenheim~btts,D1,2026-12-05,Freiburg,Hoffenheim,btts,Obie strzelą (BTTS tak),BTTS,0.6408,,,hit,2026-12-06T15:46:46+00:00,4
 52,2026-12-05T15:06:07+00:00,D1~2026-12-05~Ein Frankfurt~Werder Bremen~btts,D1,2026-12-05,Ein Frankfurt,Werder Bremen,btts,Obie strzelą (BTTS tak),BTTS,0.6365,,,hit,2026-12-06T15:46:46+00:00,4
 53,2026-12-05T15:06:07+00:00,D1~2026-12-05~Leverkusen~M'gladbach~btts,D1,2026-12-05,Leverkusen,M'gladbach,btts,Obie strzelą (BTTS tak),BTTS,0.6335,,,hit,2026-12-06T15:46:46+00:00,4
-54,2026-12-05T15:06:07+00:00,N1~2026-12-05~Sparta Rotterdam~Nijmegen~btts,N1,2026-12-05,Sparta Rotterdam,Nijmegen,btts,Obie strzelą (BTTS tak),BTTS,0.6143,,,open,,4
+54,2026-12-05T15:06:07+00:00,N1~2026-12-05~Sparta Rotterdam~Nijmegen~btts,N1,2026-12-05,Sparta Rotterdam,Nijmegen,btts,Obie strzelą (BTTS tak),BTTS,0.6143,,,miss,2026-12-08T18:23:51+00:00,4
