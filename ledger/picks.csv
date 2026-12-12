@@ -56,5 +56,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 57,2026-12-12T08:22:43+00:00,E0~2026-12-12~Ipswich~Newcastle~y3.5,E0,2026-12-12,Ipswich,Newcastle,y3.5,Żółte kartki over 3.5,Kartki,0.6682,0.5733333333333334,,open,,
 58,2026-12-12T08:22:49+00:00,E0~2026-12-12~Ipswich~Newcastle~btts,E0,2026-12-12,Ipswich,Newcastle,btts,Obie strzelą (BTTS tak),BTTS,0.6222,0.5588888888888889,,open,,
 59,2026-12-12T08:22:56+00:00,E0~2026-12-12~Man City~Chelsea~o2.5,E0,2026-12-12,Man City,Chelsea,o2.5,Over 2.5 goli,Over goli,0.6359,0.5466666666666666,1.44,open,,
-60,2026-12-12T08:22:58+00:00,E0~2026-12-12~Man City~Chelsea~y3.5,E0,2026-12-12,Man City,Chelsea,y3.5,Żółte kartki over 3.5,Kartki,0.6109,0.5733333333333334,,open,,
 61,2026-12-12T08:23:01+00:00,E0~2026-12-12~Man City~Chelsea~btts,E0,2026-12-12,Man City,Chelsea,btts,Obie strzelą (BTTS tak),BTTS,0.6078,0.5588888888888889,,open,,
