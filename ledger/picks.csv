@@ -65,3 +65,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 68,2026-12-12T08:24:53+00:00,D1~2026-12-12~M'gladbach~Ein Frankfurt~o2.5,D1,2026-12-12,M'gladbach,Ein Frankfurt,o2.5,Over 2.5 goli,Over goli,0.6681,0.6282940360610264,1.4,open,,
 69,2026-12-12T09:31:42+00:00,F1~2026-12-12~Le Havre~Le Mans~y3.5,F1,2026-12-12,Le Havre,Le Mans,y3.5,Żółte kartki over 3.5,Kartki,0.6647,0.5363511659807956,,open,,
 70,2026-12-12T09:31:56+00:00,F1~2026-12-12~Nice~Lens~d_either,F1,2026-12-12,Nice,Lens,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6459,0.5753424657534246,,open,,
+71,2026-12-12T09:32:04+00:00,F1~2026-12-12~Angers~Strasbourg~yu3.5,F1,2026-12-12,Angers,Strasbourg,yu3.5,Żółte kartki under 3.5,Kartki,0.5880000000000001,0.4636488340192044,,open,,
