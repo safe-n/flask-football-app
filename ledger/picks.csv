@@ -55,3 +55,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 56,2026-12-12T08:22:37+00:00,E0~2026-12-12~Fulham~Brentford~d_htft,E0,2026-12-12,Fulham,Brentford,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.551,0.49333333333333335,,open,,
 57,2026-12-12T08:22:43+00:00,E0~2026-12-12~Ipswich~Newcastle~y3.5,E0,2026-12-12,Ipswich,Newcastle,y3.5,Żółte kartki over 3.5,Kartki,0.6682,0.5733333333333334,,open,,
 58,2026-12-12T08:22:49+00:00,E0~2026-12-12~Ipswich~Newcastle~btts,E0,2026-12-12,Ipswich,Newcastle,btts,Obie strzelą (BTTS tak),BTTS,0.6222,0.5588888888888889,,open,,
+59,2026-12-12T08:22:56+00:00,E0~2026-12-12~Man City~Chelsea~o2.5,E0,2026-12-12,Man City,Chelsea,o2.5,Over 2.5 goli,Over goli,0.6359,0.5466666666666666,1.44,open,,
