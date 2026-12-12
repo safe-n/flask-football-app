@@ -52,3 +52,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 53,2026-12-05T15:06:07+00:00,D1~2026-12-05~Leverkusen~M'gladbach~btts,D1,2026-12-05,Leverkusen,M'gladbach,btts,Obie strzelą (BTTS tak),BTTS,0.6335,,,hit,2026-12-06T15:46:46+00:00,4.0
 54,2026-12-05T15:06:07+00:00,N1~2026-12-05~Sparta Rotterdam~Nijmegen~btts,N1,2026-12-05,Sparta Rotterdam,Nijmegen,btts,Obie strzelą (BTTS tak),BTTS,0.6143,,,miss,2026-12-08T18:23:51+00:00,4.0
 55,2026-12-12T08:22:18+00:00,E0~2026-12-12~Fulham~Brentford~yu3.5,E0,2026-12-12,Fulham,Brentford,yu3.5,Żółte kartki under 3.5,Kartki,0.5524,0.42666666666666664,,open,,
+56,2026-12-12T08:22:37+00:00,E0~2026-12-12~Fulham~Brentford~d_htft,E0,2026-12-12,Fulham,Brentford,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.551,0.49333333333333335,,open,,
