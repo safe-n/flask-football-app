@@ -59,3 +59,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 62,2026-12-12T08:23:12+00:00,E0~2026-12-12~Man City~Chelsea~y3.5,E0,2026-12-12,Man City,Chelsea,y3.5,Żółte kartki over 3.5,Kartki,0.6109,0.5733333333333334,,open,,
 63,2026-12-12T08:24:05+00:00,D1~2026-12-12~Paderborn~Elversberg~yu3.5,D1,2026-12-12,Paderborn,Elversberg,yu3.5,Żółte kartki under 3.5,Kartki,0.677,0.47983310152990266,,open,,
 64,2026-12-12T08:24:13+00:00,D1~2026-12-12~Paderborn~Elversberg~c9.5,D1,2026-12-12,Paderborn,Elversberg,c9.5,Rożne over 9.5,Rożne,0.6868,0.5257301808066759,,open,,
+65,2026-12-12T08:24:18+00:00,D1~2026-12-12~Stuttgart~Union Berlin~1,D1,2026-12-12,Stuttgart,Union Berlin,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7001,0.7001,1.4,open,,
