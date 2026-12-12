@@ -62,3 +62,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 65,2026-12-12T08:24:18+00:00,D1~2026-12-12~Stuttgart~Union Berlin~1,D1,2026-12-12,Stuttgart,Union Berlin,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7001,0.7001,1.4,open,,
 66,2026-12-12T08:24:42+00:00,D1~2026-12-12~FC Koln~RB Leipzig~2,D1,2026-12-12,FC Koln,RB Leipzig,2,2 – gość wygra,Zwycięzca – faworyt,0.5238,0.5238,1.85,open,,
 67,2026-12-12T08:24:46+00:00,D1~2026-12-12~M'gladbach~Ein Frankfurt~btts,D1,2026-12-12,M'gladbach,Ein Frankfurt,btts,Obie strzelą (BTTS tak),BTTS,0.6833,0.5936199722607489,,open,,
+68,2026-12-12T08:24:53+00:00,D1~2026-12-12~M'gladbach~Ein Frankfurt~o2.5,D1,2026-12-12,M'gladbach,Ein Frankfurt,o2.5,Over 2.5 goli,Over goli,0.6681,0.6282940360610264,1.4,open,,
