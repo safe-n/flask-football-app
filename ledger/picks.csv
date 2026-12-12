@@ -68,3 +68,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 71,2026-12-12T09:32:04+00:00,F1~2026-12-12~Angers~Strasbourg~yu3.5,F1,2026-12-12,Angers,Strasbourg,yu3.5,Żółte kartki under 3.5,Kartki,0.5880000000000001,0.4636488340192044,,open,,
 72,2026-12-12T09:34:35+00:00,I1~2026-12-12~Lecce~Sassuolo~d_either,I1,2026-12-12,Lecce,Sassuolo,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6561,0.6215316315205327,,open,,
 73,2026-12-12T09:36:08+00:00,SP1~2026-12-12~Villarreal~Vallecano~y3.5,SP1,2026-12-12,Villarreal,Vallecano,y3.5,Żółte kartki over 3.5,Kartki,0.7284,0.6370614035087719,,open,,
+74,2026-12-12T09:36:15+00:00,SP1~2026-12-12~Malaga~Barcelona~2,SP1,2026-12-12,Malaga,Barcelona,2,2 – gość wygra,Zwycięzca – faworyt,0.8879,0.8879,1.11,open,,
