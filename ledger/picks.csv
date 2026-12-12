@@ -71,3 +71,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 74,2026-12-12T09:36:15+00:00,SP1~2026-12-12~Malaga~Barcelona~2,SP1,2026-12-12,Malaga,Barcelona,2,2 – gość wygra,Zwycięzca – faworyt,0.8879,0.8879,1.11,open,,
 75,2026-12-12T09:36:18+00:00,SP1~2026-12-12~Malaga~Barcelona~o2.5,SP1,2026-12-12,Malaga,Barcelona,o2.5,Over 2.5 goli,Over goli,0.73,0.5087527352297593,1.22,open,,
 76,2026-12-12T09:36:33+00:00,SP1~2026-12-12~Betis~Santander~c9.5,SP1,2026-12-12,Betis,Santander,c9.5,Rożne over 9.5,Rożne,0.8248,0.4857456140350877,,open,,
+77,2026-12-12T09:36:38+00:00,SP1~2026-12-12~Betis~Santander~o2.5,SP1,2026-12-12,Betis,Santander,o2.5,Over 2.5 goli,Over goli,0.728,0.5087527352297593,1.29,open,,
