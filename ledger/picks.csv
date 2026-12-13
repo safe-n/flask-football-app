@@ -75,3 +75,7 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 78,2026-12-12T09:37:13+00:00,P1~2026-12-12~Estoril~Santa Clara~y3.5,P1,2026-12-12,Estoril,Santa Clara,y3.5,Żółte kartki over 3.5,Kartki,0.7686,0.6991758241758241,1.31,open,,5.0
 79,2026-12-12T09:37:20+00:00,P1~2026-12-12~Maritimo~Rio Ave~y3.5,P1,2026-12-12,Maritimo,Rio Ave,y3.5,Żółte kartki over 3.5,Kartki,0.7592,0.6991758241758241,1.18,open,,5.0
 80,2026-12-13T11:11:37+00:00,SP1~2026-12-13~Ath Madrid~Valencia~1,SP1,2026-12-13,Ath Madrid,Valencia,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7523,0.7523,1.3,open,,
+81,2026-12-13T11:11:38+00:00,I1~2026-12-13~Inter~Torino~1,I1,2026-12-13,Inter,Torino,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7861,0.7861,1.25,open,,
+82,2026-12-13T11:11:38+00:00,D1~2026-12-13~Hoffenheim~Bayern Munich~o2.5,D1,2026-12-13,Hoffenheim,Bayern Munich,o2.5,Over 2.5 goli,Over goli,0.7669,0.6303448275862069,1.3,open,,
+83,2026-12-13T11:11:38+00:00,F1~2026-12-13~Rennes~Monaco~o2.5,F1,2026-12-13,Rennes,Monaco,o2.5,Over 2.5 goli,Over goli,0.6595,0.5395095367847411,1.62,open,,
+84,2026-12-13T11:11:39+00:00,N1~2026-12-13~Ajax~Cambuur~1,N1,2026-12-13,Ajax,Cambuur,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.7076,0.7076,1.38,open,,
