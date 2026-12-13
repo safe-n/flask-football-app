@@ -82,3 +82,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 85,2026-12-13T13:36:38+00:00,E0~2026-12-13~Brighton~Everton~d_either,E0,2026-12-13,Brighton,Everton,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6069,0.5807522123893806,,open,,
 87,2026-12-13T13:37:06+00:00,E0~2026-12-13~Sunderland~Nott'm Forest~d_either,E0,2026-12-13,Sunderland,Nott'm Forest,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6479,0.5807522123893806,,open,,
 89,2026-12-13T13:39:40+00:00,F1~2026-12-13~Lorient~Lille~d_either,F1,2026-12-13,Lorient,Lille,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6607,0.5762942779291553,,open,,
+90,2026-12-13T13:41:22+00:00,I1~2026-12-13~Parma~Fiorentina~d_either,I1,2026-12-13,Parma,Fiorentina,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6631,0.6216814159292036,,open,,
