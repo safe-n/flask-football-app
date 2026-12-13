@@ -85,3 +85,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 90,2026-12-13T13:41:22+00:00,I1~2026-12-13~Parma~Fiorentina~d_either,I1,2026-12-13,Parma,Fiorentina,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6631,0.6216814159292036,,open,,
 91,2026-12-13T13:43:11+00:00,P1~2026-12-13~Porto~Estrela~c9.5,P1,2026-12-13,Porto,Estrela,c9.5,Rożne over 9.5,Rożne,0.5363,0.45604395604395603,,open,,
 92,2026-12-13T13:44:03+00:00,SP1~2026-12-13~La Coruna~Ath Bilbao~c9.5,SP1,2026-12-13,La Coruna,Ath Bilbao,c9.5,Rożne over 9.5,Rożne,0.616,0.4857456140350877,,open,,
+93,2026-12-13T13:44:42+00:00,SP1~2026-12-13~Sociedad~Getafe~y3.5,SP1,2026-12-13,Sociedad,Getafe,y3.5,Żółte kartki over 3.5,Kartki,0.8238,0.6370614035087719,,open,,
