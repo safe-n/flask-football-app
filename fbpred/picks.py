@@ -288,6 +288,7 @@ def coupons(conn) -> list[dict]:
     pk = pd.read_sql_query("SELECT * FROM picks WHERE coupon IS NOT NULL ORDER BY date, id", conn)
     out = []
     for c in cs.to_dict("records"):
+        c["note"] = c["note"] if isinstance(c.get("note"), str) else ""      # pusta notatka z CSV wraca jako NaN („· nan”)
         lg = pk[pk.coupon == c["id"]]
         if lg.empty:
             continue

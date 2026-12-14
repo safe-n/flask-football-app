@@ -47,5 +47,16 @@ class TestFromCouponWeb(TestPicksWeb):
         self.assertEqual(self.c.post("/api/picks/from-coupon", json={"legs": ["zly"]}).status_code, 400)
 
 
+class TestEmptyNote(unittest.TestCase):
+    def test_note_nan_after_import(self):
+        conn = _mem()
+        picks.add(conn, _leg("1"), "1", 0.6)
+        picks.confirm(conn)                                                            # bez notatki
+        new = _mem()
+        picks.import_coupons(new, picks.export_coupons(conn)[0])
+        picks.import_text(new, picks.export_text(conn)[0])
+        self.assertEqual(picks.coupons(new)[0]["note"], "")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,3 +1,6 @@
+## 0.10.9 - poprawka: „· nan” w nagłówku kuponu
+- Kupony bez notatki po wczytaniu z GitHuba pokazywały „· nan” - teraz pusta notatka nic nie wyświetla.
+
 ## 0.10.8 - BTTS osobno w Podpowiedziach
 - BTTS (tak/nie) to teraz osobna grupa rynków: w Podpowiedziach własne pole „BTTS” obok „Gole” (Over/Under) i szybki link „BTTS”.
 - Testy: `tests/test_v108.py`.
