@@ -1,8 +1,8 @@
-# Raz w tygodniu: dopisz nowe wyniki do history/*.csv (upsert - nic się nie kasuje, błędne wiersze są odrzucane).
+# Codziennie (od 0.10.10): dopisz nowe wyniki do history/*.csv (upsert - nic się nie kasuje, błędne wiersze są odrzucane).
 name: weekly-history
 on:
   schedule:
-    - cron: "30 5 * * 1"      # poniedziałek 05:30 UTC
+    - cron: "40 4 * * *"      # codziennie 04:40 UTC (od 0.10.10; wcześniej tylko w poniedziałek) - rożne i kartki 1-2 dni po meczu
   workflow_dispatch: {}
 env:
   LEAGUES: "auto"              # auto = wszystkie ligi z history/

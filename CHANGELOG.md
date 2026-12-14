@@ -1,3 +1,7 @@
+## 0.10.10 - rożne i kartki codziennie
+- Zadanie GitHub „weekly-history” (wyniki z football-data.co.uk z rożnymi, kartkami i wynikami do przerwy) działa codziennie o 04:40 UTC
+  zamiast w poniedziałki - typy na rożne i kartki rozliczają się 1-2 dni po meczu, a nie dopiero po weekendzie. Odpala się przed „daily” (06:17 UTC).
+
 ## 0.10.9 - poprawka: „· nan” w nagłówku kuponu
 - Kupony bez notatki po wczytaniu z GitHuba pokazywały „· nan” - teraz pusta notatka nic nie wyświetla.
 

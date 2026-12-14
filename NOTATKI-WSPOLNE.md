@@ -40,6 +40,8 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-14 · piłka 0.10.10** (wątek piłki): `.github/workflows/weekly.yml` (historia piłki) codziennie 04:40 UTC zamiast w poniedziałki.
+  Nazwa pliku bez zmian. Każdy commit historii = wdrożenie Rendera (jak przy „daily”). Tenisowych workflow nie ruszano.
 - **2026-12-05 · piłka 0.10.8** (wątek piłki): BTTS jako osobna grupa w `fbpred/betmarkets.GROUPS` (wcześniej w „Gole”).
 - **2026-12-05 · piłka 0.10.7** (wątek piłki): Zestawienie -> zatwierdzony kupon w Moich typach (`/api/picks/from-coupon`, `picks.add_coupon`).
 - **2026-12-05 · piłka 0.10.6** (wątek piłki): typy piłki wczytywane z GitHuba na początku startu procesu, zapisy zablokowane do tego czasu,
