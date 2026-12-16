@@ -19,7 +19,7 @@ Symulacja typów (edge ≥ 3%): zakłady 36, ROI -30.39% _(mała próba = głów
 
 ## E0
 
-Rozliczone prognozy: **75**, oczekujące: **10**
+Rozliczone prognozy: **75**, oczekujące: **17**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -42,9 +42,9 @@ Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | brier |
 |---|---|---|---|---|
-| 1X2 | 36 | 1.0356 | 1.0922 | – |
-| Over 2.5 | 36 | 0.6383 | 0.6383 | 0.2231 |
-| BTTS | 36 | 0.6412 | 0.6770 | 0.2245 |
+| 1X2 | 36 | 1.0356 | 1.0927 | – |
+| Over 2.5 | 36 | 0.6383 | 0.6409 | 0.2231 |
+| BTTS | 36 | 0.6412 | 0.6795 | 0.2245 |
 
 Symulacja typów (edge ≥ 3%): zakłady 0, ROI 0.0% _(mała próba = głównie szum)_
 
