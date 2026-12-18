@@ -87,4 +87,3 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 92,2026-12-13T13:44:03+00:00,SP1~2026-12-13~La Coruna~Ath Bilbao~c9.5,SP1,2026-12-13,La Coruna,Ath Bilbao,c9.5,Rożne over 9.5,Rożne,0.616,0.4857456140350877,,hit,2026-12-14T16:01:38+00:00,7.0
 93,2026-12-13T13:44:42+00:00,SP1~2026-12-13~Sociedad~Getafe~y3.5,SP1,2026-12-13,Sociedad,Getafe,y3.5,Żółte kartki over 3.5,Kartki,0.8238,0.6370614035087719,,hit,2026-12-14T16:01:39+00:00,7.0
 94,2026-12-18T20:45:12+00:00,E0~2026-12-19~Brentford~Newcastle~d_2h,E0,2026-12-19,Brentford,Newcastle,d_2h,Remis w 2. połowie,Remisy w połowach,0.3129,0.35604395604395606,,open,,
-95,2026-12-18T20:45:37+00:00,E0~2026-12-19~Brentford~Newcastle~1,E0,2026-12-19,Brentford,Newcastle,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.4521,,,open,,
