@@ -91,3 +91,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 97,2026-12-18T20:45:45+00:00,E0~2026-12-19~Bournemouth~Coventry~o2.5,E0,2026-12-19,Bournemouth,Coventry,o2.5,Over 2.5 goli,Over goli,0.6353,0.5483516483516484,,open,,
 98,2026-12-18T20:45:50+00:00,E0~2026-12-19~Leeds~Fulham~d_htft,E0,2026-12-19,Leeds,Fulham,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.5783,0.49230769230769234,,open,,
 99,2026-12-18T20:45:53+00:00,E0~2026-12-19~Man City~Hull~c9.5,E0,2026-12-19,Man City,Hull,c9.5,Rożne over 9.5,Rożne,0.7178,0.5681318681318681,,open,,
+100,2026-12-18T20:45:55+00:00,E0~2026-12-19~Liverpool~Tottenham~c9.5,E0,2026-12-19,Liverpool,Tottenham,c9.5,Rożne over 9.5,Rożne,0.6521,0.5681318681318681,,open,,
