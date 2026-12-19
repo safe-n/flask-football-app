@@ -97,3 +97,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 104,2026-12-19T08:38:37+00:00,D1~2026-12-19~Leverkusen~Ein Frankfurt~btts,D1,2026-12-19,Leverkusen,Ein Frankfurt,btts,Obie strzelą (BTTS tak),BTTS,0.6474,0.5967078189300411,,open,,
 105,2026-12-19T08:38:46+00:00,D1~2026-12-19~Elversberg~Hamburg~c9.5,D1,2026-12-19,Elversberg,Hamburg,c9.5,Rożne over 9.5,Rożne,0.6478,0.5260989010989011,,open,,
 106,2026-12-19T08:38:57+00:00,D1~2026-12-19~Mainz~FC Koln~d_either,D1,2026-12-19,Mainz,FC Koln,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6124,0.5618131868131868,,open,,
+107,2026-12-19T08:39:21+00:00,D1~2026-12-19~RB Leipzig~Dortmund~btts,D1,2026-12-19,RB Leipzig,Dortmund,btts,Obie strzelą (BTTS tak),BTTS,0.6531,0.5967078189300411,,open,,
