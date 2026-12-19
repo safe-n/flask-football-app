@@ -95,3 +95,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 101,2026-12-19T08:33:48+00:00,I1~2026-12-19~Milan~Como~btts,I1,2026-12-19,Milan,Como,btts,Obie strzelą (BTTS tak),BTTS,0.5262,0.49340659340659343,,open,,
 102,2026-12-19T08:34:05+00:00,I1~2026-12-19~Roma~Juventus~d_either,I1,2026-12-19,Roma,Juventus,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6612,0.6208791208791209,,open,,
 104,2026-12-19T08:38:37+00:00,D1~2026-12-19~Leverkusen~Ein Frankfurt~btts,D1,2026-12-19,Leverkusen,Ein Frankfurt,btts,Obie strzelą (BTTS tak),BTTS,0.6474,0.5967078189300411,,open,,
+105,2026-12-19T08:38:46+00:00,D1~2026-12-19~Elversberg~Hamburg~c9.5,D1,2026-12-19,Elversberg,Hamburg,c9.5,Rożne over 9.5,Rożne,0.6478,0.5260989010989011,,open,,
