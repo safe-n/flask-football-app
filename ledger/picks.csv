@@ -99,3 +99,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 106,2026-12-19T08:38:57+00:00,D1~2026-12-19~Mainz~FC Koln~d_either,D1,2026-12-19,Mainz,FC Koln,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6124,0.5618131868131868,,open,,
 107,2026-12-19T08:39:21+00:00,D1~2026-12-19~RB Leipzig~Dortmund~btts,D1,2026-12-19,RB Leipzig,Dortmund,btts,Obie strzelą (BTTS tak),BTTS,0.6531,0.5967078189300411,,open,,
 108,2026-12-19T08:40:44+00:00,F1~2027-01-02~Lorient~Auxerre~d_either,F1,2027-01-02,Lorient,Auxerre,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.648,0.5772357723577236,,open,,
+109,2026-12-19T08:40:50+00:00,F1~2027-01-02~Toulouse~Angers~d_either,F1,2027-01-02,Toulouse,Angers,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6344,0.5772357723577236,,open,,
