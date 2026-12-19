@@ -148,10 +148,17 @@ def add(conn, leg: str, label: str, p: float, ref: float | None = None, kurs: fl
     return int(cur.lastrowid or 0)
 
 
-def remove(conn, leg: str | None = None, pick_id: int | None = None) -> None:
+def remove(conn, leg: str | None = None, pick_id: int | None = None, from_coupon: bool = False) -> None:
+    """Usuwa typ. Ze szkicu zawsze; z zatwierdzonego kuponu tylko gdy from_coupon=True (przycisk 🗑 w Moich typach, 0.10.11)
+    i tylko dopóki typ jest „w grze” - rozliczonych nie da się wymazać, żeby statystyki były uczciwe."""
     ensure(conn)
-    if _locked(conn, leg, pick_id):
-        raise Locked("ten typ jest na zatwierdzonym kuponie - zostaje na stałe")
+    q, a = ("leg=?", leg) if pick_id is None else ("id=?", int(pick_id))
+    r = conn.execute(f"SELECT coupon, status FROM picks WHERE {q}", (a,)).fetchone()
+    if r and r[0] is not None:
+        if not from_coupon:
+            raise Locked("ten typ jest na zatwierdzonym kuponie - usuń go przyciskiem 🗑 w Moich typach")
+        if r[1] != "open":
+            raise Locked("typ jest już rozliczony - zostaje na kuponie")
     if pick_id is not None:
         conn.execute("DELETE FROM picks WHERE id=?", (int(pick_id),))
     else:

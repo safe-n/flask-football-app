@@ -1,3 +1,9 @@
+## 0.10.11 - usuwanie pozycji z kuponu
+- Przy każdym typie „w grze” (w szkicu i w zatwierdzonym kuponie) widoczny przycisk „🗑 usuń” z potwierdzeniem.
+  Z zatwierdzonego kuponu można usunąć typ do chwili rozliczenia; rozliczone zostają. Kliknięcie kafelka w Meczach
+  nadal nie usuwa typu z zatwierdzonego kuponu (żeby nie skasować go przypadkiem).
+- Testy: `tests/test_v111.py` (+ dostosowany `test_v100.py`).
+
 ## 0.10.10 - rożne i kartki codziennie
 - Zadanie GitHub „weekly-history” (wyniki z football-data.co.uk z rożnymi, kartkami i wynikami do przerwy) działa codziennie o 04:40 UTC
   zamiast w poniedziałki - typy na rożne i kartki rozliczają się 1-2 dni po meczu, a nie dopiero po weekendzie. Odpala się przed „daily” (06:17 UTC).

@@ -697,7 +697,8 @@ def create_app() -> Flask:
         picks_mod.ensure(conn)
         try:
             if action == "delete":
-                picks_mod.remove(conn, pick_id=pick_id)
+                picks_mod.remove(conn, pick_id=pick_id, from_coupon=True)
+                msg = "Usunięto typ z kuponu"
             elif action in ("hit", "miss", "void", "open"):
                 picks_mod.set_status(conn, pick_id, action)
             elif action == "kurs":

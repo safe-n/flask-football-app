@@ -222,7 +222,6 @@ class TestPicksWeb(unittest.TestCase):
         r = self._post(leg)                                                                # zatwierdzony = na stałe
         self.assertEqual(r.status_code, 409)
         self.assertTrue(r.get_json()["on"])
-        self.c.post(f"/picks/{pid}/delete?league=E0")
         self.c.post(f"/picks/{pid}/kurs?league=E0", data={"kurs": "1,9"})                  # 0.10.5: przed meczem można poprawić
         self.assertEqual(self.conn.execute("SELECT kurs, coupon FROM picks WHERE id=?", (pid,)).fetchone(), (1.9, 1))
         self.c.post(f"/picks/{pid}/kurs?league=E0", data={"kurs": "1,95"})
