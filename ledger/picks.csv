@@ -101,5 +101,5 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 108,2026-12-19T08:40:44+00:00,F1~2027-01-02~Lorient~Auxerre~d_either,F1,2027-01-02,Lorient,Auxerre,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.648,0.5772357723577236,,open,,8
 109,2026-12-19T08:40:50+00:00,F1~2027-01-02~Toulouse~Angers~d_either,F1,2027-01-02,Toulouse,Angers,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6344,0.5772357723577236,,open,,8
 110,2026-12-19T09:06:59+00:00,SP1~2026-12-19~Sevilla~Santander~c9.5,SP1,2026-12-19,Sevilla,Santander,c9.5,Rożne over 9.5,Rożne,0.7249,0.48590021691973967,,open,,8
-111,2026-12-19T09:08:01+00:00,SP1~2026-12-19~Barcelona~Sociedad~o2.5,SP1,2026-12-19,Barcelona,Sociedad,o2.5,Over 2.5 goli,Over goli,0.6773,0.5081256771397616,,open,,8
+111,2026-12-19T09:08:01+00:00,SP1~2026-12-19~Barcelona~Sociedad~o2.5,SP1,2026-12-19,Barcelona,Sociedad,o2.5,Over 2.5 goli,Over goli,0.6773,0.5081256771397616,,hit,2026-12-20T12:13:52+00:00,8
 112,2026-12-19T09:08:04+00:00,SP1~2026-12-19~Barcelona~Sociedad~c9.5,SP1,2026-12-19,Barcelona,Sociedad,c9.5,Rożne over 9.5,Rożne,0.5718,0.48590021691973967,,open,,8
