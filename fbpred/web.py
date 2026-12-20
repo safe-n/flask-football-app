@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
-from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, params as prm, profile as prof, recent as recent_mod, recent_vis, stats, suggest as sg
+from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, params as prm, profile as prof, recent as recent_mod, recent_vis, stats, strength as strength_mod, suggest as sg
 from .betmarkets import GROUPS as BET_GROUPS, book_odds, catalogue, parse_leg
 from .odds import apply_blend, value_picks
 from .simulate import simulate_table
@@ -76,6 +76,7 @@ def match_sections(p: dict) -> tuple[dict, list[tuple[str, list]], list[str]]:
 
 def create_app() -> Flask:
     app = Flask(__name__, template_folder=str(config.ROOT / "templates"))
+    app.jinja_env.globals["sila"] = strength_mod.for_leg       # ⭐ / ▽ siła rynku w lidze (0.10.15)
     # Pod gunicornem (Render) NIE dotykamy bazy przy wczytaniu aplikacji - robi to proces stron przy pierwszym zapytaniu.
     lazy = bootstrap.under_preloading_server()
     if not lazy:
@@ -192,20 +193,23 @@ def create_app() -> Flask:
             it["when"] = kick_mod.when(it["row"].get("kickoff"), it["row"]["date"], now)
             r, specs = it["row"], picks_mod.tile_specs(it["p"], base)
             lid = {k: bm.leg_id(league, r["date"], r["home"], r["away"], k) for k in specs}
-            it["x12"] = [{"k": k, "p": specs[k]["p"], "leg": lid[k], "on": lid[k] in mine, "fav": specs[k]["fav"]}
+            it["x12"] = [{"k": k, "p": specs[k]["p"], "leg": lid[k], "on": lid[k] in mine, "fav": specs[k]["fav"],
+                          "st": strength_mod.for_leg(lid[k], bool(specs[k]["fav"]), specs[k]["p"])}
                          for k in picks_mod.X12 if k in specs]
             for k, tname in picks_mod.TILE_OF.items():           # kafelki procentowe dostają identyfikator typu (klik = Moje typy)
                 if k in specs and tname in it["tiles"]:
-                    it["tiles"][tname].update(leg=lid[k], on=lid[k] in mine)
+                    it["tiles"][tname].update(leg=lid[k], on=lid[k] in mine, st=strength_mod.for_leg(lid[k], p=specs[k]["p"]))
             for tname, (ok, uk, ulab, _) in picks_mod.FLIP.items():   # mało prawdopodobny Over -> Under (pomarańczowa ramka)
                 t = it["tiles"].get(tname)
                 if t and ok in specs and uk in specs:
                     f = picks_mod.flip_tile(t, specs[ok]["p"], specs[ok]["ref"])
                     if f:
                         leg = bm.leg_id(league, r["date"], r["home"], r["away"], uk)
-                        it["tiles"][tname] = dict(f, label=ulab, leg=leg, on=leg in mine)
+                        it["tiles"][tname] = dict(f, label=ulab, leg=leg, on=leg in mine,
+                                                  st=strength_mod.for_leg(leg, p=specs[uk]["p"]))
         items.sort(key=lambda it: (it["when"]["day"], it["when"]["sort"]))
         return render_template("index.html", items=items, base=base, margin=margin, league=league, leagues=league_options(), skipped=skipped,
+                               sila_tab=strength_mod.table(league),
                                title=f"Mecze · {lg_cat.name(league)}")
 
     @app.get("/match")

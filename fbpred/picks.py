@@ -289,10 +289,12 @@ def advise(legs_df: pd.DataFrame, history: pd.DataFrame | None = None, group: in
         done = history[history.status.isin(["hit", "miss"])]
         for g, gg in done.groupby("grp"):
             skill[g] = {"n": len(gg), "hit": int((gg.status == "hit").sum()), "exp": float(gg.p.mean())}
+    from . import strength
     legs = []
     for r in live.itertuples():
+        st = strength.for_leg(getattr(r, "leg", None), getattr(r, "grp", "") == "Zwycięzca – faworyt", float(r.p))
         legs.append({"id": int(r.id), "mecz": f"{r.home} – {r.away}", "label": r.label, "p": float(r.p),
-                     "bez": p_all / float(r.p) if r.p else None, "skill": skill.get(r.grp), "grp": r.grp})
+                     "bez": p_all / float(r.p) if r.p else None, "skill": skill.get(r.grp), "grp": r.grp, "st": st})
     weakest = sorted(legs, key=lambda l: l["p"])[:3]
     # podział: najmocniejsze typy razem, grupy po `group`, każdy mecz w jednej grupie
     order = sorted(legs, key=lambda l: -l["p"])
@@ -308,7 +310,9 @@ def advise(legs_df: pd.DataFrame, history: pd.DataFrame | None = None, group: in
     return {"n": len(legs), "p_all": p_all, "once_in": (1 / p_all) if p_all > 0 else None, "exp_hits": float(ps.sum()),
             "same_match": not independent(live), "weakest": weakest, "split": split, "legs": legs,
             "p_any_group": 1 - float(np.prod([1 - g["p"] for g in split])) if len(split) > 1 else None,
-            "warn": len(legs) > 6 or p_all < 0.05}
+            "warn": len(legs) > 6 or p_all < 0.05,
+            "slabe": [l for l in legs if l["st"] and l["st"]["ocena"] == "slaby"],
+            "mocne": sum(1 for l in legs if l["st"] and l["st"]["ocena"] == "mocny")}
 
 
 def coupon_status(legs_df: pd.DataFrame) -> str:

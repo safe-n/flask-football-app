@@ -1,3 +1,11 @@
+## 0.10.15 - siła rynków w ligach
+- `fbpred/strength.py` + `params/market_strength.json`: z backtestu walk-forward (12 724 mecze, 7 lig, 2021-2026) trafność typów,
+  którym model dawał >= 65%, per liga i rynek. ⭐ = rynek mocny (>= 100 typów i >= 70% trafień), ▽ = słaby (>= 40 typów i <= 62%).
+- Mecze: ⭐/▽ na kafelkach i przy 1X2 (⭐ tylko dla typu >= 65%), rozwijana tabelka „⭐ Rynki w tej lidze” (mała próba wyszarzona).
+- Moje typy: znaczek przy typie; doradca kuponu wymienia typy ze słabych rynków i liczy typy z mocnych.
+- Trafność, nie zysk (bez kursów). Odświeżenie: `strength.build(wyniki_backtestu)` -> zapis do JSON.
+- Testy: `tests/test_v115.py`.
+
 ## 0.10.14 - doradca kuponu
 - „🧭 Doradca kuponu” przy szkicu (rozwinięty) i przy każdym kuponie w grze: ile typów średnio wejdzie, szansa całości
   („średnio raz na N kuponów”, ostrzeżenie przy > 6 typach lub < 5%), 3 typy, które najbardziej obniżają szansę (i szansa bez nich),

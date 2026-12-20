@@ -71,6 +71,8 @@ Do ok. 100 typów różnice ±10 pp to zwykle przypadek. Typy z PC i z Rendera s
 **Kursy w zatwierdzonym kuponie (od 0.10.5):** „✏️ Uzupełnij kursy” pod kuponem - wpisz kursy od bukmachera i „💾 Zapisz kursy”.
 Działa do rozliczenia typu; potem kurs jest zablokowany.
 **Kupon z Zestawienia (od 0.10.7):** w Zestawieniu „📝 Zapisz jako kupon w Moich typach” - od razu zatwierdzony kupon z kursami z Zestawienia.
+**Siła rynków w lidze (od 0.10.15):** na stronie Mecze ⭐ przy kafelku = rynek, na którym w tej lidze pewne typy (≥ 65%) wchodziły
+najczęściej (≥ 70%); ▽ = słaby rynek (≤ 62%). Tabelka „⭐ Rynki w tej lidze” u góry strony. To trafność, nie zysk.
 **Doradca kuponu (od 0.10.14):** „🧭 Doradca kuponu” pod szkicem i kuponem w grze - ile typów średnio wejdzie, jak rzadko wchodzi całość,
 które typy najbardziej ją obniżają, podział na mniejsze kupony i Twoja skuteczność w danym rodzaju typów.
 **Wydruk kuponu (od 0.10.4):** „🖨 Drukuj” przy szkicu lub przy kuponie otwiera kartkę z typami i procentami; w telefonie wybierz

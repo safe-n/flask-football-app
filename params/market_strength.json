@@ -1,0 +1,400 @@
+{
+ "opis": "Trafność typów z szansą modelu >= 65% (walk-forward)",
+ "prog": 0.65,
+ "ligi": {
+  "D1": {
+   "fav": {
+    "n": 230,
+    "trafnosc": 0.73,
+    "model": 0.725,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 430,
+    "trafnosc": 0.712,
+    "model": 0.711,
+    "ocena": "mocny"
+   },
+   "btts": {
+    "n": 315,
+    "trafnosc": 0.683,
+    "model": 0.679,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 452,
+    "trafnosc": 0.708,
+    "model": 0.691,
+    "ocena": "mocny"
+   },
+   "draw_2h": {
+    "n": 1019,
+    "trafnosc": 0.677,
+    "model": 0.69,
+    "ocena": ""
+   },
+   "either": {
+    "n": 88,
+    "trafnosc": 0.545,
+    "model": 0.669,
+    "ocena": "slaby"
+   },
+   "htft": {
+    "n": 59,
+    "trafnosc": 0.593,
+    "model": 0.7,
+    "ocena": "slaby"
+   },
+   "yel": {
+    "n": 266,
+    "trafnosc": 0.598,
+    "model": 0.691,
+    "ocena": "slaby"
+   },
+   "cor": {
+    "n": 136,
+    "trafnosc": 0.574,
+    "model": 0.68,
+    "ocena": "slaby"
+   }
+  },
+  "E0": {
+   "fav": {
+    "n": 214,
+    "trafnosc": 0.78,
+    "model": 0.718,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 133,
+    "trafnosc": 0.669,
+    "model": 0.679,
+    "ocena": ""
+   },
+   "btts": {
+    "n": 33,
+    "trafnosc": 0.697,
+    "model": 0.662,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 215,
+    "trafnosc": 0.707,
+    "model": 0.676,
+    "ocena": "mocny"
+   },
+   "draw_2h": {
+    "n": 1831,
+    "trafnosc": 0.668,
+    "model": 0.696,
+    "ocena": ""
+   },
+   "either": {
+    "n": 41,
+    "trafnosc": 0.585,
+    "model": 0.664,
+    "ocena": "slaby"
+   },
+   "htft": {
+    "n": 18,
+    "trafnosc": 0.833,
+    "model": 0.682,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 520,
+    "trafnosc": 0.64,
+    "model": 0.709,
+    "ocena": ""
+   },
+   "cor": {
+    "n": 263,
+    "trafnosc": 0.601,
+    "model": 0.688,
+    "ocena": "slaby"
+   }
+  },
+  "F1": {
+   "fav": {
+    "n": 158,
+    "trafnosc": 0.759,
+    "model": 0.711,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 114,
+    "trafnosc": 0.64,
+    "model": 0.683,
+    "ocena": ""
+   },
+   "btts": {
+    "n": 41,
+    "trafnosc": 0.561,
+    "model": 0.664,
+    "ocena": "slaby"
+   },
+   "draw_ht": {
+    "n": 115,
+    "trafnosc": 0.748,
+    "model": 0.678,
+    "ocena": "mocny"
+   },
+   "draw_2h": {
+    "n": 719,
+    "trafnosc": 0.708,
+    "model": 0.678,
+    "ocena": "mocny"
+   },
+   "either": {
+    "n": 336,
+    "trafnosc": 0.634,
+    "model": 0.666,
+    "ocena": ""
+   },
+   "htft": {
+    "n": 13,
+    "trafnosc": 0.692,
+    "model": 0.679,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 139,
+    "trafnosc": 0.604,
+    "model": 0.684,
+    "ocena": "slaby"
+   },
+   "cor": {
+    "n": 126,
+    "trafnosc": 0.579,
+    "model": 0.687,
+    "ocena": "slaby"
+   }
+  },
+  "I1": {
+   "fav": {
+    "n": 261,
+    "trafnosc": 0.713,
+    "model": 0.707,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 162,
+    "trafnosc": 0.611,
+    "model": 0.677,
+    "ocena": "slaby"
+   },
+   "btts": {
+    "n": 33,
+    "trafnosc": 0.515,
+    "model": 0.67,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 125,
+    "trafnosc": 0.64,
+    "model": 0.67,
+    "ocena": ""
+   },
+   "draw_2h": {
+    "n": 919,
+    "trafnosc": 0.678,
+    "model": 0.678,
+    "ocena": ""
+   },
+   "either": {
+    "n": 500,
+    "trafnosc": 0.652,
+    "model": 0.673,
+    "ocena": ""
+   },
+   "htft": {
+    "n": 5,
+    "trafnosc": 0.4,
+    "model": 0.667,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 941,
+    "trafnosc": 0.715,
+    "model": 0.709,
+    "ocena": "mocny"
+   },
+   "cor": {
+    "n": 281,
+    "trafnosc": 0.641,
+    "model": 0.688,
+    "ocena": ""
+   }
+  },
+  "N1": {
+   "fav": {
+    "n": 358,
+    "trafnosc": 0.737,
+    "model": 0.746,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 325,
+    "trafnosc": 0.723,
+    "model": 0.708,
+    "ocena": "mocny"
+   },
+   "btts": {
+    "n": 67,
+    "trafnosc": 0.657,
+    "model": 0.675,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 394,
+    "trafnosc": 0.734,
+    "model": 0.687,
+    "ocena": "mocny"
+   },
+   "draw_2h": {
+    "n": 1048,
+    "trafnosc": 0.696,
+    "model": 0.695,
+    "ocena": ""
+   },
+   "either": {
+    "n": 16,
+    "trafnosc": 0.562,
+    "model": 0.665,
+    "ocena": ""
+   },
+   "htft": {
+    "n": 78,
+    "trafnosc": 0.731,
+    "model": 0.688,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 960,
+    "trafnosc": 0.66,
+    "model": 0.709,
+    "ocena": ""
+   },
+   "cor": {
+    "n": 157,
+    "trafnosc": 0.618,
+    "model": 0.699,
+    "ocena": "slaby"
+   }
+  },
+  "P1": {
+   "fav": {
+    "n": 385,
+    "trafnosc": 0.831,
+    "model": 0.738,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 183,
+    "trafnosc": 0.617,
+    "model": 0.682,
+    "ocena": "slaby"
+   },
+   "btts": {
+    "n": 13,
+    "trafnosc": 0.385,
+    "model": 0.666,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 202,
+    "trafnosc": 0.708,
+    "model": 0.684,
+    "ocena": "mocny"
+   },
+   "draw_2h": {
+    "n": 446,
+    "trafnosc": 0.709,
+    "model": 0.691,
+    "ocena": "mocny"
+   },
+   "either": {
+    "n": 766,
+    "trafnosc": 0.672,
+    "model": 0.678,
+    "ocena": ""
+   },
+   "htft": {
+    "n": 55,
+    "trafnosc": 0.673,
+    "model": 0.684,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 1451,
+    "trafnosc": 0.749,
+    "model": 0.774,
+    "ocena": "mocny"
+   },
+   "cor": {
+    "n": 208,
+    "trafnosc": 0.639,
+    "model": 0.693,
+    "ocena": ""
+   }
+  },
+  "SP1": {
+   "fav": {
+    "n": 202,
+    "trafnosc": 0.827,
+    "model": 0.714,
+    "ocena": "mocny"
+   },
+   "ou25": {
+    "n": 279,
+    "trafnosc": 0.681,
+    "model": 0.682,
+    "ocena": ""
+   },
+   "btts": {
+    "n": 24,
+    "trafnosc": 0.667,
+    "model": 0.664,
+    "ocena": ""
+   },
+   "draw_ht": {
+    "n": 115,
+    "trafnosc": 0.635,
+    "model": 0.673,
+    "ocena": ""
+   },
+   "draw_2h": {
+    "n": 536,
+    "trafnosc": 0.705,
+    "model": 0.684,
+    "ocena": "mocny"
+   },
+   "either": {
+    "n": 977,
+    "trafnosc": 0.678,
+    "model": 0.683,
+    "ocena": ""
+   },
+   "htft": {
+    "n": 12,
+    "trafnosc": 0.667,
+    "model": 0.659,
+    "ocena": ""
+   },
+   "yel": {
+    "n": 1426,
+    "trafnosc": 0.703,
+    "model": 0.747,
+    "ocena": "mocny"
+   },
+   "cor": {
+    "n": 399,
+    "trafnosc": 0.632,
+    "model": 0.704,
+    "ocena": ""
+   }
+  }
+ },
+ "okres": "2021-08-06 – 2026-12-14",
+ "meczow": 12724
+}
