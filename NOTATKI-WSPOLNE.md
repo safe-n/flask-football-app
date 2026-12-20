@@ -40,6 +40,7 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-20 · piłka 0.10.14** (wątek piłki): doradca kuponu w Moich typach (`picks.advise`, makro `rada` w `templates/picks.html`).
 - **2026-12-20 · piłka 0.10.13** (wątek piłki): kalibracja rynków `params/market_calib.json` stosowana w `MatchPredictor.predict`
   (nowy argument `market_calib`, ładowany przez `params.build_predictor`). Procenty kartek/rożnych/BTTS na skrajach niższe/wyższe niż wcześniej.
 - **2026-12-20 · piłka 0.10.12** (wątek piłki): badanie H2H na wszystkich rynkach (walk-forward, 7 lig, ~12,7 tys. meczów) - brak poprawy

@@ -1,3 +1,10 @@
+## 0.10.14 - doradca kuponu
+- „🧭 Doradca kuponu” przy szkicu (rozwinięty) i przy każdym kuponie w grze: ile typów średnio wejdzie, szansa całości
+  („średnio raz na N kuponów”, ostrzeżenie przy > 6 typach lub < 5%), 3 typy, które najbardziej obniżają szansę (i szansa bez nich),
+  podział na mniejsze kupony po maks. 4 typy (najmocniejsze razem, każdy mecz w jednej grupie) z szansą każdego i szansą,
+  że wejdzie przynajmniej jeden, oraz Twoja skuteczność w rodzajach typów z kuponu (z rozliczonych typów, „mała próba” poniżej 30).
+- Testy: `tests/test_v114.py`.
+
 ## 0.10.13 - kalibracja rynków (procenty bliżej prawdy na skrajach)
 - Backtest walk-forward 7 lig 2021-2026 (~12,7 tys. meczów, prognozy wyłącznie z przeszłości): średnio model był dobrze skalibrowany,
   ale na skrajach zbyt pewny siebie - wysokie procenty za wysokie, niskie za niskie. Przykłady (sezony od 07.2024):

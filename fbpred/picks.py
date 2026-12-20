@@ -273,6 +273,44 @@ def joint(legs_df: pd.DataFrame) -> tuple[float | None, float | None]:
     return p, odds
 
 
+def advise(legs_df: pd.DataFrame, history: pd.DataFrame | None = None, group: int = 4) -> dict | None:
+    """Doradca kuponu (0.10.14): ile typów średnio wejdzie, jak często wchodzi całość, które typy najbardziej ją obniżają,
+    podział na mniejsze kupony i Twoja skuteczność w danym rodzaju typu (z rozliczonych typów w `history`).
+
+    Typy z tego samego meczu nie są niezależne - wtedy szansa całości jest przybliżeniem (iloczyn) i zaznaczamy to."""
+    live = legs_df[legs_df.status.isin(["open", "hit"])] if "status" in legs_df else legs_df
+    live = live[live.p.notna()]
+    if len(live) < 2:
+        return None
+    ps = live.p.astype(float).values
+    p_all = float(np.prod(ps))
+    skill = {}
+    if history is not None and len(history):
+        done = history[history.status.isin(["hit", "miss"])]
+        for g, gg in done.groupby("grp"):
+            skill[g] = {"n": len(gg), "hit": int((gg.status == "hit").sum()), "exp": float(gg.p.mean())}
+    legs = []
+    for r in live.itertuples():
+        legs.append({"id": int(r.id), "mecz": f"{r.home} – {r.away}", "label": r.label, "p": float(r.p),
+                     "bez": p_all / float(r.p) if r.p else None, "skill": skill.get(r.grp), "grp": r.grp})
+    weakest = sorted(legs, key=lambda l: l["p"])[:3]
+    # podział: najmocniejsze typy razem, grupy po `group`, każdy mecz w jednej grupie
+    order = sorted(legs, key=lambda l: -l["p"])
+    groups: list[list[dict]] = []
+    for l in order:
+        for g in groups:
+            if len(g) < group and all(x["mecz"] != l["mecz"] for x in g):
+                g.append(l)
+                break
+        else:
+            groups.append([l])
+    split = [{"legs": g, "p": float(np.prod([x["p"] for x in g]))} for g in groups]
+    return {"n": len(legs), "p_all": p_all, "once_in": (1 / p_all) if p_all > 0 else None, "exp_hits": float(ps.sum()),
+            "same_match": not independent(live), "weakest": weakest, "split": split, "legs": legs,
+            "p_any_group": 1 - float(np.prod([1 - g["p"] for g in split])) if len(split) > 1 else None,
+            "warn": len(legs) > 6 or p_all < 0.05}
+
+
 def coupon_status(legs_df: pd.DataFrame) -> str:
     st = set(legs_df.status)
     if "miss" in st:

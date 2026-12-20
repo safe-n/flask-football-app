@@ -614,11 +614,14 @@ def create_app() -> Flask:
             cps = [c for c in cps if any(l["league"] == only for l in c["legs"])]
         if since:
             cps = [c for c in cps if str(c["created_at"])[:10] >= since]
+        hist_all = picks_mod.load(conn)
         for c in cps:
             c["date"] = pd.Timestamp(c["created_at"]).tz_convert(config.TZ).strftime("%d.%m.%Y %H:%M")
+            c["rada"] = picks_mod.advise(pd.DataFrame(c["legs"]), hist_all) if c["status"] == "open" else None
         return render_template("picks.html", title="Moje typy", league=league, leagues=league_options(), s=picks_mod.summary(df),
                                filters=filters, days=days, only=only, draft=picks_mod._records(dr), d_p=d_p, d_odds=d_odds,
                                d_same=len(dr) > 0 and not picks_mod.independent(dr), coupons=cps,
+                               d_rada=picks_mod.advise(dr, hist_all) if len(dr) else None,
                                cs=picks_mod.coupon_summary(cps), msg=request.args.get("msg") or (None if picks_ready() else PICKS_WAIT), persisted=gh_store.enabled(),
                                lname=lg_cat.name, now=pd.Timestamp.now(tz=config.TZ).strftime("%Y-%m-%d %H:%M"))
 

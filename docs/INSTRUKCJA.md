@@ -71,6 +71,8 @@ Do ok. 100 typów różnice ±10 pp to zwykle przypadek. Typy z PC i z Rendera s
 **Kursy w zatwierdzonym kuponie (od 0.10.5):** „✏️ Uzupełnij kursy” pod kuponem - wpisz kursy od bukmachera i „💾 Zapisz kursy”.
 Działa do rozliczenia typu; potem kurs jest zablokowany.
 **Kupon z Zestawienia (od 0.10.7):** w Zestawieniu „📝 Zapisz jako kupon w Moich typach” - od razu zatwierdzony kupon z kursami z Zestawienia.
+**Doradca kuponu (od 0.10.14):** „🧭 Doradca kuponu” pod szkicem i kuponem w grze - ile typów średnio wejdzie, jak rzadko wchodzi całość,
+które typy najbardziej ją obniżają, podział na mniejsze kupony i Twoja skuteczność w danym rodzaju typów.
 **Wydruk kuponu (od 0.10.4):** „🖨 Drukuj” przy szkicu lub przy kuponie otwiera kartkę z typami i procentami; w telefonie wybierz
 „Zapisz jako PDF”, by mieć plik.
 **Pomarańczowa ramka (od 0.10.3)** = odwrócony Over: gdy O2.5, Żółte O3.5 lub Rożne O9.5 wypada wyraźnie poniżej średniej ligi (czerwona ramka)

@@ -13,6 +13,13 @@
 <td class="c"><b>{{ pc(r.p) }}</b>{% if r.ref is not none %}<br><small class="m">odn. {{ pc(r.ref) }}</small>{% endif %}</td>
 <td class="c">{% if editable %}<form method="post" action="/picks/{{ r.id }}/kurs?league={{ league }}"><input name="kurs" inputmode="decimal" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs" onchange="this.form.submit()"></form>{% else %}{{ '%.2f'|format(r.kurs) if r.kurs else '–' }}{% endif %}</td>
 <td class="r">{{ {'open':'w grze','hit':'✓','miss':'✗','void':'zwrot'}[r.status] }}</td></tr>{% endmacro %}
+{% macro rada(a, opened) %}{% if a %}<details class="noprint rada"{{ ' open' if opened }}><summary><b>🧭 Doradca kuponu</b>{% if a.warn %} <span class="warn">⚠ kupon wchodzi średnio raz na {{ '%.0f'|format(a.once_in) if a.once_in and a.once_in < 100000 else 'bardzo wiele' }} razy</span>{% endif %}</summary>
+<p>Typów: <b>{{ a.n }}</b>. Średnio wejdzie ok. <b>{{ '%.1f'|format(a.exp_hits) }} z {{ a.n }}</b>, ale cały kupon tylko z szansą <b>{{ pc1(a.p_all) }}</b>{% if a.once_in %} (średnio raz na {{ '%.0f'|format(a.once_in) if a.once_in < 100000 else 'ponad 100 tys.' }} kuponów){% endif %}.{% if a.same_match %} <span class="m">Kilka typów z jednego meczu - szansa całości to przybliżenie.</span>{% endif %}</p>
+<p><b>Najbardziej obniżają szansę:</b></p><ul>{% for l in a.weakest %}<li>{{ l.mecz }} - {{ l.label }} ({{ pc(l.p) }}): bez niego {{ pc1(l.bez) }}</li>{% endfor %}</ul>
+{% if a.split|length > 1 %}<p><b>Podział na {{ a.split|length }} mniejsze kupony</b> (najmocniejsze typy razem, każdy mecz w jednym):</p><ol>{% for g in a.split %}<li><b>{{ pc1(g.p) }}</b> - {% for l in g.legs %}{{ l.mecz }}: {{ l.label }} ({{ pc(l.p) }}){{ ', ' if not loop.last }}{% endfor %}</li>{% endfor %}</ol>
+<p class="m">Szansa, że wejdzie przynajmniej jeden z nich: <b>{{ pc(a.p_any_group) }}</b>. Przy stawce 1 j. na każdy kupon wydajesz {{ a.split|length }} j. - opłaca się, gdy kursy są wyższe od uczciwych (1/szansa).</p>{% endif %}
+<p><b>Twoja skuteczność w rodzajach typów z tego kuponu</b> (rozliczone typy):</p><ul>{% for g, n in a.legs|groupby('grp') %}{% set sk = n[0].skill %}<li>{{ g }} ({{ n|length }} na kuponie): {% if sk %}<b>{{ sk.hit }}/{{ sk.n }}</b> ({{ pc(sk.hit / sk.n) }}, oczekiwane {{ pc(sk.exp) }}){% if sk.n < 30 %} <span class="m">- mała próba</span>{% endif %}{% else %}<span class="m">brak historii</span>{% endif %}</li>{% endfor %}</ul>
+</details>{% endif %}{% endmacro %}
 {% block body %}
 <div class="printonly"><b>Moje typy (piłka nożna)</b> · wydruk {{ now }} · {{ 'ostatnie ' ~ days ~ ' dni' if days != 'all' else 'cały okres' }}{{ ' · ' ~ lname(only) if only else '' }}</div>
 {% if msg %}<div class="card noprint"><b>{{ msg }}</b></div>{% endif %}
@@ -27,6 +34,7 @@
 <table class="pt"><tr><th class="l">mecz · typ</th><th>szansa</th><th>kurs</th><th>wynik</th></tr>{% for r in draft %}{{ legrow(r, True) }}{% endfor %}</table>
 <p class="m">{% if d_same %}W szkicu są dwa typy z tego samego meczu - nie są niezależne, więc szansy łącznej nie liczymy (bukmacher zwykle też nie łączy ich w AKO).{% else %}Szansa wszystkich wg modelu: <b>{{ pc1(d_p) }}</b> (uczciwy kurs {{ '%.2f'|format(1/d_p) if d_p and d_p > 0.001 else '–' }}).{% endif %}
 {% if d_odds %}Kurs {{ 'AKO' if draft|length > 1 else '' }} <b>{{ '%.2f'|format(d_odds) }}</b>.{% else %}Bez kompletu kursów - kupon zapisze się jako zestaw typów.{% endif %}</p>
+{{ rada(d_rada, True) }}
 <form method="post" action="/picks/confirm?league={{ league }}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input name="note" placeholder="notatka (opcjonalnie)" style="flex:1 1 160px;font-size:15px;padding:5px" maxlength="200"><button class="add" style="padding:8px 14px">✅ Zatwierdź kupon</button></form>
 {% else %}<p class="m">Pusty - kliknij kafelki z procentami w zakładce Mecze.</p>{% endif %}
 </div>
@@ -48,6 +56,7 @@
 <span><span class="st {{ c.status }}">{{ {'open':'w grze','won':'wszedł','lost':'nie wszedł','void':'zwrot'}[c.status] }}</span>{% if c.profit is not none %} <span class="{{ 'pos' if c.profit > 0 else 'neg' }}">{{ '%+.2f'|format(c.profit) }} j.</span>{% endif %}</span></div>
 <div class="m">{{ c.date }} · {{ c.n }} typ(ów){% if c.p is not none %} · szansa całości wg modelu {{ pc1(c.p) }}{% else %} · typy z jednego meczu (bez szansy łącznej){% endif %}{% if c.note %} · {{ c.note }}{% endif %}</div>
 <table class="pt">{% for r in c.legs %}{{ legrow(r, False) }}{% endfor %}</table>
+{{ rada(c.rada, False) }}
 {% set open_legs = c.legs|selectattr('status', 'equalto', 'open')|list %}
 {% if open_legs %}<details class="noprint kf"{% if c.legs|rejectattr('kurs')|list and c.status == 'open' %} open{% endif %}><summary><b>✏️ {{ 'Uzupełnij' if c.legs|rejectattr('kurs')|list else 'Popraw' }} kursy</b> <span class="m">(np. przepisane z bukmachera; do rozliczenia typu)</span></summary>
 <form method="post" action="/picks/coupon/{{ c.id }}/kursy?league={{ league }}">
