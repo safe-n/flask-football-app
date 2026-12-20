@@ -183,6 +183,7 @@ def create_app() -> Flask:
                 items.append({"row": r, "p": pred, "picks": value_picks(pred, r), "hl": stats.highlights(pred, base, margin),
                               "tiles": stats.tiles(pred, base, margin), "h2h": hh,
                               "h2h_flag": h2h_mod.flag(hh, x["1"], x["2"], r["home"], r["away"]),
+                              "h2h_trend": h2h_mod.trends(hh, pred["goals"].get("btts_yes"), pred["goals"].get("over_2.5"), x.get("X")),
                               "form_h": {"all": h2h_mod.form(hist_df, r["home"]), "venue": h2h_mod.form(hist_df, r["home"], venue="home")},
                               "form_a": {"all": h2h_mod.form(hist_df, r["away"]), "venue": h2h_mod.form(hist_df, r["away"], venue="away")}})
         now = pd.Timestamp.now(tz="UTC")

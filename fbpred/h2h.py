@@ -64,6 +64,31 @@ def flag(h: dict, p_home: float, p_away: float, home: str, away: str, min_n: int
     return None
 
 
+def trends(h: dict, p_btts: float | None, p_over25: float | None, p_draw: float | None,
+           min_n: int = 4, strong: float = 0.8) -> str | None:
+    """Wyraźne serie w ostatnich spotkaniach H2H (BTTS, Over 2.5, remisy) obok procentu modelu - tylko informacja (0.10.12).
+
+    Procentów NIE zmieniamy: test na ~12 700 meczach (7 lig, 2021-2026, prognozy tylko z przeszłości) pokazał, że dołożenie H2H
+    nie poprawia prognoz w żadnym rynku - model już to widzi w sile ataku/obrony drużyn (np. przy BTTS 5/5 model daje śr. 58%,
+    naprawdę wchodzi 56%). Serie pokazujemy, bo to przydatna podpowiedź przy własnej decyzji."""
+    ms = h.get("matches") or []
+    n = len(ms)
+    if n < min_n:
+        return None
+    btts = sum(1 for m in ms if m["hg"] > 0 and m["ag"] > 0)
+    over = sum(1 for m in ms if m["hg"] + m["ag"] > 2.5)
+    draws = sum(1 for m in ms if m["hg"] == m["ag"])
+    pc = (lambda x: f" (model {100 * x:.0f}%)" if x is not None else "")
+    out = []
+    if btts / n >= strong or btts / n <= 1 - strong:
+        out.append(f"obie strzeliły {btts}/{n}{pc(p_btts)}")
+    if over / n >= strong or over / n <= 1 - strong:
+        out.append(f"Over 2.5 {over}/{n}{pc(p_over25)}")
+    if draws / n >= 0.6:
+        out.append(f"remis {draws}/{n}{pc(p_draw)}")
+    return "H2H: " + " · ".join(out) if out else None
+
+
 # ---------------------------------------------------------------------------------------------------------------------
 # Test: czy H2H wnosi informację ponad kursy bukmachera?  (komenda `h2h-test`)
 # ---------------------------------------------------------------------------------------------------------------------

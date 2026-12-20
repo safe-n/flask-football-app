@@ -18,6 +18,7 @@
     <span class="m">bilans w bazie: {{ it.h2h.w }}W {{ it.h2h.d }}R {{ it.h2h.l }}P</span></div>
   {% else %}<div class="pgrow"><span class="m"><b>H2H</b>: brak spotkań w bazie</span></div>{% endif %}
   {% if it.h2h_flag %}<div class="pick">⚑ {{ it.h2h_flag }}</div>{% endif %}
+  {% if it.h2h_trend %}<div class="pick" title="Tylko informacja: test na ~12 700 meczach pokazał, że dokładanie H2H nie poprawia prognoz - model już to uwzględnia w sile drużyn.">ℹ {{ it.h2h_trend }}</div>{% endif %}
   <div class="pgrow"><span class="m">{{ p.home }}:</span>{% for f in it.form_h.all %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}
     <span class="m">· u siebie:</span>{% for f in it.form_h.venue %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}</div>
   <div class="pgrow"><span class="m">{{ p.away }}:</span>{% for f in it.form_a.all %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}

@@ -40,6 +40,8 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-20 · piłka 0.10.12** (wątek piłki): badanie H2H na wszystkich rynkach (walk-forward, 7 lig, ~12,7 tys. meczów) - brak poprawy
+  prognoz; H2H tylko jako informacja „ℹ H2H: …” na kartach meczów (`h2h.trends`). Wniosek może przydać się tenisowi (H2H zawodników).
 - **2026-12-19 · piłka 0.10.11** (wątek piłki): 🗑 usuwanie typu także z zatwierdzonego kuponu (do rozliczenia) - odejście od wzorca tenisa na prośbę użytkownika.
 - **2026-12-14 · piłka 0.10.10** (wątek piłki): `.github/workflows/weekly.yml` (historia piłki) codziennie 04:40 UTC zamiast w poniedziałki.
   Nazwa pliku bez zmian. Każdy commit historii = wdrożenie Rendera (jak przy „daily”). Tenisowych workflow nie ruszano.

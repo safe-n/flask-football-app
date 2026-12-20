@@ -1,3 +1,11 @@
+## 0.10.12 - informacja o seriach H2H
+- Na kartach meczów: „ℹ H2H: obie strzeliły 5/5 (model 48%) · Over 2.5 1/5 (model 43%) · remis 4/5 (model 28%)”, gdy w co najmniej
+  4 ostatnich spotkaniach jest wyraźna seria (BTTS/Over ≥ 80% lub ≤ 20%, remisy ≥ 60%). Tylko informacja - procenty bez zmian.
+- Dlaczego bez zmiany procentów: test na ~12 700 meczach (7 lig, 2021-2026, prognozy wyłącznie z przeszłości, waga H2H dobrana
+  na sezonach do 06.2024, sprawdzona na późniejszych) - dołożenie H2H nie poprawiło żadnego rynku (1X2, Over 2.5, BTTS, remisy
+  w połowach, kartki, rożne); poprawy w granicach przypadku. Przy serii BTTS 5/5 model daje śr. 58%, naprawdę 56%.
+- Testy: `tests/test_v112.py`.
+
 ## 0.10.11 - usuwanie pozycji z kuponu
 - Przy każdym typie „w grze” (w szkicu i w zatwierdzonym kuponie) widoczny przycisk „🗑 usuń” z potwierdzeniem.
   Z zatwierdzonego kuponu można usunąć typ do chwili rozliczenia; rozliczone zostają. Kliknięcie kafelka w Meczach
