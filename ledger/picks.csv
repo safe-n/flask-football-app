@@ -104,3 +104,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 111,2026-12-19T09:08:01+00:00,SP1~2026-12-19~Barcelona~Sociedad~o2.5,SP1,2026-12-19,Barcelona,Sociedad,o2.5,Over 2.5 goli,Over goli,0.6773,0.5081256771397616,,hit,2026-12-20T12:13:52+00:00,8.0
 112,2026-12-19T09:08:04+00:00,SP1~2026-12-19~Barcelona~Sociedad~c9.5,SP1,2026-12-19,Barcelona,Sociedad,c9.5,Rożne over 9.5,Rożne,0.5718,0.48590021691973967,,open,,8.0
 113,2026-12-20T12:15:46+00:00,SP1~2026-12-20~Vallecano~Malaga~1,SP1,2026-12-20,Vallecano,Malaga,1,1 – gospodarz wygra,Zwycięzca – faworyt,0.6197,0.6197,1.57,open,,
+114,2026-12-20T12:16:42+00:00,SP1~2026-12-20~Alaves~Elche~y3.5,SP1,2026-12-20,Alaves,Elche,y3.5,Żółte kartki over 3.5,Kartki,0.7148,0.6366594360086768,,open,,
