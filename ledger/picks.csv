@@ -90,7 +90,7 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 96,2026-12-18T20:45:42+00:00,E0~2026-12-19~Brentford~Newcastle~btts,E0,2026-12-19,Brentford,Newcastle,btts,Obie strzelą (BTTS tak),BTTS,0.602,0.5582417582417583,,hit,2026-12-20T10:33:26+00:00,8
 97,2026-12-18T20:45:45+00:00,E0~2026-12-19~Bournemouth~Coventry~o2.5,E0,2026-12-19,Bournemouth,Coventry,o2.5,Over 2.5 goli,Over goli,0.6353,0.5483516483516484,,miss,2026-12-20T10:33:26+00:00,8
 98,2026-12-18T20:45:50+00:00,E0~2026-12-19~Leeds~Fulham~d_htft,E0,2026-12-19,Leeds,Fulham,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.5783,0.49230769230769234,,hit,2026-12-20T10:33:26+00:00,8
-99,2026-12-18T20:45:53+00:00,E0~2026-12-19~Man City~Hull~c9.5,E0,2026-12-19,Man City,Hull,c9.5,Rożne over 9.5,Rożne,0.7178,0.5681318681318681,,open,,8
+99,2026-12-18T20:45:53+00:00,E0~2026-12-19~Man City~Hull~c9.5,E0,2026-12-19,Man City,Hull,c9.5,Rożne over 9.5,Rożne,0.7178,0.5681318681318681,,miss,2026-12-20T16:53:18+00:00,8
 100,2026-12-18T20:45:55+00:00,E0~2026-12-19~Liverpool~Tottenham~c9.5,E0,2026-12-19,Liverpool,Tottenham,c9.5,Rożne over 9.5,Rożne,0.6521,0.5681318681318681,,open,,8
 101,2026-12-19T08:33:48+00:00,I1~2026-12-19~Milan~Como~btts,I1,2026-12-19,Milan,Como,btts,Obie strzelą (BTTS tak),BTTS,0.5262,0.49340659340659343,,hit,2026-12-20T10:33:26+00:00,8
 102,2026-12-19T08:34:05+00:00,I1~2026-12-19~Roma~Juventus~d_either,I1,2026-12-19,Roma,Juventus,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6612,0.6208791208791209,,miss,2026-12-20T10:33:26+00:00,8
