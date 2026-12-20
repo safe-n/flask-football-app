@@ -1,3 +1,12 @@
+## 0.10.13 - kalibracja rynków (procenty bliżej prawdy na skrajach)
+- Backtest walk-forward 7 lig 2021-2026 (~12,7 tys. meczów, prognozy wyłącznie z przeszłości): średnio model był dobrze skalibrowany,
+  ale na skrajach zbyt pewny siebie - wysokie procenty za wysokie, niskie za niskie. Przykłady (sezony od 07.2024):
+  Żółte O3.5 > 80%: model 83%, naprawdę 73%; Rożne O9.5 70-80%: model 73%, naprawdę 59%; Żółte O3.5 < 30%: model 27%, naprawdę 36%.
+- Korekta p' = sigmoid(a + b·logit(p)) (`params/market_calib.json`) dla Over/Under 2.5, BTTS, remisu w 2. połowie, Żółtych 3.5 i Rożnych 9.5.
+  Sprawdzona „poza ligą” (dopasowanie na 6 ligach, test na 7.): poprawa w 6 z 7 lig; Serie A pominięta (tam szkodziła).
+  Inne linie (np. Żółte 4.5, Over 1.5) bez zmian - brak dowodu. 1X2 bez zmian (aplikacja pokazuje rynek).
+- Strona Dane: „kalibracja_rynkow: tak/nie”. Testy: `tests/test_v113.py`.
+
 ## 0.10.12 - informacja o seriach H2H
 - Na kartach meczów: „ℹ H2H: obie strzeliły 5/5 (model 48%) · Over 2.5 1/5 (model 43%) · remis 4/5 (model 28%)”, gdy w co najmniej
   4 ostatnich spotkaniach jest wyraźna seria (BTTS/Over ≥ 80% lub ≤ 20%, remisy ≥ 60%). Tylko informacja - procenty bez zmian.

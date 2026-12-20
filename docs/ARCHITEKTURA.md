@@ -70,7 +70,7 @@
 | Dziennik prognoz | tabela `predictions` + `ledger/predictions.csv` (Actions) + gałąź `ledger-data` (aplikacja) | tak, **jeśli** na Renderze są `GITHUB_TOKEN` i `GITHUB_REPO` |
 | Moje zakłady | tabela `bets` + `ledger/bets.csv` na `ledger-data` | jak wyżej |
 | Moje typy i ich kupony (0.10.0) | tabele `picks`, `pick_coupons` + `ledger/picks.csv`, `ledger/pick_coupons.csv` na `ledger-data` | jak wyżej |
-| Parametry modeli | `params/*.json` w repo | tak |
+| Parametry modeli | `params/*.json` w repo (w tym `market_calib.json` - kalibracja rynków od 0.10.13) | tak |
 | Koszyk (Zestawienie), stawka | `localStorage` przeglądarki (`fb_coupon`, `fb_stake`) | per przeglądarka |
 
 Kopia lokalna na PC używa `DB_PATH=data\football_local.db` i `LEDGER_BRANCH=ledger-data-local` – nie miesza się z Renderem.

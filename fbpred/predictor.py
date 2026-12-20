@@ -37,7 +37,7 @@ class MatchPredictor:
 
     def __init__(self, df: pd.DataFrame, as_of=None, min_rows: int = 80,
                  xi: float = 0.0019, ridge: float = 10.0, shot_weight: float = 0.0,
-                 calib: dict | None = None, calendar=None, fatigue: dict | None = None):
+                 calib: dict | None = None, calendar=None, fatigue: dict | None = None, market_calib: dict | None = None):
         self.as_of = pd.Timestamp(as_of) if as_of is not None else df["date"].max()
         self.n_matches = len(df)
         self.goals = DixonColes(xi=xi, ridge=ridge).fit(df, self.as_of)
@@ -46,6 +46,7 @@ class MatchPredictor:
         self.calib = calib or {}          # {'draw_ht': +0.05, ...} - przesunięcia logitów z `tune`
         self.calendar = calendar          # rest.Calendar - dni odpoczynku (informacyjnie; korekta tylko z istotnymi współczynnikami)
         self.fatigue = fatigue or {}      # {'own_short': -0.1, ...} z `fatigue-test --apply`
+        self.mcal = market_calib or {}    # {'btts': [a, b], ...} - kalibracja rynków (params/market_calib.json, 0.10.13)
         self.conv = (0.3, 0.3)
 
         def ok(cols):
@@ -148,7 +149,32 @@ class MatchPredictor:
             out["yellow"] = self._count(self.yellow, home, away, referee, YELLOW_LINES, 15)
         if self.corners:
             out["corners"] = self._count(self.corners, home, away, None, CORNER_LINES, 30)
+        if self.mcal:
+            self._market_calib(out)
         return out
+
+    def _market_calib(self, out: dict) -> None:
+        """p' = sigmoid(a + b*logit(p)) tylko na liniach sprawdzonych w backteście; komplementy liczone od nowa."""
+        def f(key, p):
+            ab = self.mcal.get(key)
+            if not ab or p is None:
+                return p
+            q = min(max(float(p), 1e-6), 1 - 1e-6)
+            return _r(1.0 / (1.0 + np.exp(-(ab[0] + ab[1] * np.log(q / (1 - q))))))
+        g = out["goals"]
+        if "over25" in self.mcal:
+            g["over_2.5"] = f("over25", g["over_2.5"])
+            g["under_2.5"] = _r(1 - g["over_2.5"])
+        if "btts" in self.mcal:
+            g["btts_yes"] = f("btts", g["btts_yes"])
+            g["btts_no"] = _r(1 - g["btts_yes"])
+        if "halves" in out and "draw_2h" in self.mcal:
+            out["halves"]["draw_2h"] = f("draw_2h", out["halves"]["draw_2h"])
+        if "yellow" in out and "yellow" in self.mcal:
+            out["yellow"]["over"]["3.5"] = f("yellow", out["yellow"]["over"]["3.5"])
+        if "corners" in out and "corners" in self.mcal:
+            out["corners"]["over"]["9.5"] = f("corners", out["corners"]["over"]["9.5"])
+        out["market_calib"] = True
 
     def _halves(self, home: str, away: str, ft_draw: float, A: tuple[float, float] = (1.0, 1.0)) -> dict:
         def mat(model):

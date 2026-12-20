@@ -1,0 +1,28 @@
+{
+  "_opis": "Kalibracja rynków (0.10.13): p' = sigmoid(a + b*logit(p)) dla linii sprawdzonych w backteście (Over/Under 2.5, BTTS, remis w 2. połowie, Żółte 3.5, Rożne 9.5). Dopasowane na walk-forward 7 lig 2021-2026 (~12,7 tys. meczów). b < 1 = model był zbyt pewny siebie na skrajach. Serie A (I1) pominięta - tam korekta pogarszała prognozy.",
+  "rynki": {
+    "over25": [
+      0.08,
+      0.88
+    ],
+    "btts": [
+      0.087,
+      0.721
+    ],
+    "draw_2h": [
+      -0.284,
+      0.623
+    ],
+    "yellow": [
+      0.071,
+      0.763
+    ],
+    "corners": [
+      0.068,
+      0.629
+    ]
+  },
+  "pomin_ligi": [
+    "I1"
+  ]
+}
