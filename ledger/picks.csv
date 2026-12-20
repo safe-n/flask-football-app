@@ -112,3 +112,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 120,2026-12-20T12:21:13+00:00,E0~2026-12-20~Arsenal~Man United~o2.5,E0,2026-12-20,Arsenal,Man United,o2.5,Over 2.5 goli,Over goli,0.5611,0.5497267759562842,1.44,open,,
 121,2026-12-20T12:23:50+00:00,I1~2026-12-20~Venezia~Monza~d_either,I1,2026-12-20,Venezia,Monza,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6684,0.6174863387978142,,open,,
 122,2026-12-20T12:23:58+00:00,I1~2026-12-20~Genoa~Udinese~d_either,I1,2026-12-20,Genoa,Udinese,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6674,0.6174863387978142,,open,,
+123,2026-12-20T12:24:23+00:00,I1~2026-12-20~Atalanta~Napoli~btts,I1,2026-12-20,Atalanta,Napoli,btts,Obie strzelą (BTTS tak),BTTS,0.5536,0.49508196721311476,,open,,
