@@ -109,3 +109,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 116,2026-12-20T12:17:14+00:00,SP1~2026-12-20~La Coruna~Real Madrid~c9.5,SP1,2026-12-20,La Coruna,Real Madrid,c9.5,Rożne over 9.5,Rożne,0.6333,0.48590021691973967,,open,,
 117,2026-12-20T12:20:32+00:00,E0~2026-12-20~Sunderland~Crystal Palace~d_either,E0,2026-12-20,Sunderland,Crystal Palace,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6167,0.5836065573770491,,open,,
 118,2026-12-20T12:20:44+00:00,E0~2026-12-20~Nott'm Forest~Everton~d_either,E0,2026-12-20,Nott'm Forest,Everton,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6331,0.5836065573770491,,open,,
+120,2026-12-20T12:21:13+00:00,E0~2026-12-20~Arsenal~Man United~o2.5,E0,2026-12-20,Arsenal,Man United,o2.5,Over 2.5 goli,Over goli,0.5611,0.5497267759562842,1.44,open,,
