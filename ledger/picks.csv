@@ -86,18 +86,18 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 91,2026-12-13T13:43:11+00:00,P1~2026-12-13~Porto~Estrela~c9.5,P1,2026-12-13,Porto,Estrela,c9.5,Rożne over 9.5,Rożne,0.5363,0.45604395604395603,,miss,2026-12-14T16:01:37+00:00,7
 92,2026-12-13T13:44:03+00:00,SP1~2026-12-13~La Coruna~Ath Bilbao~c9.5,SP1,2026-12-13,La Coruna,Ath Bilbao,c9.5,Rożne over 9.5,Rożne,0.616,0.4857456140350877,,hit,2026-12-14T16:01:38+00:00,7
 93,2026-12-13T13:44:42+00:00,SP1~2026-12-13~Sociedad~Getafe~y3.5,SP1,2026-12-13,Sociedad,Getafe,y3.5,Żółte kartki over 3.5,Kartki,0.8238,0.6370614035087719,,hit,2026-12-14T16:01:39+00:00,7
-94,2026-12-18T20:45:12+00:00,E0~2026-12-19~Brentford~Newcastle~d_2h,E0,2026-12-19,Brentford,Newcastle,d_2h,Remis w 2. połowie,Remisy w połowach,0.3129,0.35604395604395606,,open,,8
-96,2026-12-18T20:45:42+00:00,E0~2026-12-19~Brentford~Newcastle~btts,E0,2026-12-19,Brentford,Newcastle,btts,Obie strzelą (BTTS tak),BTTS,0.602,0.5582417582417583,,open,,8
-97,2026-12-18T20:45:45+00:00,E0~2026-12-19~Bournemouth~Coventry~o2.5,E0,2026-12-19,Bournemouth,Coventry,o2.5,Over 2.5 goli,Over goli,0.6353,0.5483516483516484,,open,,8
-98,2026-12-18T20:45:50+00:00,E0~2026-12-19~Leeds~Fulham~d_htft,E0,2026-12-19,Leeds,Fulham,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.5783,0.49230769230769234,,open,,8
+94,2026-12-18T20:45:12+00:00,E0~2026-12-19~Brentford~Newcastle~d_2h,E0,2026-12-19,Brentford,Newcastle,d_2h,Remis w 2. połowie,Remisy w połowach,0.3129,0.35604395604395606,,miss,2026-12-20T10:33:26+00:00,8
+96,2026-12-18T20:45:42+00:00,E0~2026-12-19~Brentford~Newcastle~btts,E0,2026-12-19,Brentford,Newcastle,btts,Obie strzelą (BTTS tak),BTTS,0.602,0.5582417582417583,,hit,2026-12-20T10:33:26+00:00,8
+97,2026-12-18T20:45:45+00:00,E0~2026-12-19~Bournemouth~Coventry~o2.5,E0,2026-12-19,Bournemouth,Coventry,o2.5,Over 2.5 goli,Over goli,0.6353,0.5483516483516484,,miss,2026-12-20T10:33:26+00:00,8
+98,2026-12-18T20:45:50+00:00,E0~2026-12-19~Leeds~Fulham~d_htft,E0,2026-12-19,Leeds,Fulham,d_htft,Remis do przerwy LUB na koniec,Remisy w połowach,0.5783,0.49230769230769234,,hit,2026-12-20T10:33:26+00:00,8
 99,2026-12-18T20:45:53+00:00,E0~2026-12-19~Man City~Hull~c9.5,E0,2026-12-19,Man City,Hull,c9.5,Rożne over 9.5,Rożne,0.7178,0.5681318681318681,,open,,8
 100,2026-12-18T20:45:55+00:00,E0~2026-12-19~Liverpool~Tottenham~c9.5,E0,2026-12-19,Liverpool,Tottenham,c9.5,Rożne over 9.5,Rożne,0.6521,0.5681318681318681,,open,,8
-101,2026-12-19T08:33:48+00:00,I1~2026-12-19~Milan~Como~btts,I1,2026-12-19,Milan,Como,btts,Obie strzelą (BTTS tak),BTTS,0.5262,0.49340659340659343,,open,,8
-102,2026-12-19T08:34:05+00:00,I1~2026-12-19~Roma~Juventus~d_either,I1,2026-12-19,Roma,Juventus,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6612,0.6208791208791209,,open,,8
-104,2026-12-19T08:38:37+00:00,D1~2026-12-19~Leverkusen~Ein Frankfurt~btts,D1,2026-12-19,Leverkusen,Ein Frankfurt,btts,Obie strzelą (BTTS tak),BTTS,0.6474,0.5967078189300411,,open,,8
+101,2026-12-19T08:33:48+00:00,I1~2026-12-19~Milan~Como~btts,I1,2026-12-19,Milan,Como,btts,Obie strzelą (BTTS tak),BTTS,0.5262,0.49340659340659343,,hit,2026-12-20T10:33:26+00:00,8
+102,2026-12-19T08:34:05+00:00,I1~2026-12-19~Roma~Juventus~d_either,I1,2026-12-19,Roma,Juventus,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6612,0.6208791208791209,,miss,2026-12-20T10:33:26+00:00,8
+104,2026-12-19T08:38:37+00:00,D1~2026-12-19~Leverkusen~Ein Frankfurt~btts,D1,2026-12-19,Leverkusen,Ein Frankfurt,btts,Obie strzelą (BTTS tak),BTTS,0.6474,0.5967078189300411,,hit,2026-12-20T10:33:26+00:00,8
 105,2026-12-19T08:38:46+00:00,D1~2026-12-19~Elversberg~Hamburg~c9.5,D1,2026-12-19,Elversberg,Hamburg,c9.5,Rożne over 9.5,Rożne,0.6478,0.5260989010989011,,open,,8
-106,2026-12-19T08:38:57+00:00,D1~2026-12-19~Mainz~FC Koln~d_either,D1,2026-12-19,Mainz,FC Koln,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6124,0.5618131868131868,,open,,8
-107,2026-12-19T08:39:21+00:00,D1~2026-12-19~RB Leipzig~Dortmund~btts,D1,2026-12-19,RB Leipzig,Dortmund,btts,Obie strzelą (BTTS tak),BTTS,0.6531,0.5967078189300411,,open,,8
+106,2026-12-19T08:38:57+00:00,D1~2026-12-19~Mainz~FC Koln~d_either,D1,2026-12-19,Mainz,FC Koln,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6124,0.5618131868131868,,miss,2026-12-20T10:33:27+00:00,8
+107,2026-12-19T08:39:21+00:00,D1~2026-12-19~RB Leipzig~Dortmund~btts,D1,2026-12-19,RB Leipzig,Dortmund,btts,Obie strzelą (BTTS tak),BTTS,0.6531,0.5967078189300411,,miss,2026-12-20T10:33:27+00:00,8
 108,2026-12-19T08:40:44+00:00,F1~2027-01-02~Lorient~Auxerre~d_either,F1,2027-01-02,Lorient,Auxerre,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.648,0.5772357723577236,,open,,8
 109,2026-12-19T08:40:50+00:00,F1~2027-01-02~Toulouse~Angers~d_either,F1,2027-01-02,Toulouse,Angers,d_either,Remis w 1. LUB 2. połowie,Remisy w połowach,0.6344,0.5772357723577236,,open,,8
 110,2026-12-19T09:06:59+00:00,SP1~2026-12-19~Sevilla~Santander~c9.5,SP1,2026-12-19,Sevilla,Santander,c9.5,Rożne over 9.5,Rożne,0.7249,0.48590021691973967,,open,,8
