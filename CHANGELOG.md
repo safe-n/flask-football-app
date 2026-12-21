@@ -1,3 +1,7 @@
+## 0.10.17 - LIVE: jedna lista, tylko mocne mecze
+- Bez wyboru ligi: wspólna lista ze wszystkich lig (najpierw „kurs dojrzał”, potem trwające, potem przed startem). Domyślny próg 78%.
+- Słabsze mecze, mecze po golu i po 40. minucie nie są pokazywane (tylko liczba pominiętych); ustawienia zwinięte.
+
 ## 0.10.16 - LIVE: gol do przerwy
 - Strona `/live` (+ `/api/live`): mecze przy 0:0 w 1. połowie, szansa na gola do przerwy w danej minucie, uczciwy kurs, „graj od” (+5%),
   pole na kurs bukmachera, sygnał dźwiękowy, gdy uczciwy kurs dojdzie do ustawionego; dla meczów przed startem kursy w minutach 0-30.

@@ -99,7 +99,10 @@ class TestLiveWeb(TestPicksWeb):
         self.assertEqual((a["home"], a["away"]), (m["home"], m["away"]))
         self.assertTrue(0 < a["p_now"] < a["p0"] < 1)
         self.assertIsNone(b["p0"])                                    # nieznane drużyny: brak prognozy zamiast zgadywania
-        self.assertIn("gol do przerwy", self.c.get("/live").get_data(as_text=True))
+        html = self.c.get("/live").get_data(as_text=True)
+        self.assertIn("gol do przerwy", html)
+        self.assertNotIn('<select name="league"', html)               # LIVE nie dzieli na ligi (0.10.17)
+        self.assertIn('<select name="league"', self.c.get("/?league=E0").get_data(as_text=True))
 
 
 if __name__ == "__main__":

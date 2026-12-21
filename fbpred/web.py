@@ -865,7 +865,8 @@ def create_app() -> Flask:
 
     @app.get("/live")
     def live_page():
-        return render_template("live.html", title="LIVE: gol do przerwy", league=league_arg(), leagues=league_options())
+        return render_template("live.html", title="LIVE: gol do przerwy", league=league_arg(),
+                               ligi={c: lg_cat.name(c) for c in live_mod.SLUGS})
 
     @app.get("/api/live")
     def api_live():
