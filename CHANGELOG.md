@@ -1,3 +1,7 @@
+## 0.10.18 - LIVE: wykres naporu
+- Przy trwającym meczu wykres minuta po minucie (gospodarze w górę, goście w dół) z golami, kartkami i rożnymi. Źródło: relacja tekstowa ESPN
+  (`live.momentum`, `/api/live/napor`, pobranie co 60 s, tylko mecze z dzisiejszego feedu). Informacja - nie zmienia szansy.
+
 ## 0.10.17 - LIVE: jedna lista, tylko mocne mecze
 - Bez wyboru ligi: wspólna lista ze wszystkich lig (najpierw „kurs dojrzał”, potem trwające, potem przed startem). Domyślny próg 78%.
 - Słabsze mecze, mecze po golu i po 40. minucie nie są pokazywane (tylko liczba pominiętych); ustawienia zwinięte.

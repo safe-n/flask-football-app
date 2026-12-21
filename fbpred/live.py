@@ -113,7 +113,7 @@ def parse(data: dict) -> list[dict]:
             phase = "ht"
         else:
             phase = "1h" if st.get("period") == 1 else "2h"
-        row = {"start": str(ev.get("date") or comp.get("date") or ""), "phase": phase, "clock": str(st.get("displayClock") or ""),
+        row = {"id": str(ev.get("id") or ""), "start": str(ev.get("date") or comp.get("date") or ""), "phase": phase, "clock": str(st.get("displayClock") or ""),
                "minute": _minute(st) if phase == "1h" else None, "stats": []}
         try:
             for k, g in (("home", "hg"), ("away", "ag")):
@@ -208,7 +208,7 @@ def build(league: str, rows: list[dict], predictor, upcoming: list[dict]) -> lis
     for r in rows:
         h, a = team(r["home"], predictor.teams), team(r["away"], predictor.teams)
         it = {"league": league, "home": h or r["home"][0], "away": a or r["away"][0], "p0": None, "curve": None, "odds25": False,
-              **{k: r[k] for k in ("hg", "ag", "phase", "minute", "clock", "stats")}, "start": start_ts(r["start"])}
+              **{k: r[k] for k in ("id", "hg", "ag", "phase", "minute", "clock", "stats")}, "start": start_ts(r["start"])}
         if h and a and h != a:
             half = predictor.predict(h, a).get("halves")
             if half:
@@ -224,3 +224,78 @@ def build(league: str, rows: list[dict], predictor, upcoming: list[dict]) -> lis
                     it["p_now"] = round(remaining(p0, r["minute"]), 4)
         out.append(it)
     return out
+
+
+# ------------------------------------------------------------ napór (0.10.18): wykres z relacji tekstowej minuta po minucie
+SUMMARY = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/summary"
+# (wzorzec, waga, znacznik) - pierwszy pasujący; to NIE są „groźne ataki” z płatnych źródeł, tylko opisane zdarzenia
+EVENTS = [(re.compile(p, re.I), w, m) for p, w, m in (
+    (r"^goal!|^own goal", 4.0, "goal"), (r"^attempt saved|hits the (bar|post|left post|right post)|^penalty (saved|missed)", 3.0, None),
+    (r"^attempt (missed|blocked)", 2.0, None), (r"^corner,", 1.5, "corner"), (r"second yellow|red card", 0.0, "red"),
+    (r"yellow card", 0.0, "yellow"), (r"wins a free kick (in the attacking half|on the (left|right) wing)", 0.7, None))]
+
+
+def momentum(data: dict) -> dict:
+    """-> {home: [waga na minutę 0..90], away: [...], znaki: [{m, s, t}], opisy: liczba rozpoznanych zdarzeń}."""
+    comp = (((data.get("header") or {}).get("competitions")) or [{}])[0]
+    nm = {}
+    for c in comp.get("competitors") or []:
+        t = c.get("team") or {}
+        nm[c.get("homeAway")] = [str(t[x]) for x in ("displayName", "shortDisplayName", "name", "location", "nickname") if t.get(x)]
+    out, marks, n = {"home": [0.0] * 91, "away": [0.0] * 91}, [], 0
+    rows = sorted(data.get("commentary") or [], key=lambda x: x.get("sequence") or 0)
+    for c in rows:
+        text = str(c.get("text") or "").strip()
+        m = re.match(r"\s*(\d+)", str((c.get("time") or {}).get("displayValue") or ""))
+        if re.search(r"overturned|goal disallowed|no goal", text, re.I):
+            last = next((i for i in range(len(marks) - 1, -1, -1) if marks[i]["t"] == "goal"), None)
+            if last is not None and m and int(m.group(1)) - marks[last]["m"] <= 6:
+                marks.pop(last)
+            continue
+        hit = next(((w, k) for rx, w, k in EVENTS if rx.search(text)), None)
+        if not hit or not m:
+            continue
+        # drużyna: nazwa w nawiasie przy zawodniku albo po „Corner,” / „Own Goal by X, drużyna”
+        q = re.search(r"^corner,\s*(.+?)\.\s", text + " ", re.I) or re.search(r"^own goal by [^,]+,\s*(.+?)\.\s", text + " ", re.I)
+        names_in = [q.group(1)] if q else re.findall(r"\(([^()]+)\)", text)
+        side = next((s for x in names_in for s in ("home", "away") if x.strip() in nm.get(s, [])), None)
+        if side is None:
+            continue
+        if re.match(r"own goal", text, re.I):
+            side = "away" if side == "home" else "home"               # samobój liczy się rywalowi
+        t = min(int(m.group(1)), 90)
+        out[side][t] += hit[0]
+        n += 1
+        if hit[1]:
+            marks.append({"m": t, "s": side, "t": hit[1]})
+    return {**out, "znaki": marks, "opisy": n, "relacja": len(rows)}
+
+
+class Pressure:
+    """Relacje meczów: jedno pobranie na mecz co 60 s; tylko mecze obecne w feedzie (adres nie jest otwartym pośrednikiem)."""
+
+    def __init__(self, getter=None, clock=time.time):
+        self.getter, self.clock = getter or self._fetch, clock
+        self.data: dict[str, tuple[float, dict | None]] = {}
+        self.lock = threading.Lock()
+
+    @staticmethod
+    def _fetch(league: str, event: str) -> dict:
+        r = requests.get(SUMMARY.format(slug=SLUGS[league]), params={"event": event}, timeout=(5, 10),
+                         headers={"User-Agent": "Mozilla/5.0 fbpred"})
+        r.raise_for_status()
+        return momentum(r.json())
+
+    def get(self, league: str, event: str) -> dict | None:
+        with self.lock:
+            now, old = self.clock(), self.data.get(event)
+            if old and now - old[0] < 60:
+                return old[1]
+            try:
+                val = self.getter(league, event)
+            except Exception:  # noqa: BLE001 - brak wykresu nie może zepsuć strony
+                val = old[1] if old and now - old[0] < STALE else None
+            if len(self.data) > 200:
+                self.data.clear()
+            self.data[event] = (now, val)
+            return val

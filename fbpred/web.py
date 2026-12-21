@@ -861,7 +861,7 @@ def create_app() -> Flask:
                                auto_comb=sg.combine([x / 100 for x in auto["p_%"]]) if not auto.empty else None,
                                profiles=sg.PROFILES, building=bool(building))
 
-    feed = live_mod.Feed()
+    feed, pressure = live_mod.Feed(), live_mod.Pressure()
 
     @app.get("/live")
     def live_page():
@@ -874,7 +874,7 @@ def create_app() -> Flask:
         items, notes, diag = [], [], {}
         for lg, d in feed.get(codes).items():
             known = {r[0] for r in db.connect(config.DB_PATH).execute("SELECT DISTINCT home FROM matches WHERE league=?", (lg,))} if d["rows"] else set()
-            diag[lg] = {"mecze": len(d["rows"]), "wiek_s": d["age"], "fazy": sorted({r["phase"] for r in d["rows"]}),
+            diag[lg] = {"mecze": len(d["rows"]), "wiek_s": d["age"], "fazy": sorted({r["phase"] for r in d["rows"]}), "id": [r["id"] for r in d["rows"]],
                         "nierozpoznane": [r[k][0] for r in d["rows"] for k in ("home", "away") if not live_mod.team(r[k], known)]}
             if d["error"]:
                 notes.append(f"{lg}: źródło wyników nie odpowiada" + (f", dane sprzed {d['age']} s" if d["rows"] else ""))
@@ -888,6 +888,13 @@ def create_app() -> Flask:
             up = db.load_upcoming(db.connect(config.DB_PATH), lg, since=db.today())
             items += live_mod.build(lg, rows, ready[0], up.to_dict("records"))
         return jsonify({"mecze": items, "uwagi": notes, "zrodlo": diag})
+
+    @app.get("/api/live/napor")
+    def api_live_pressure():
+        lg, ids = request.args.get("league", ""), request.args.get("id", "")
+        if lg not in live_mod.SLUGS or not ids.isdigit() or ids not in {r["id"] for r in feed.get([lg]).get(lg, {}).get("rows", [])}:
+            abort(404, "Nie ma takiego meczu na dziś.")
+        return jsonify(pressure.get(lg, ids) or {})
 
     @app.get("/profile")
     def profile_page():

@@ -14,7 +14,8 @@
 <details class="card"><summary><b>Jak to czytać</b></summary>
 <p class="m"><b>Uczciwy kurs</b> to 1 / szansa. Kurs rośnie z każdą minutą bez gola, bo szansa maleje. <b>Samo czekanie nie daje przewagi:</b> dostajesz wyższy kurs, ale część meczów Ci ucieknie, bo gol padnie wcześniej. Zakład ma sens tylko wtedy, gdy bukmacher daje więcej niż kurs uczciwy. Dlatego „graj od” to kurs uczciwy + 5% zapasu.</p>
 <p class="m">Szansę przed meczem sprawdziłem na 12 723 meczach (7 lig, od 2021): gol do przerwy padł w 72% z nich. Próg 78% zostawia ok. jeden mecz na pięć. Zmiana szansy w trakcie meczu to wyliczenie z rozkładu goli w czasie, bo w bazie nie ma minut goli – tej części nie sprawdziłem na wynikach.</p>
-<p class="m">Wynik i minuta są opóźnione o ok. 1–2 minuty. Przed zakładem zawsze sprawdź wynik u bukmachera. Strzały i rożne są tylko informacją, nie zmieniają szansy.</p></details>
+<p class="m">Wynik i minuta są opóźnione o ok. 1–2 minuty. Przed zakładem zawsze sprawdź wynik u bukmachera. Strzały, rożne i wykres są tylko informacją, nie zmieniają szansy.</p>
+<p class="m"><b>Napór</b> liczę z relacji tekstowej: strzał celny, słupek lub poprzeczka 3 pkt, niecelny lub zablokowany 2, rożny 1,5, rzut wolny pod bramką 0,7. Góra to gospodarze, dół goście. To nie są „groźne ataki” z płatnych serwisów, więc wykres będzie się trochę różnił.</p></details>
 <script>
 (function(){
 var LIGI={{ ligi|tojson }};
@@ -33,6 +34,27 @@ function box(l,b){var d=el('div','b',l);d.appendChild(el('b','',b));return d;}
 function edge(out,m,v){var k=num(v);if(!(k>1)){out.textContent='';out.className='m';return;}
   var e=k*m.p_now-1;out.className=e>=0.05?'pos':(e>=0?'warn':'neg');
   out.textContent=(e>=0?'+':'')+(100*e).toFixed(0)+'% '+(e>=0.05?'powyżej uczciwego':(e>=0?'na styk':'za niski kurs'));}
+var PR={};
+function chart(j,end){var W=340,H=132,T=20,M=66,R=40,NS='http://www.w3.org/2000/svg',s=document.createElementNS(NS,'svg');
+  function a(n,o,x){var e=document.createElementNS(NS,n);for(var k in o)e.setAttribute(k,o[k]);if(x)e.textContent=x;s.appendChild(e);return e;}
+  s.setAttribute('viewBox','0 0 '+W+' '+(H+14));s.setAttribute('width','100%');s.setAttribute('role','img');s.setAttribute('aria-label','Napór w kolejnych minutach');
+  function X(m){return 4+(W-8)*m/end;}
+  a('rect',{x:4,y:M-R,width:W-8,height:R,fill:'#3b6cff','fill-opacity':.12});a('rect',{x:4,y:M,width:W-8,height:R,fill:'#12b35a','fill-opacity':.12});
+  function wave(v,dir,col){var pts=[X(0)+','+M],i,m,q,y;for(i=0;i<=end*4;i++){m=i/4;y=0;for(q=0;q<=90;q++)if(v[q])y+=v[q]*Math.exp(-Math.pow((m-q)/.75,2));
+      pts.push(X(m).toFixed(1)+','+(M-dir*R*Math.min(y/4.5,1)).toFixed(1));}
+    pts.push(X(end)+','+M);a('polygon',{points:pts.join(' '),fill:col});}
+  wave(j.home,1,'#3b6cff');wave(j.away,-1,'#12b35a');
+  if(end>45)a('line',{x1:X(45),x2:X(45),y1:T,y2:H-T,stroke:'currentColor','stroke-dasharray':'2 5','stroke-opacity':.5});
+  var ic={goal:'⚽',yellow:'🟨',red:'🟥',corner:'🚩'};
+  j.znaki.forEach(function(z){if(z.m<=end)a('text',{x:X(z.m),y:z.s==='home'?T-4:H-T+16,'font-size':10,'text-anchor':'middle'},ic[z.t]);});
+  (end>45?[0,45,90]:[0,15,30,45]).forEach(function(m){a('text',{x:X(m),y:H+12,'font-size':10,fill:'currentColor','fill-opacity':.7,'text-anchor':m===0?'start':(m===end?'end':'middle')},m+"'");});
+  return s;}
+function press(c,m){if(!m.id)return;var d=el('div');c.appendChild(d);
+  function show(j){d.textContent='';if(!j||!j.opisy)return;var l=el('div','m');l.style.cssText='display:flex;justify-content:space-between;margin-top:8px';
+    var h=el('b','','▌'+m.home),a=el('b','',m.away+'▐');h.style.color='#6b8fff';a.style.color='#12b35a';l.appendChild(h);l.appendChild(el('span','','napór'));l.appendChild(a);d.appendChild(l);d.appendChild(chart(j,m.phase==='1h'?45:90));}
+  var o=PR[m.id];if(o)show(o.j);if(o&&Date.now()-o.t<55000)return;
+  fetch('/api/live/napor?league='+encodeURIComponent(m.league)+'&id='+encodeURIComponent(m.id),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(j){PR[m.id]={t:Date.now(),j:j};if(d.isConnected)show(j);}).catch(function(){});}
 function draw(){if(!data)return;var P=num($('pmin').value)/100||0,K=num($('kmin').value)||1.6;
   var act=document.activeElement,fk=act&&act.dataset?act.dataset.k:null;
   $('ust').textContent='szansa od '+Math.round(P*100)+'%, czekam na kurs '+K.toFixed(2);
@@ -52,7 +74,7 @@ function draw(){if(!data)return;var P=num($('pmin').value)/100||0,K=num($('kmin'
     if(!on){var t=hit(m,K);c.appendChild(el('div','m',t==null||t>40?'Kurs '+K.toFixed(2)+' wypada po 40. minucie – mało czasu na gola.':'Kurs '+K.toFixed(2)+' powinien pojawić się ok. '+t+'. minuty.'));}
     var f=el('label','m','Kurs u bukmachera: '),i=el('input'),o=el('b');i.type='text';i.inputMode='decimal';i.size=5;i.dataset.k=id;i.value=typed[id]||'';
     i.addEventListener('input',function(){typed[id]=i.value;edge(o,m,i.value);});edge(o,m,i.value);
-    f.appendChild(i);f.appendChild(document.createTextNode(' '));f.appendChild(o);c.appendChild(f);now.appendChild(c);
+    f.appendChild(i);f.appendChild(document.createTextNode(' '));f.appendChild(o);c.appendChild(f);now.appendChild(c);press(c,m);
     if(fk===id){i.focus();i.setSelectionRange(i.value.length,i.value.length);}
   });
   var B=data.mecze.filter(function(m){return m.phase==='pre';});

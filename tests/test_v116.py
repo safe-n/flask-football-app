@@ -87,6 +87,41 @@ class TestFeed(unittest.TestCase):
         self.assertEqual(len(calls), 2)
 
 
+def com(*rows):
+    team = lambda n: {"displayName": n}
+    return {"header": {"competitions": [{"competitors": [{"homeAway": "home", "team": team("Arsenal")}, {"homeAway": "away", "team": team("Brighton & Hove Albion")}]}]},
+            "commentary": [{"sequence": i, "time": {"displayValue": m}, "text": t} for i, (m, t) in enumerate(rows)][::-1]}
+
+
+class TestMomentum(unittest.TestCase):
+    def test_events(self):
+        j = live.momentum(com(
+            ("", "Lineups are announced."), ("3'", "Attempt saved. B Saka (Arsenal) left footed shot."), ("5'", "Corner, Brighton & Hove Albion. Conceded by X."),
+            ("9'", "Foul by X (Arsenal)."), ("9'", "Y (Brighton & Hove Albion) wins a free kick in the attacking half."),
+            ("12'", "X (Arsenal) is shown the yellow card for a bad foul."), ("20'", "Goal! Arsenal 1, Brighton & Hove Albion 0. X (Arsenal) header."),
+            ("22'", "GOAL OVERTURNED BY VAR: X (Arsenal) scores but the goal is ruled out."),
+            ("45'+2'", "Own Goal by Z, Arsenal. Arsenal 0, Brighton & Hove Albion 1.")))
+        self.assertEqual((j["home"][3], j["away"][5], j["away"][9], j["home"][12]), (3.0, 1.5, 0.7, 0.0))
+        self.assertEqual([(z["m"], z["s"], z["t"]) for z in j["znaki"]], [(5, "away", "corner"), (12, "home", "yellow"), (45, "away", "goal")])
+        self.assertEqual(live.momentum({})["opisy"], 0)
+
+    def test_cache_and_failure(self):
+        t, n = [1e9], []
+
+        def get(lg, i):
+            n.append(i)
+            if len(n) > 1:
+                raise OSError
+            return {"opisy": 1}
+        p = live.Pressure(get, lambda: t[0])
+        p.get("E0", "1"); p.get("E0", "1")
+        self.assertEqual(len(n), 1)
+        t[0] += 61
+        self.assertEqual(p.get("E0", "1"), {"opisy": 1})
+        t[0] += 61; p.get("E0", "2")
+        self.assertIsNone(p.get("E0", "2"))
+
+
 class TestLiveWeb(TestPicksWeb):
     def test_live(self):
         m = self.up[0]
@@ -99,6 +134,8 @@ class TestLiveWeb(TestPicksWeb):
         self.assertEqual((a["home"], a["away"]), (m["home"], m["away"]))
         self.assertTrue(0 < a["p_now"] < a["p0"] < 1)
         self.assertIsNone(b["p0"])                                    # nieznane drużyny: brak prognozy zamiast zgadywania
+        self.assertEqual(self.c.get("/api/live/napor?league=E0&id=999").status_code, 404)   # tylko mecze z feedu
+        self.assertEqual(self.c.get("/api/live/napor?league=XX&id=1").status_code, 404)
         html = self.c.get("/live").get_data(as_text=True)
         self.assertIn("gol do przerwy", html)
         self.assertNotIn('<select name="league"', html)               # LIVE nie dzieli na ligi (0.10.17)
