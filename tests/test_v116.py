@@ -1,0 +1,105 @@
+"""0.10.16 - LIVE: gol do przerwy (ESPN, uczciwy kurs w minucie, /live, /api/live)."""
+import unittest
+from unittest import mock
+
+from fbpred import live
+from tests.test_v100 import TestPicksWeb
+
+
+def ev(home, away, hs="0", as_="0", state="in", name="STATUS_FIRST_HALF", period=1, clock="17'", secs=1020.0):
+    t = lambda n: {"displayName": n, "shortDisplayName": n}
+    return {"date": "2026-12-21T20:00Z", "competitions": [{
+        "status": {"clock": secs, "displayClock": clock, "period": period, "type": {"name": name, "state": state}},
+        "competitors": [{"homeAway": "away", "team": t(away), "score": as_, "statistics": [{"name": "totalShots", "displayValue": "3"}]},
+                        {"homeAway": "home", "team": t(home), "score": hs, "statistics": [{"name": "totalShots", "displayValue": "7"}]}]}]}
+
+
+class TestMath(unittest.TestCase):
+    def test_share_and_remaining(self):
+        self.assertEqual(live.share(0), 0)
+        self.assertAlmostEqual(live.share(15), 13.7 / 45, 6)
+        self.assertAlmostEqual(live.share(30), 28.8 / 45, 6)
+        self.assertLess(live.share(60), 1)
+        c = live.curve(0.8)
+        self.assertAlmostEqual(c[0], 0.8)
+        self.assertEqual(len(c), 46)
+        self.assertTrue(all(a > b for a, b in zip(c, c[1:])))
+        self.assertGreater(c[45], 0)
+
+    def test_waiting_is_neutral_at_fair_odds(self):
+        """Szansa z góry = P(gol przed t) + P(0:0 w t) * szansa w t; czekanie nie tworzy wartości."""
+        p = 0.8
+        for t in (10, 25, 40):
+            before = 1 - (1 - p) / (1 - live.remaining(p, t))
+            self.assertAlmostEqual(before + (1 - before) * live.remaining(p, t), p, 9)
+
+    def test_pre_match(self):
+        self.assertAlmostEqual(live.pre_match(0.72), 0.727, 2)
+        self.assertGreater(live.pre_match(0.72, 1.4, 3.0), live.pre_match(0.72, 2.2, 1.7))
+        for bad in ((None, None), (float("nan"), 2.0), ("", ""), (0, 0)):
+            self.assertAlmostEqual(live.pre_match(0.72, *bad), live.pre_match(0.72))
+
+
+class TestParse(unittest.TestCase):
+    def test_phases(self):
+        r = live.parse({"events": [
+            ev("A", "B"), ev("C", "D", "1", "2", clock="45'+2'"), ev("E", "F", name="STATUS_HALFTIME", clock="HT"),
+            ev("G", "H", period=2, name="STATUS_SECOND_HALF", clock="60'"), ev("I", "J", state="pre", name="STATUS_SCHEDULED", clock="0'"),
+            ev("K", "L", state="post", name="STATUS_POSTPONED"), ev("M", "N", clock="", secs=None), {"competitions": []}]})
+        self.assertEqual([x["phase"] for x in r], ["1h", "1h", "ht", "2h", "pre"])
+        self.assertEqual((r[0]["home"][0], r[0]["away"][0], r[0]["minute"], r[0]["stats"]), ("A", "B", 17.0, ["strzały 7:3"]))
+        self.assertEqual((r[1]["hg"], r[1]["ag"], r[1]["minute"]), (1, 2, 47.0))
+        self.assertIsNone(r[4]["hg"])
+
+
+class TestNames(unittest.TestCase):
+    def test_espn_aliases(self):
+        for espn, ours in (("FC Cologne", "FC Koln"), ("Internazionale", "Inter"), ("Sporting CP", "Sp Lisbon"),
+                           ("Fortuna Sittard", "For Sittard"), ("Paris Saint-Germain", "Paris SG")):
+            self.assertEqual(live.team([espn], [ours, "Paris FC", "Milan"]), ours)
+        self.assertIsNone(live.team(["Real Madrid"], ["Milan"]))
+
+
+class TestFeed(unittest.TestCase):
+    def test_cache_and_failure(self):
+        t, calls, fail = [1e9], [], [False]
+
+        def get(lg, day):
+            calls.append(lg)
+            if fail[0]:
+                raise OSError("x")
+            return live.parse({"events": [ev("A", "B")]})
+        f = live.Feed(get, lambda: t[0])
+        f.get(["E0", "EL"]); f.get(["E0"])
+        self.assertEqual(calls, ["E0"])                               # EL poza feedem, drugi raz z pamięci
+        t[0] += live.FRESH; fail[0] = True
+        d = f.get(["E0"])["E0"]
+        self.assertTrue(d["error"] and d["rows"])                     # krótka awaria: stare dane z oznaczeniem
+        t[0] += live.STALE
+        self.assertEqual(f.get(["E0"])["E0"]["rows"], [])             # dłuższa: nie udajemy, że to „na żywo”
+
+    def test_idle_leagues_polled_rarely(self):
+        t, calls = [1e9], []
+        f = live.Feed(lambda lg, day: calls.append(lg) or [], lambda: t[0])
+        f.get(["E0"]); t[0] += 60; f.get(["E0"])
+        self.assertEqual(len(calls), 1)
+        t[0] += live.IDLE; f.get(["E0"])
+        self.assertEqual(len(calls), 2)
+
+
+class TestLiveWeb(TestPicksWeb):
+    def test_live(self):
+        m = self.up[0]
+        rows = live.parse({"events": [ev(m["home"], m["away"]), ev("Nieznany X", "Nieznany Y")]})
+        self.c.get("/?league=E0")                                     # model w pamięci podręcznej
+        with mock.patch.object(live, "fetch", lambda lg, day: rows if lg == "E0" else []):
+            j = self.c.get("/api/live").get_json()
+        a, b = j["mecze"]
+        self.assertEqual((a["home"], a["away"]), (m["home"], m["away"]))
+        self.assertTrue(0 < a["p_now"] < a["p0"] < 1)
+        self.assertIsNone(b["p0"])                                    # nieznane drużyny: brak prognozy zamiast zgadywania
+        self.assertIn("gol do przerwy", self.c.get("/live").get_data(as_text=True))
+
+
+if __name__ == "__main__":
+    unittest.main()

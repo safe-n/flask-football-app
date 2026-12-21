@@ -1,3 +1,11 @@
+## 0.10.16 - LIVE: gol do przerwy
+- Strona `/live` (+ `/api/live`): mecze przy 0:0 w 1. połowie, szansa na gola do przerwy w danej minucie, uczciwy kurs, „graj od” (+5%),
+  pole na kurs bukmachera, sygnał dźwiękowy, gdy uczciwy kurs dojdzie do ustawionego; dla meczów przed startem kursy w minutach 0-30.
+- `fbpred/live.py`: wynik i minuta z ESPN (bez klucza, pamięć podręczna 40 s przy grze / 5 min poza), `params/live_ht.json`:
+  szansa przed meczem z modelu 1. połowy i kursu O2.5 (walk-forward 12 723 mecze). Przebieg w czasie: rozkład goli z literatury,
+  niesprawdzony na własnych danych (brak minut goli w bazie). Kursów na żywo brak w darmowych źródłach.
+- Tylko odczyt: żadnych zapisów w bazie ani nowych POST. Testy: `tests/test_v116.py`.
+
 ## 0.10.15 - siła rynków w ligach
 - `fbpred/strength.py` + `params/market_strength.json`: z backtestu walk-forward (12 724 mecze, 7 lig, 2021-2026) trafność typów,
   którym model dawał >= 65%, per liga i rynek. ⭐ = rynek mocny (>= 100 typów i >= 70% trafień), ▽ = słaby (>= 40 typów i <= 62%).

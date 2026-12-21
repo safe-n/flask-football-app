@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <div class="form">
+    <label>Szansa na gola do przerwy (przed meczem) min. %<input id="pmin" type="number" min="50" max="95" step="1" inputmode="numeric"></label>
+    <label>Czekam na kurs over 0.5 do przerwy<input id="kmin" type="number" min="1.1" max="5" step="0.05" inputmode="decimal"></label>
+  </div>
+  <p><button id="snd" type="button">🔔 Włącz dźwięk i nie wygaszaj ekranu</button> <span class="m" id="stat">Ładuję…</span></p>
+</div>
+<h2>⏱ 0:0, trwa 1. połowa</h2><div id="now"></div>
+<h2>📋 Dziś jeszcze przed meczem</h2><div id="next"></div>
+<div id="rest" class="m"></div>
+<details class="card"><summary><b>Jak to czytać</b></summary>
+<p class="m"><b>Uczciwy kurs</b> to 1 / szansa. Kurs rośnie z każdą minutą bez gola, bo szansa maleje. <b>Samo czekanie nie daje przewagi:</b> dostajesz wyższy kurs, ale część meczów Ci ucieknie, bo gol padnie wcześniej. Zakład ma sens tylko wtedy, gdy bukmacher daje więcej niż kurs uczciwy. Dlatego „graj od” to kurs uczciwy + 5% zapasu.</p>
+<p class="m">Szansę przed meczem sprawdziłem na 12 723 meczach (7 lig, od 2021): gol do przerwy padł w 72% z nich, a mecze z prognozą 80–85% miały gola w 83%. Zmiana szansy w trakcie meczu to wyliczenie z rozkładu goli w czasie, bo w bazie nie ma minut goli – tej części nie sprawdziłem na wynikach.</p>
+<p class="m">Wynik i minuta są opóźnione o ok. 1–2 minuty. Przed zakładem zawsze sprawdź wynik u bukmachera. Strzały i rożne są tylko informacją, nie zmieniają szansy.</p></details>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i);},data=null,seen={},ctx=null,lock=null,typed={};
+function load(k,d){try{return localStorage.getItem(k)||d;}catch(e){return d;}}
+function save(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function num(s){return parseFloat(String(s).replace(',','.'));}
+$('pmin').value=load('fb_live_p','75');$('kmin').value=load('fb_live_k','1.60');
+['pmin','kmin'].forEach(function(i){$(i).addEventListener('input',function(){save(i==='pmin'?'fb_live_p':'fb_live_k',$(i).value);draw();});});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function pc(x){return Math.round(x*100)+'%';}
+function k2(p){return (1/p).toFixed(2);}
+function hit(m,k){for(var t=0;t<=45;t++)if(1/m.curve[t]>=k)return t;return null;}
+function hm(s){return s?new Date(s*1000).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'}):'?';}
+function box(l,b){var d=el('div','b',l);d.appendChild(el('b','',b));return d;}
+function edge(out,m,v){var k=num(v);if(!(k>1)){out.textContent='';out.className='m';return;}
+  var e=k*m.p_now-1;out.className=e>=0.05?'pos':(e>=0?'warn':'neg');
+  out.textContent=(e>=0?'+':'')+(100*e).toFixed(0)+'% '+(e>=0.05?'powyżej uczciwego':(e>=0?'na styk':'za niski kurs'));}
+function draw(){if(!data)return;var P=num($('pmin').value)/100||0,K=num($('kmin').value)||1.6;
+  var act=document.activeElement,fk=act&&act.dataset?act.dataset.k:null;
+  var now=$('now'),nx=$('next');now.textContent='';nx.textContent='';var fire=false,other=0,unk=[];
+  var A=data.mecze.filter(function(m){return m.phase==='1h'&&m.hg===0&&m.ag===0;});
+  A.sort(function(a,b){return (b.p0||0)-(a.p0||0);});
+  A.forEach(function(m){var id=m.league+m.home+m.away;
+    if(!m.p0){unk.push(m.home+' – '+m.away);return;}
+    var ok=m.p0>=P,on=ok&&1/m.p_now>=K&&m.minute<=40,c=el('div','card'+(on?' hl':''));
+    if(on&&!seen[id]){seen[id]=1;fire=true;}
+    var h=el('div');h.appendChild(el('b','',m.home+' – '+m.away));h.appendChild(el('span','chip live',m.clock||Math.round(m.minute)+"'"));
+    if(on)h.appendChild(el('span','chip soon','🔥 kurs dojrzał'));else if(!ok)h.appendChild(el('span','chip','poniżej progu'));
+    c.appendChild(h);c.appendChild(el('div','m',m.league+' · przed meczem '+pc(m.p0)+(m.stats.length?' · '+m.stats.join(' · '):'')));
+    var r=el('div','row');r.appendChild(box('szansa teraz',pc(m.p_now)));r.appendChild(box('uczciwy kurs',k2(m.p_now)));r.appendChild(box('graj od',(1.05/m.p_now).toFixed(2)));c.appendChild(r);
+    if(ok&&!on){var t=hit(m,K);c.appendChild(el('div','m',t==null||t>40?'Kurs '+K.toFixed(2)+' wypada po 40. minucie – mało czasu na gola.':(1/m.p_now>=K?'Po 40. minucie – za mało czasu na gola.':'Kurs '+K.toFixed(2)+' powinien pojawić się ok. '+t+'. minuty.')));}
+    var f=el('label','m','Kurs u bukmachera: '),i=el('input'),o=el('b');i.type='text';i.inputMode='decimal';i.size=5;i.dataset.k=id;i.value=typed[id]||'';
+    i.addEventListener('input',function(){typed[id]=i.value;edge(o,m,i.value);});edge(o,m,i.value);
+    f.appendChild(i);f.appendChild(document.createTextNode(' '));f.appendChild(o);c.appendChild(f);now.appendChild(c);
+    if(fk===id){i.focus();i.setSelectionRange(i.value.length,i.value.length);}
+  });
+  if(!now.children.length)now.appendChild(el('p','m','Teraz nie trwa żadna 1. połowa przy 0:0.'));
+  var B=data.mecze.filter(function(m){return m.phase==='pre';});
+  var C=B.filter(function(m){return m.p0&&m.p0>=P;}).sort(function(a,b){return (a.start||0)-(b.start||0);});
+  B.forEach(function(m){if(!m.p0)unk.push(m.home+' – '+m.away);else if(m.p0<P)other++;});
+  C.forEach(function(m){var c=el('div','card'),h=el('div');h.appendChild(el('b','',m.home+' – '+m.away));h.appendChild(el('span','chip',hm(m.start)));c.appendChild(h);
+    c.appendChild(el('div','m',m.league+' · gol do przerwy '+pc(m.p0)+(m.odds25?'':' (bez kursu O2.5, mniej dokładnie)')));
+    var r=el('div','row');[0,10,15,20,25,30].forEach(function(t){r.appendChild(box(t?t+"'":'start',k2(m.curve[t])));});c.appendChild(r);
+    var t=hit(m,K);if(t===0)c.appendChild(el('div','m','Uczciwy kurs już na starcie jest wyższy niż '+K.toFixed(2)+'.'));
+    else if(t!=null&&t<=40){var none=(1-m.p0)/(1-m.curve[t]);c.appendChild(el('div','m','Kurs '+K.toFixed(2)+' ok. '+t+'. minuty. Szansa, że do tego czasu będzie 0:0: '+pc(none)+'.'));}
+    else c.appendChild(el('div','m','Kurs '+K.toFixed(2)+' dopiero po 40. minucie.'));
+    nx.appendChild(c);});
+  if(!C.length)nx.appendChild(el('p','m','Brak dzisiejszych meczów powyżej progu '+Math.round(P*100)+'%.'));
+  $('rest').textContent=(other?'Poniżej progu: '+other+' mecz(e) przed startem. ':'')+(unk.length?'Bez prognozy: '+unk.join(', ')+'.':'');
+  if(fire)beep();}
+function beep(){document.title='🔥 '+document.title.replace(/^🔥 /,'');if(navigator.vibrate)navigator.vibrate([200,100,200]);if(!ctx)return;
+  [0,.25,.5].forEach(function(d){var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+d);o.stop(ctx.currentTime+d+.15);});}
+function wake(){if(ctx&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){lock=l;}).catch(function(){});}
+$('snd').addEventListener('click',function(){var AC=window.AudioContext||window.webkitAudioContext;if(AC&&!ctx)ctx=new AC();if(ctx)ctx.resume();wake();beep();document.title=document.title.replace(/^🔥 /,'');this.textContent='🔔 Dźwięk włączony';});
+var busy=false;
+function tick(){if(busy||document.visibilityState==='hidden')return;busy=true;
+  fetch('/api/live',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){data=j;
+    var s='Odświeżono '+new Date().toLocaleTimeString('pl-PL');if(j.uwagi.length)s+=' · '+j.uwagi.join(' · ');$('stat').textContent=s;draw();})
+  .catch(function(){$('stat').textContent='⚠ Brak połączenia – dane mogą być nieaktualne. Ponawiam co 45 s.';}).then(function(){busy=false;});}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){document.title=document.title.replace(/^🔥 /,'');wake();tick();}});
+tick();setInterval(tick,45000);
+})();
+</script>
+{% endblock %}

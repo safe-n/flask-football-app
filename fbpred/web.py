@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
-from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, params as prm, profile as prof, recent as recent_mod, recent_vis, stats, strength as strength_mod, suggest as sg
+from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, live as live_mod, params as prm, profile as prof, recent as recent_mod, recent_vis, stats, strength as strength_mod, suggest as sg
 from .betmarkets import GROUPS as BET_GROUPS, book_odds, catalogue, parse_leg
 from .odds import apply_blend, value_picks
 from .simulate import simulate_table
@@ -860,6 +860,30 @@ def create_app() -> Flask:
                                auto_ids=list(auto["id"]) if not auto.empty else [], auto=auto.to_dict("records") if not auto.empty else [],
                                auto_comb=sg.combine([x / 100 for x in auto["p_%"]]) if not auto.empty else None,
                                profiles=sg.PROFILES, building=bool(building))
+
+    feed = live_mod.Feed()
+
+    @app.get("/live")
+    def live_page():
+        return render_template("live.html", title="LIVE: gol do przerwy", league=league_arg(), leagues=league_options())
+
+    @app.get("/api/live")
+    def api_live():
+        codes = [c for c, _ in league_options() if c in live_mod.SLUGS]
+        items, notes = [], []
+        for lg, d in feed.get(codes).items():
+            if d["error"]:
+                notes.append(f"{lg}: źródło wyników nie odpowiada" + (f", dane sprzed {d['age']} s" if d["rows"] else ""))
+            rows = [r for r in d["rows"] if r["phase"] in ("pre", "1h")]
+            if not rows:
+                continue
+            ready = model_nowait(lg)
+            if ready is None:
+                notes.append(f"{lg}: model się liczy")
+                continue
+            up = db.load_upcoming(db.connect(config.DB_PATH), lg, since=db.today())
+            items += live_mod.build(lg, rows, ready[0], up.to_dict("records"))
+        return jsonify({"mecze": items, "uwagi": notes})
 
     @app.get("/profile")
     def profile_page():

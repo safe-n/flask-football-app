@@ -1,0 +1,6 @@
+{
+  "_opis": "Gol do przerwy (0.10.16): p = sigmoid(suma wsp * [1, logit(model), logit(rynek O2.5 bez marży)]). Walk-forward 7 lig 2021-2026 (12 723 mecze); na próbie od 07.2024 log loss 0.5772 z kursem, 0.5828 z samego modelu, 0.5901 średnia. Czas goli w 1. połowie: Alberti i in. (4 ligi, 2008-2011): 13.7 / 15.1 / 16.2% goli meczu w kwadransach.",
+  "model": [0.2, 0.834],
+  "model_rynek": [0.712, 0.175, 0.713],
+  "udzial_goli_kwadranse": [13.7, 15.1, 16.2]
+}
