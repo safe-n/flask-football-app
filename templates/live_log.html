@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block ligi %}{% endblock %}
+{% block body %}
+<p class="m"><a href="/live">← LIVE</a> · Sygnał zapisuje się raz na mecz, gdy szansa przed meczem jest ≥ {{ '%.0f'|format(pmin*100) }}%, a uczciwy kurs doszedł do {{ '%.2f'|format(kmin) }}.</p>
+{% if msg %}<p class="card">{{ msg }}</p>{% endif %}
+<div class="card"><b>Strażnik:</b> {{ watch }}<br><b>Telegram:</b> {% if telegram %}ustawiony
+<form method="post" action="/live/telegram-test" style="display:inline"><button>Wyślij próbną wiadomość</button></form>{% else %}nieustawiony (w Renderze brakuje TELEGRAM_BOT_TOKEN lub TELEGRAM_CHAT_ID){% endif %}</div>
+{% if s.n %}<div class="card">
+<div class="row"><div class="b">sygnały<b>{{ s.n }}</b></div><div class="b">gol do przerwy<b>{{ '%.0f'|format(s.hit*100) }}%</b></div><div class="b">model mówił<b>{{ '%.0f'|format(s.exp*100) }}%</b></div></div>
+<p class="m">{% if s.n < 50 %}Mała próba: przy {{ s.n }} sygnałach sam przypadek daje różnicę do ±{{ '%.0f'|format(s.band*100) }} pp.{% elif (s.hit - s.exp)|abs <= s.band %}Różnica mieści się w przypadku (±{{ '%.0f'|format(s.band*100) }} pp).{% else %}Różnica jest większa niż przypadek (±{{ '%.0f'|format(s.band*100) }} pp) - model {{ 'zaniża' if s.hit > s.exp else 'zawyża' }} szansę w trakcie meczu.{% endif %}</p>
+{% for lab, r in (('Wszystkie z wpisanym kursem', s.z_kursem), ('Tylko z kursem „graj od” lub wyższym', s.wg_zasady)) %}<p>{{ lab }}: {% if r.n %}<b>{{ r.n }}</b> · wynik przy stawce 1: <b class="{{ 'pos' if r.zysk >= 0 else 'neg' }}">{{ '%+.2f'|format(r.zysk) }}</b> ({{ '%+.0f'|format(r.roi*100) }}%){% else %}<span class="m">brak</span>{% endif %}</p>{% endfor %}
+</div>{% endif %}
+{% if not s.rows %}<p class="card">Nie ma jeszcze żadnego sygnału. Pierwszy pojawi się przy najbliższym mocnym meczu.</p>{% endif %}
+{% for r in s.rows[:200] %}<div class="card"><b>{{ r.home }} – {{ r.away }}</b>
+<span class="chip {{ {'hit':'soon','miss':'done'}.get(r.result, '') }}">{{ {'hit':'✓ gol','miss':'✗ bez gola','open':'trwa','void':'bez wyniku'}[r.result] }}</span>
+<div class="m">{{ r.dzien }} · {{ r.liga }} · sygnał w {{ '%.0f'|format(r.minute) }}. min · szansa {{ '%.0f'|format(r.p_now*100) }}% · uczciwy {{ '%.2f'|format(1/r.p_now) }} · graj od {{ '%.2f'|format(r.od) }}</div>
+<form method="post" action="/live/kurs"><input type="hidden" name="id" value="{{ r.id }}"><label class="m">Kurs, który był: <input name="kurs" size="5" inputmode="decimal" value="{{ '%.2f'|format(r.kurs) if r.kurs == r.kurs and r.kurs else '' }}"></label> <button>Zapisz</button></form></div>{% endfor %}
+{% endblock %}

@@ -53,6 +53,12 @@ ARCHIVE_ODDS = os.getenv("ARCHIVE_ODDS", "0") == "1"          # archiwizuj kursy
 TELEGRAM_BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "")
 
+# strażnik LIVE (0.10.19): tylko Render - kopia na PC nie może dublować powiadomień i dziennika sygnałów
+LIVE_WATCH = os.getenv("LIVE_WATCH", "1" if os.getenv("RENDER") == "true" else "0") == "1"
+LIVE_PMIN = float(os.getenv("LIVE_PMIN", "0.78"))             # min. szansa na gola do przerwy przed meczem
+LIVE_KURS = float(os.getenv("LIVE_KURS", "1.60"))             # sygnał, gdy uczciwy kurs dojdzie do tej wartości
+PUBLIC_URL = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+
 FDORG_TOKEN = os.getenv("FOOTBALL_DATA_ORG_TOKEN", "")        # darmowy token z football-data.org (Liga Mistrzów + fallback terminarza)
 FDORG_PAUSE = float(os.getenv("FDORG_PAUSE", "6.5"))          # plan darmowy: 10 zapytań/min
 LOG_HORIZON_DAYS = int(os.getenv("LOG_HORIZON_DAYS", "10"))   # prognozy do dziennika tylko na najbliższe N dni

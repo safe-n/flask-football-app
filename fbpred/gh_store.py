@@ -167,3 +167,20 @@ def picks_sync_up(conn) -> str:
             push(local, path=path, message=f"picks: {n} {label}")
             out.append(f"zapisano {n} {label}")
     return ", ".join(out) or "nic do zapisania"
+
+
+def signals_sync_down(conn) -> int:
+    from . import signals
+    return signals.import_text(conn, pull(signals.PATH)[0])
+
+
+def signals_sync_up(conn) -> str:
+    from . import signals
+    local, n = signals.export_text(conn)
+    remote, _ = pull(signals.PATH)
+    if remote and n < _rows(remote):                          # sygnałów nigdy nie usuwamy, więc mniej wierszy = niewczytana baza
+        raise RuntimeError(f"odmowa zapisu {signals.PATH}: lokalnie {n} wierszy, na GitHubie {_rows(remote)}")
+    if (remote or "").strip() == local.strip() or (remote is None and n == 0):
+        return f"bez zmian ({n} sygnałów)"
+    push(local, path=signals.PATH, message=f"live: {n} sygnałów")
+    return f"zapisano {n} sygnałów"

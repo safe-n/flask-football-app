@@ -73,6 +73,8 @@ Działa do rozliczenia typu; potem kurs jest zablokowany.
 **Kupon z Zestawienia (od 0.10.7):** w Zestawieniu „📝 Zapisz jako kupon w Moich typach” - od razu zatwierdzony kupon z kursami z Zestawienia.
 **LIVE (od 0.10.16; od 0.10.17 jedna lista mocnych meczów ze wszystkich lig):** „🔴 LIVE” w menu - mecze przy 0:0 w 1. połowie i uczciwy kurs na over 0.5 do przerwy w tej minucie. Ustaw próg szansy
 i kurs, na który czekasz, włącz dźwięk i zostaw stronę otwartą. Graj tylko, gdy bukmacher daje co najmniej „graj od”.
+**Dziennik LIVE i Telegram (od 0.10.19):** `/live/dziennik` - każdy sygnał z wynikiem do przerwy; wpisuj kurs, który był u bukmachera.
+Telegram: w Render → Environment ustaw `TELEGRAM_BOT_TOKEN` i `TELEGRAM_CHAT_ID`, potem „Wyślij próbną wiadomość”.
 **Siła rynków w lidze (od 0.10.15):** na stronie Mecze ⭐ przy kafelku = rynek, na którym w tej lidze pewne typy (≥ 65%) wchodziły
 najczęściej (≥ 70%); ▽ = słaby rynek (≤ 62%). Tabelka „⭐ Rynki w tej lidze” u góry strony. To trafność, nie zysk.
 **Doradca kuponu (od 0.10.14):** „🧭 Doradca kuponu” pod szkicem i kuponem w grze - ile typów średnio wejdzie, jak rzadko wchodzi całość,

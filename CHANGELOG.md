@@ -1,3 +1,10 @@
+## 0.10.19 - LIVE: dziennik sygnałów i Telegram
+- Strażnik w tle (tylko Render; `LIVE_WATCH=1` wymusza) co 45 s: pierwszy moment, gdy przy 0:0 uczciwy kurs dochodzi do progu
+  (`LIVE_PMIN` 0.78, `LIVE_KURS` 1.60), zapisuje w `live_signals` i wysyła na Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`).
+- `/live/dziennik`: trafność vs model z zakresem przypadku, wynik przy stawce 1 dla wpisanych kursów, próbna wiadomość.
+- Trwałość: `ledger/live_signals.csv` na gałęzi danych; bez wczytania historii strażnik nie startuje (restart nie dubluje sygnałów).
+- `fbpred/signals.py`, testy `tests/test_v119.py`.
+
 ## 0.10.18 - LIVE: wykres naporu
 - Przy trwającym meczu wykres minuta po minucie (gospodarze w górę, goście w dół) z golami, kartkami i rożnymi. Źródło: relacja tekstowa ESPN
   (`live.momentum`, `/api/live/napor`, pobranie co 60 s, tylko mecze z dzisiejszego feedu). Informacja - nie zmienia szansy.

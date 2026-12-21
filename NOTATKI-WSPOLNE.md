@@ -40,6 +40,7 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-22 · piłka 0.10.17-0.10.19** (wątek piłki): LIVE - jedna lista, wykres naporu, dziennik sygnałów (`fbpred/signals.py`, tabela `live_signals`, `ledger/live_signals.csv`) i Telegram; wątek `fbpred-live` tylko na Renderze.
 - **2026-12-21 · piłka 0.10.16** (wątek piłki): strona LIVE - gol do przerwy (`fbpred/live.py`, `templates/live.html`, `params/live_ht.json`), wyniki z ESPN. Poza tym aplikacja zamrożona (rozwój SaaS w osobnym repo).
 - **2026-12-20 · piłka 0.10.15** (wątek piłki): siła rynków w ligach (`fbpred/strength.py`, `params/market_strength.json`), ⭐/▽ na kafelkach, w Moich typach i w doradcy.
 - **2026-12-20 · piłka 0.10.14** (wątek piłki): doradca kuponu w Moich typach (`picks.advise`, makro `rada` w `templates/picks.html`).

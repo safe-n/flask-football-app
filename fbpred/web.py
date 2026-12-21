@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -10,7 +11,7 @@ import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
-from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, live as live_mod, params as prm, profile as prof, recent as recent_mod, recent_vis, stats, strength as strength_mod, suggest as sg
+from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, live as live_mod, params as prm, profile as prof, recent as recent_mod, recent_vis, notify, signals as sig, stats, strength as strength_mod, suggest as sg
 from .betmarkets import GROUPS as BET_GROUPS, book_odds, catalogue, parse_leg
 from .odds import apply_blend, value_picks
 from .simulate import simulate_table
@@ -86,6 +87,7 @@ def create_app() -> Flask:
     def _fb_background():
         if lazy:
             bootstrap.ensure_background(config.AUTO_BOOTSTRAP)
+        ensure_watch()
     cache: dict[tuple, tuple[float, object]] = {}
 
     def cached(key: tuple, build):
@@ -887,7 +889,116 @@ def create_app() -> Flask:
                 continue
             up = db.load_upcoming(db.connect(config.DB_PATH), lg, since=db.today())
             items += live_mod.build(lg, rows, ready[0], up.to_dict("records"))
+        conn = db.connect(config.DB_PATH)
+        sig.ensure(conn)
+        have = {r[0] for r in conn.execute("SELECT id FROM live_signals WHERE result='open'")}
+        for it in items:
+            it["sygnal"] = it["id"] in have
         return jsonify({"mecze": items, "uwagi": notes, "zrodlo": diag})
+
+    # --- strażnik LIVE: dziennik sygnałów + Telegram (0.10.19)
+    watch = {"pid": None, "stan": "wyłączony (działa tylko na serwerze Render)", "gotowy": not config.LIVE_WATCH, "brudny": False, "test": 0.0}
+    watch_lock, sig_push_lock = threading.Lock(), threading.Lock()
+
+    def telegram_on() -> bool:
+        return bool(config.TELEGRAM_BOT_TOKEN and config.TELEGRAM_CHAT_ID)
+
+    def persist_signals() -> None:
+        if not gh_store.enabled() or not watch["gotowy"] or not config.LIVE_WATCH:
+            return
+        with sig_push_lock:
+            try:
+                gh_store.signals_sync_up(db.connect(config.DB_PATH))
+                watch["brudny"] = False
+            except Exception as e:  # noqa: BLE001 - ponowi następny obrót
+                watch["brudny"] = True
+                print(f"[live] zapis sygnałów: {type(e).__name__}", flush=True)
+
+    def watch_once() -> None:
+        conn = db.connect(config.DB_PATH)
+        try:
+            if not watch["gotowy"]:                               # najpierw historia z GitHuba: bez niej restart wysłałby sygnał drugi raz
+                if gh_store.enabled():
+                    gh_store.signals_sync_down(conn)
+                watch["gotowy"] = True
+            codes = [c for c, _ in league_options() if c in live_mod.SLUGS]
+
+            def predictor(lg):
+                ready = model_nowait(lg)
+                return ready[0] if ready else None
+            out = sig.tick(conn, feed.get(codes), predictor, lambda lg: db.load_upcoming(conn, lg, since=db.today()).to_dict("records"),
+                           pressure.get, notify.send_telegram if telegram_on() else None)
+            watch["stan"] = f"działa, ostatnie sprawdzenie {pd.Timestamp.now(tz=config.TZ):%d.%m %H:%M}" + (" · " + ", ".join(out["bledy"]) if out["bledy"] else "")
+            if out["nowe"] or out["rozliczone"] or watch["brudny"]:
+                persist_signals()
+        finally:
+            conn.close()
+
+    def ensure_watch() -> None:
+        """Raz na proces, dopiero w procesie stron (nie w masterze gunicorna - patrz 0.10.2)."""
+        if not config.LIVE_WATCH or watch["pid"] == os.getpid():
+            return
+        with watch_lock:
+            if watch["pid"] == os.getpid():
+                return
+            watch.update(pid=os.getpid(), stan="startuje")
+
+        def loop():
+            while True:
+                try:
+                    watch_once()
+                except Exception as e:  # noqa: BLE001 - strażnik nie może się wyłączyć po pojedynczym błędzie
+                    watch["stan"] = f"błąd {type(e).__name__}, ponawiam"
+                    print(f"[live] {type(e).__name__}", flush=True)
+                time.sleep(45)
+        threading.Thread(target=loop, name="fbpred-live", daemon=True).start()
+
+    def same_origin() -> None:
+        o = request.headers.get("Origin")
+        if o and o.split("://")[-1] != request.host:
+            abort(403)
+
+    def log_page(msg: str = "", code: int = 200):
+        s = sig.summary(db.connect(config.DB_PATH))
+        for r in s["rows"]:
+            r.update(liga=lg_cat.name(r["league"]), od=sig.play_from(r["p_now"]),
+                     dzien=f"{pd.Timestamp(r['start'], unit='s', tz='UTC').tz_convert(config.TZ):%d.%m %H:%M}")
+        return render_template("live_log.html", title="LIVE: dziennik sygnałów", league=league_arg(), s=s, msg=msg, watch=watch["stan"],
+                               telegram=telegram_on(), pmin=config.LIVE_PMIN, kmin=config.LIVE_KURS), code
+
+    @app.get("/live/dziennik")
+    def live_log():
+        return log_page()
+
+    @app.post("/live/kurs")
+    def live_odds():
+        same_origin()
+        if not watch["gotowy"]:
+            return log_page("Dziennik jeszcze się wczytuje - spróbuj za chwilę.", 503)
+        d = request.get_json(silent=True) or request.form
+        try:
+            ok = sig.set_kurs(db.connect(config.DB_PATH), str(d.get("id") or ""), d.get("kurs") or "")
+        except ValueError:
+            return (jsonify({"ok": False}), 400) if request.is_json else log_page("Kurs musi być liczbą między 1.01 a 50.", 400)
+        if ok:
+            threading.Thread(target=persist_signals, daemon=True).start()
+        if request.is_json:
+            return jsonify({"ok": ok}), 200 if ok else 404
+        return redirect("/live/dziennik") if ok else log_page("Nie ma takiego sygnału.", 404)
+
+    @app.post("/live/telegram-test")
+    def live_telegram_test():
+        same_origin()
+        if not telegram_on():
+            return log_page("Telegram nie jest ustawiony.", 400)
+        if time.time() - watch["test"] < 60:
+            return log_page("Próbna wiadomość poszła przed chwilą - odczekaj minutę.", 429)
+        watch["test"] = time.time()
+        try:
+            notify.send_telegram("✅ LIVE połączony. Tu przyjdą sygnały „gol do przerwy”.")
+        except Exception as e:  # noqa: BLE001 - bez treści wyjątku (zawiera token)
+            return log_page(f"Telegram odrzucił wiadomość ({type(e).__name__}). Sprawdź token i chat ID oraz czy kliknąłeś Start w swoim bocie.", 502)
+        return log_page("Wysłane - sprawdź Telegram.")
 
     @app.get("/api/live/napor")
     def api_live_pressure():
