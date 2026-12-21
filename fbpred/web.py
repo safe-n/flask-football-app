@@ -870,8 +870,11 @@ def create_app() -> Flask:
     @app.get("/api/live")
     def api_live():
         codes = [c for c, _ in league_options() if c in live_mod.SLUGS]
-        items, notes = [], []
+        items, notes, diag = [], [], {}
         for lg, d in feed.get(codes).items():
+            known = {r[0] for r in db.connect(config.DB_PATH).execute("SELECT DISTINCT home FROM matches WHERE league=?", (lg,))} if d["rows"] else set()
+            diag[lg] = {"mecze": len(d["rows"]), "wiek_s": d["age"], "fazy": sorted({r["phase"] for r in d["rows"]}),
+                        "nierozpoznane": [r[k][0] for r in d["rows"] for k in ("home", "away") if not live_mod.team(r[k], known)]}
             if d["error"]:
                 notes.append(f"{lg}: źródło wyników nie odpowiada" + (f", dane sprzed {d['age']} s" if d["rows"] else ""))
             rows = [r for r in d["rows"] if r["phase"] in ("pre", "1h")]
@@ -883,7 +886,7 @@ def create_app() -> Flask:
                 continue
             up = db.load_upcoming(db.connect(config.DB_PATH), lg, since=db.today())
             items += live_mod.build(lg, rows, ready[0], up.to_dict("records"))
-        return jsonify({"mecze": items, "uwagi": notes})
+        return jsonify({"mecze": items, "uwagi": notes, "zrodlo": diag})
 
     @app.get("/profile")
     def profile_page():

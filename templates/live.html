@@ -71,7 +71,7 @@ $('snd').addEventListener('click',function(){var AC=window.AudioContext||window.
 var busy=false;
 function tick(){if(busy||document.visibilityState==='hidden')return;busy=true;
   fetch('/api/live',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(j){data=j;
-    var s='Odświeżono '+new Date().toLocaleTimeString('pl-PL');if(j.uwagi.length)s+=' · '+j.uwagi.join(' · ');$('stat').textContent=s;draw();})
+    var s='Odświeżono '+new Date().toLocaleTimeString('pl-PL');var n=0;for(var l in j.zrodlo)n+=j.zrodlo[l].mecze;s+=' · dziś w źródle: '+n+' mecz(e/y)';if(j.uwagi.length)s+=' · '+j.uwagi.join(' · ');$('stat').textContent=s;draw();})
   .catch(function(){$('stat').textContent='⚠ Brak połączenia – dane mogą być nieaktualne. Ponawiam co 45 s.';}).then(function(){busy=false;});}
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){document.title=document.title.replace(/^🔥 /,'');wake();tick();}});
 tick();setInterval(tick,45000);

@@ -95,6 +95,7 @@ class TestLiveWeb(TestPicksWeb):
         with mock.patch.object(live, "fetch", lambda lg, day: rows if lg == "E0" else []):
             j = self.c.get("/api/live").get_json()
         a, b = j["mecze"]
+        self.assertEqual((j["zrodlo"]["E0"]["mecze"], j["zrodlo"]["E0"]["nierozpoznane"]), (2, ["Nieznany X", "Nieznany Y"]))
         self.assertEqual((a["home"], a["away"]), (m["home"], m["away"]))
         self.assertTrue(0 < a["p_now"] < a["p0"] < 1)
         self.assertIsNone(b["p0"])                                    # nieznane drużyny: brak prognozy zamiast zgadywania
