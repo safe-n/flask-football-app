@@ -1,3 +1,9 @@
+## 0.10.20 - LIVE sprawdzony na relacjach 8 tys. meczów
+- Minuty goli z własnych danych zamiast z literatury (`params/live_ht.json`: `udzial_goli_5min`); stara krzywa zaniżała szansę po 25. minucie o 2-3 pp.
+- Wykres naporu: relacje nazywają drużyny inaczej niż tabela wyników i ok. 17% zdarzeń przepadało (`live.sides`, teraz 0,1%).
+- Napór (strzały, rożne, ostatnie 5/10 min) NIE poprawia prognozy gola do przerwy - zostaje informacją.
+- Badanie: gałąź `badanie-live` (skrypt, zadanie Actions, dane); `master` go nie używa.
+
 ## 0.10.19 - LIVE: dziennik sygnałów i Telegram
 - Strażnik w tle (tylko Render; `LIVE_WATCH=1` wymusza) co 45 s: pierwszy moment, gdy przy 0:0 uczciwy kurs dochodzi do progu
   (`LIVE_PMIN` 0.78, `LIVE_KURS` 1.60), zapisuje w `live_signals` i wysyła na Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`).

@@ -17,8 +17,11 @@ def ev(home, away, hs="0", as_="0", state="in", name="STATUS_FIRST_HALF", period
 class TestMath(unittest.TestCase):
     def test_share_and_remaining(self):
         self.assertEqual(live.share(0), 0)
-        self.assertAlmostEqual(live.share(15), 13.7 / 45, 6)
-        self.assertAlmostEqual(live.share(30), 28.8 / 45, 6)
+        q = live.params()["udzial_goli_5min"]
+        self.assertEqual(len(q), 10)
+        self.assertAlmostEqual(live.share(15), sum(q[:3]) / sum(q), 6)
+        self.assertAlmostEqual(live.share(45), sum(q[:9]) / sum(q), 6)
+        self.assertAlmostEqual(live.share(17.5), (live.share(15) + live.share(20)) / 2, 6)
         self.assertLess(live.share(60), 1)
         c = live.curve(0.8)
         self.assertAlmostEqual(c[0], 0.8)
@@ -94,6 +97,19 @@ def com(*rows):
 
 
 class TestMomentum(unittest.TestCase):
+    def test_commentary_uses_other_names(self):
+        """0.10.20: relacja nazywa drużyny inaczej niż tabela wyników - wcześniej wykres gubił ich zdarzenia."""
+        for h, a, x, y in ((["Werder Bremen", "Bremen"], ["Bayern Munich", "Bayern"], "SV Werder Bremen", "FC Bayern München"),
+                           (["Sporting CP", "Sporting"], ["Braga"], "Sporting Lisbon", "Sporting Braga"),
+                           (["Mainz"], ["FC Cologne", "Cologne"], "1. FSV Mainz 05", "1. FC Köln"),
+                           (["NEC Nijmegen", "NEC"], ["AZ Alkmaar", "AZ"], "N.E.C.", "AZ"),
+                           (["Vitória de Guimarães", "Vitória SC"], ["FC Famalicao"], "Vitoria Guimaraes", "Famalicão")):
+            self.assertEqual(live.sides({x: 9, y: 7}, {"home": h, "away": a}), {x: "home", y: "away"}, (x, y))
+            self.assertEqual(live.sides({y: 9, x: 7}, {"home": a, "away": h}), {x: "away", y: "home"}, (x, y))
+        self.assertEqual(live.sides({"Zupełnie Inna": 1}, {"home": ["Arsenal"], "away": ["Chelsea"]}), {})
+        self.assertEqual(live._who("Corner,  1. FC Köln. Conceded by X."), ["1. FC Köln"])
+        self.assertEqual(live._who("Corner, FC St. Pauli Hamburg. Conceded by X."), ["FC St. Pauli Hamburg"])
+
     def test_events(self):
         j = live.momentum(com(
             ("", "Lineups are announced."), ("3'", "Attempt saved. B Saka (Arsenal) left footed shot."), ("5'", "Corner, Brighton & Hove Albion. Conceded by X."),

@@ -9,11 +9,13 @@ Samo czekanie nie daje przewagi: kurs rośnie, bo szansa maleje. Przewaga jest t
 """
 from __future__ import annotations
 
+import difflib
 import json
 import math
 import re
 import threading
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -28,8 +30,8 @@ URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{slug}/scoreboard"
 SLUGS = {"E0": "eng.1", "E1": "eng.2", "D1": "ger.1", "D2": "ger.2", "SP1": "esp.1", "SP2": "esp.2", "I1": "ita.1", "I2": "ita.2",
          "F1": "fra.1", "F2": "fra.2", "N1": "ned.1", "B1": "bel.1", "P1": "por.1", "T1": "tur.1", "G1": "gre.1", "SC0": "sco.1",
          "CL": "uefa.champions"}
-HALF = 47.0                 # 45 min + typowy doliczony czas
-MAX_MIN = 46.0              # w doliczonym czasie nie wiemy, ile zostało - liczymy jak ok. 1 min do końca
+HALF = 49.0                 # 45 min + typowy doliczony czas (średnio 3,5 min)
+MAX_MIN = 48.0              # w doliczonym czasie nie wiemy, ile zostało - liczymy jak ok. 1 min do końca
 FRESH, IDLE, STALE = 40, 300, 180   # s: odświeżanie przy grze / gdy nic nie trwa / po tylu s błędów stare dane znikają
 ALIAS = {"FC Cologne": "FC Koln", "Internazionale": "Inter", "Fortuna Sittard": "For Sittard", "Sporting CP": "Sp Lisbon"}   # ESPN -> baza
 STATS = {"totalShots": "strzały", "shotsOnTarget": "celne", "wonCorners": "rożne"}
@@ -42,14 +44,11 @@ def params() -> dict:
 
 # ------------------------------------------------------------ matematyka
 def share(minute: float) -> float:
-    """F(t): część goli 1. połowy, która pada do minuty t (liniowo wewnątrz kwadransów)."""
-    q = params()["udzial_goli_kwadranse"]
+    """F(t): część goli 1. połowy, która pada do minuty t (co 5 minut, liniowo pomiędzy; reszta w doliczonym czasie)."""
+    q = params()["udzial_goli_5min"]
     s, t = sum(q), min(max(float(minute), 0.0), MAX_MIN)
-    if t <= 15:
-        return q[0] * t / 15 / s
-    if t <= 30:
-        return (q[0] + q[1] * (t - 15) / 15) / s
-    return (q[0] + q[1] + q[2] * (t - 30) / (HALF - 30)) / s
+    i = min(int(t // 5), 9)
+    return (sum(q[:i]) + q[i] * (t - 5 * i) / (5 if i < 9 else HALF - 45)) / s
 
 
 def _logit(p: float) -> float:
@@ -235,6 +234,51 @@ EVENTS = [(re.compile(p, re.I), w, m) for p, w, m in (
     (r"yellow card", 0.0, "yellow"), (r"wins a free kick (in the attacking half|on the (left|right) wing)", 0.7, None))]
 
 
+# relacja używa innych nazw niż tabela wyników (Bayern Munich / FC Bayern München); te są mylące nawet dla podobieństwa napisów
+TALE = {"sporting braga": "braga", "vitoria guimaraes": "vitoria sc", "sporting lisbon": "sporting cp"}
+
+
+def _squash(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode().lower()
+    s = " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
+    s = TALE.get(s, s)
+    return "".join(t for t in s.split() if t not in ("fc", "sc", "sv", "cd", "cf", "ac", "vfl", "1", "de") and not t.isdigit()) or s.replace(" ", "")
+
+
+def sides(found: dict[str, int], nm: dict[str, list[str]]) -> dict[str, str]:
+    """{nazwa z relacji: home|away}. Mecz ma dwie drużyny, więc dwie najczęstsze nazwy przypisujemy łącznie (lepsza z dwóch par)."""
+    out = {x: s for x in found for s in ("home", "away") if x in nm.get(s, [])}
+    if set(nm) != {"home", "away"}:
+        return out
+
+    def score(x, side):
+        a = _squash(x)
+        return max((1.0 if a == b else 0.9 if min(len(a), len(b)) > 2 and (a in b or b in a) else difflib.SequenceMatcher(None, a, b).ratio())
+                   for b in map(_squash, nm[side]))
+    rest = sorted((x for x in found if x not in out), key=lambda x: -found[x])
+    top = sorted(found, key=lambda x: -found[x])[:2]
+    if len(top) == 2 and any(x in rest for x in top):
+        a, b = top
+        d = score(a, "home") + score(b, "away") - score(a, "away") - score(b, "home")
+        known = out.get(a) or {"home": "away", "away": "home"}.get(out.get(b))
+        if known or abs(d) > 0.15:
+            ha = known or ("home" if d > 0 else "away")
+            out.update({a: ha, b: "away" if ha == "home" else "home"})
+    for x in rest:
+        if x not in out:
+            h, w = score(x, "home"), score(x, "away")
+            if max(h, w) >= 0.6 and abs(h - w) > 0.15:
+                out[x] = "home" if h > w else "away"
+    return out
+
+
+def _who(text: str) -> list[str]:
+    """Nazwy drużyn w opisie: po „Corner,” / „Own Goal by X,” albo w nawiasie przy zawodniku."""
+    q = (re.search(r"^corner,\s*(.+?)\.\s+conceded", text, re.I) or re.search(r"^corner,\s*(.+?)\.?\s*$", text, re.I)
+         or re.search(r"^own goal by [^,]+,\s*(.+?)\.\s\s*\S.*\d", text, re.I))
+    return [q.group(1).strip()] if q else [x.strip() for x in re.findall(r"\(([^()]+)\)", text)]
+
+
 def momentum(data: dict) -> dict:
     """-> {home: [waga na minutę 0..90], away: [...], znaki: [{m, s, t}], opisy: liczba rozpoznanych zdarzeń}."""
     comp = (((data.get("header") or {}).get("competitions")) or [{}])[0]
@@ -244,6 +288,13 @@ def momentum(data: dict) -> dict:
         nm[c.get("homeAway")] = [str(t[x]) for x in ("displayName", "shortDisplayName", "name", "location", "nickname") if t.get(x)]
     out, marks, n = {"home": [0.0] * 91, "away": [0.0] * 91}, [], 0
     rows = sorted(data.get("commentary") or [], key=lambda x: x.get("sequence") or 0)
+    found: dict[str, int] = {}
+    for c in rows:
+        text = str(c.get("text") or "").strip()
+        if any(rx.search(text) for rx, _, _ in EVENTS):
+            for x in _who(text)[:1]:
+                found[x] = found.get(x, 0) + 1
+    side_of = sides(found, nm)
     for c in rows:
         text = str(c.get("text") or "").strip()
         m = re.match(r"\s*(\d+)", str((c.get("time") or {}).get("displayValue") or ""))
@@ -255,10 +306,7 @@ def momentum(data: dict) -> dict:
         hit = next(((w, k) for rx, w, k in EVENTS if rx.search(text)), None)
         if not hit or not m:
             continue
-        # drużyna: nazwa w nawiasie przy zawodniku albo po „Corner,” / „Own Goal by X, drużyna”
-        q = re.search(r"^corner,\s*(.+?)\.\s", text + " ", re.I) or re.search(r"^own goal by [^,]+,\s*(.+?)\.\s", text + " ", re.I)
-        names_in = [q.group(1)] if q else re.findall(r"\(([^()]+)\)", text)
-        side = next((s for x in names_in for s in ("home", "away") if x.strip() in nm.get(s, [])), None)
+        side = next((side_of[x] for x in _who(text) if x in side_of), None)
         if side is None:
             continue
         if re.match(r"own goal", text, re.I):
