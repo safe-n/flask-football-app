@@ -7,29 +7,31 @@ import pandas as pd, requests
 sys.path.insert(0, ".")
 from fbpred import live
 LG = ["E0", "D1", "SP1", "I1", "F1", "N1", "P1"]; START, END, LIMIT = sys.argv[1], sys.argv[2], int(sys.argv[3])
-S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0 fbpred"
+STAT = Counter(); S = requests.Session(); S.headers["User-Agent"] = "Mozilla/5.0 fbpred"
 KIND = [("var", r"overturned|goal disallowed|no goal"), ("goal", r"^goal!"), ("own", r"^own goal"), ("saved", r"^attempt saved"), ("wood", r"hits the (bar|post|left post|right post)"),
         ("pen", r"^penalty (saved|missed)"), ("miss", r"^attempt missed"), ("block", r"^attempt blocked"), ("corner", r"^corner,"), ("red", r"second yellow|red card"),
         ("yellow", r"yellow card"), ("fkatt", r"wins a free kick in the attacking half"), ("fkwing", r"wins a free kick on the (left|right) wing"), ("offside", r"^offside,"), ("end1", r"^first half ends")]
 KIND = [(k, re.compile(r, re.I)) for k, r in KIND]
 def get(url, **p):
-    for i in range(4):
+    for i in range(3):
         try:
-            r = S.get(url, params=p, timeout=25)
+            r = S.get(url, params=p, timeout=15)
             if r.status_code == 200: return r.json()
-            if r.status_code in (403, 404): return {"_http": r.status_code}
+            if 400 <= r.status_code < 500 and r.status_code != 429: return {"_http": r.status_code}
         except Exception: pass
         time.sleep(2 * (i + 1))
     return {"_http": 0}
 def events(lg):
-    out = {}
-    for a in pd.date_range(START, END, freq="14D"):
-        b = min(a + pd.Timedelta(days=13), pd.Timestamp(END))
-        j = get(live.URL.format(slug=live.SLUGS[lg]), dates=f"{a:%Y%m%d}-{b:%Y%m%d}", limit=300)
+    d = pd.concat([pd.read_csv(f, usecols=["date"]) for f in Path("history").glob(f"{lg}_20*.csv")]).date.astype(str).str[:10].unique()
+    days = sorted(x.replace("-", "") for x in d if START <= x <= END)
+    if LIMIT: days = days[:: max(1, len(days) // LIMIT)][:LIMIT]
+    def day(x):
+        j = get(live.URL.format(slug=live.SLUGS[lg]), dates=x); STAT[j.get("_http", 200)] += 1; o = {}
         for e in j.get("events") or []:
             c = (e.get("competitions") or [{}])[0]
-            if ((c.get("status") or {}).get("type") or {}).get("completed"): out[str(e["id"])] = e["date"]
-    return out
+            if (((c.get("status") or e.get("status") or {}).get("type")) or {}).get("completed"): o[str(e["id"])] = e["date"]
+        return o
+    with ThreadPoolExecutor(5) as ex: return {k: v for o in ex.map(day, days) for k, v in o.items()}
 def one(a):
     lg, i, date = a; time.sleep(.2)
     j = get(live.SUMMARY.format(slug=live.SLUGS[lg]), event=i)
@@ -57,7 +59,9 @@ if __name__ == "__main__":
         e = sorted(events(lg).items(), key=lambda x: x[1]); print(lg, "meczów", len(e), flush=True)
         if LIMIT: e = e[:: max(1, len(e) // LIMIT)][:LIMIT]
         todo += [(lg, i, d) for i, d in e]
+    print("dni", dict(STAT), "do pobrania", len(todo), flush=True); t0 = time.time()
     with ThreadPoolExecutor(5) as ex: res = list(ex.map(one, todo))
+    print("czas", round(time.time() - t0), "s", flush=True)
     Path("badanie/dane.json.gz").write_bytes(gzip.compress(json.dumps(res, ensure_ascii=False).encode()))
     ok = [r for r in res if "err" not in r]; print("pobrane", len(ok), "błędy", Counter(r.get("err") for r in res if "err" in r))
     print("z relacją", sum(r["n"] > 20 for r in ok), "zdarzenia bez drużyny", sum(r["un"] for r in ok), "z", sum(len(r["ev"]) for r in ok))
