@@ -50,7 +50,8 @@ def one(a):
         q = re.search(r"^(?:corner|offside),\s*(.+?)\.\s", tx + " ", re.I) or re.search(r"^own goal by [^,]+,\s*(.+?)\.\s", tx + " ", re.I)
         ns = [q.group(1)] if q else re.findall(r"\(([^()]+)\)", tx)
         sd = next((s[0] for x in ns for s in ("home", "away") if x.strip() in nm.get(s, [])), "")
-        if not sd and k not in ("end1", "var"): un += 1
+        if not sd: sd = "?" + "|".join(ns)[:80] if ns else ""
+        if (not sd or sd[0] == "?") and k not in ("end1", "var"): un += 1
         ev.append([t, sd, k])
     row.update(ev=ev, un=un, n=len(com)); return row
 if __name__ == "__main__":
