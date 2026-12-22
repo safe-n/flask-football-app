@@ -1,0 +1,20 @@
+name: badanie-live
+on:
+  push:
+    branches: [badanie-live]
+    paths: ["badanie/zakres.txt"]
+permissions:
+  contents: write
+jobs:
+  zbierz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements.txt
+      - run: python badanie/zbierz.py $(cat badanie/zakres.txt)
+      - run: |
+          git config user.name fbpred-bot; git config user.email fbpred-bot@users.noreply.github.com
+          git add -f badanie/dane.json.gz && git commit -q -m "badanie: dane [skip ci]" && git push -q
