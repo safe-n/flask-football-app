@@ -1,0 +1,30 @@
+{# Lista meczów jednej ligi: strona Mecze i paski w „Wszystkie ligi”. Wszystkie dane widoczne od razu, bez rozwijania. #}
+{% macro st(s) %}{% if s %}<i class="st {{ s.ocena }}" title="{{ s.tip }}">{{ s.znak }}</i>{% endif %}{% endmacro %}
+{% macro tile(t) %}{% if t %}<div class="b {{ t.cls }}{% if t.leg %} pk{{ ' on' if t.on }}{% endif %}"{% if t.leg %} data-pick="{{ t.leg }}" role="button" tabindex="0"{% endif %} title="{% if t.flipped_from %}Odwrócone z {{ t.flipped_from }} (mało prawdopodobny Over) · {% endif %}{{ t.d_txt }} względem średniej ligi{% if t.st %} · {{ t.st.tip }}{% endif %}{% if t.leg %} · {{ 'kliknij, aby usunąć z Moich typów' if t.on else 'kliknij, aby dodać do Moich typów' }}{% endif %}">{{ t.label }}{{ st(t.st) }}<b>{{ t.txt }}</b><small>{{ t.base_txt }}{% if t.short %} ({{ t.short }}){% endif %}</small></div>{% endif %}{% endmacro %}
+{% for day, group in items|groupby('when.day') %}<section data-day="{{ day }}"><h2>{{ day|dzien }}</h2>
+{% for it in group %}{% set p = it.p %}{% set x = p['1x2_blend'] or p['1x2'] %}{% set T = it.tiles %}
+<article class="card">
+  <a class="mx" href="/match?league={{ league }}&home={{ p.home|urlencode }}&away={{ p.away|urlencode }}&referee={{ (p.referee or '')|urlencode }}&date={{ it.row.date.strftime('%Y-%m-%d') }}">{{ crest(p.home, 28) }}<span>{{ p.home }} – {{ p.away }}</span>{{ crest(p.away, 28) }}</a>
+  <div class="m"><b>{{ it.when.label }}</b>{% if it.when.badge %}<span class="chip {{ {'live':'live','soon':'soon','done':'done','today':'soon','past':'done'}.get(it.when.status, '') }}">{{ it.when.badge }}</span>{% endif %} · xG {{ p.xg.home }}–{{ p.xg.away }}{% if p.referee %} · sędzia {{ p.referee }}{% endif %}</div>
+  {% if p.rest and (p.rest.home_short or p.rest.away_short) %}<div class="pick" title="Mecze po takim tygodniu bywają mniej przewidywalne">⚠ krótka przerwa: {% if p.rest.home_short %}{{ p.home }} {{ p.rest.home_days }} dni{% if p.rest.home_tag == 'CL' %} (LM){% endif %}{% endif %}{% if p.rest.home_short and p.rest.away_short %}, {% endif %}{% if p.rest.away_short %}{{ p.away }} {{ p.rest.away_days }} dni{% if p.rest.away_tag == 'CL' %} (LM){% endif %}{% endif %}</div>{% endif %}
+  <div class="row x12">{% for t in it.x12 %}<div class="b pk {{ 'hl' if t.fav }} {{ 'on' if t.on }}" data-pick="{{ t.leg }}" role="button" tabindex="0" title="{{ 'Zapisany w Moich typach - kliknij, aby usunąć' if t.on else 'Kliknij, aby dodać do Moich typów' }}">{{ t.k }}{{ st(t.st) }}<b>{{ '%.0f'|format(t.p*100) }}%</b></div>{% endfor %}</div>
+  <div class="seg" aria-hidden="true"><i style="flex:{{ x['1'] }}"></i><i style="flex:{{ x['X'] }}"></i><i style="flex:{{ x['2'] }}"></i></div>
+  {% if p['1x2_blend'] %}<div class="m">miks model+rynek · rynek: {{ '%.0f'|format(p.market_1x2['1']*100) }}/{{ '%.0f'|format(p.market_1x2['X']*100) }}/{{ '%.0f'|format(p.market_1x2['2']*100) }}%</div>{% endif %}
+  <div class="row">{{ tile(T.over25) }}{{ tile(T.btts) }}{{ tile(T.draw_ht) }}{{ tile(T.draw_2h) }}</div>
+  <div class="row">{{ tile(T.draw_either_half) }}{{ tile(T.draw_ht_or_ft) }}{{ tile(T.draw_ft) }}</div>
+  {% if T.yellow35 or T.corners95 %}<div class="row">{{ tile(T.yellow35) }}{{ tile(T.yellow_mean) }}{{ tile(T.corners95) }}{{ tile(T.corners_mean) }}</div>{% endif %}
+  {% if it.h2h.matches %}<div class="pgrow"><span class="m"><b>H2H</b> (z perspektywy {{ p.home }}):</span>
+    {% for f in it.h2h.matches %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.score }}</span>{% endfor %}
+    <span class="m">bilans w bazie: {{ it.h2h.w }}W {{ it.h2h.d }}R {{ it.h2h.l }}P</span></div>
+  {% else %}<div class="pgrow"><span class="m"><b>H2H</b>: brak spotkań w bazie</span></div>{% endif %}
+  {% if it.h2h_flag %}<div class="pick">⚑ {{ it.h2h_flag }}</div>{% endif %}
+  {% if it.h2h_trend %}<div class="pick" title="Tylko informacja: test na ~12 700 meczach pokazał, że dokładanie H2H nie poprawia prognoz - model już to uwzględnia w sile drużyn.">ℹ {{ it.h2h_trend }}</div>{% endif %}
+  <div class="pgrow"><span class="fg"><span class="m">{{ p.home }}:</span>{% for f in it.form_h.all %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}</span>
+    <span class="fg"><span class="m">u siebie:</span>{% for f in it.form_h.venue %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}</span></div>
+  <div class="pgrow"><span class="fg"><span class="m">{{ p.away }}:</span>{% for f in it.form_a.all %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}</span>
+    <span class="fg"><span class="m">na wyjeździe:</span>{% for f in it.form_a.venue %}<span class="pg {{ f.res }}" title="{{ f.tip }}">{{ f.letter }}</span>{% endfor %}</span></div>
+  {% for k in it.picks %}<div class="pick">⚑ {{ k.rynek }}: kurs {{ k.kurs }}, przewaga {{ '%+.1f'|format(k.edge*100) }}%{% if k.edge > 0.15 %} ⚠ podejrzanie duża - to zwykle błąd modelu{% endif %}</div>{% endfor %}
+</article>
+{% endfor %}</section>
+{% endfor %}
+{% if skipped %}<p class="m">Pominięto {{ skipped }} mecz(e) z wcześniejszych dni - już się odbyły, a wyniki jeszcze nie dotarły ze źródła danych.</p>{% endif %}

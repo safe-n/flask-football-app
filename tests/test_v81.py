@@ -5,6 +5,7 @@ from pathlib import Path
 import pandas as pd
 
 from fbpred import bets, config, db, h2h
+from tests.pagejs import with_js
 
 
 class TestLegWon(unittest.TestCase):
@@ -89,7 +90,7 @@ class TestWeb(unittest.TestCase):
 
     def test_coupon_has_save_button(self):
         from fbpred.web import create_app
-        html = create_app().test_client().get("/coupon?league=E0").get_data(as_text=True)
+        html = with_js(create_app().test_client().get("/coupon?league=E0").get_data(as_text=True))
         self.assertIn("Zapisz w dzienniku zakładów", html)
 
 

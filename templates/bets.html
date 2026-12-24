@@ -24,10 +24,10 @@ Przy kilkudziesięciu zakładach to nadal głównie szum - prawdziwy obraz daje 
     {% if b.profit == b.profit and b.profit is not none %} <span class="{{ 'pos' if b.profit > 0 else 'neg' if b.profit < 0 else '' }}">{{ '%+.2f'|format(b.profit) }} zł</span>{% endif %}</span></div>
   <ul>{% for l in b.legs %}<li>{{ l.mecz }} - {{ l.rynek }}{% if l.kurs %} · kurs {{ '%.2f'|format(l.kurs) }}{% endif %} · szansa wg modelu {{ '%.0f'|format(100*l.p) }}%</li>{% endfor %}</ul>
   <div class="m">{{ b.date }}{% if b.p_model %} · szansa całości wg modelu {{ '%.1f'|format(100*b.p_model) }}% · uczciwy kurs {{ '%.2f'|format(1/b.p_model) }}{% endif %}</div>
-  <div style="margin-top:6px">
+  <div class="acts">
     {% for act, lab in (('won','Wygrany'),('lost','Przegrany'),('void','Zwrot'),('open','W grze')) if act != b.status %}
     <form method="post" action="/bets/{{ b.id }}/{{ act }}?league={{ league }}"><button>{{ lab }}</button></form>{% endfor %}
-    <form method="post" action="/bets/{{ b.id }}/delete?league={{ league }}" onsubmit="return confirm('Usunąć ten zakład?')"><button>Usuń</button></form>
+    <form method="post" action="/bets/{{ b.id }}/delete?league={{ league }}" data-confirm="Usunąć ten zakład?"><button>Usuń</button></form>
   </div>
 </div>
 {% endfor %}

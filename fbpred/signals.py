@@ -137,7 +137,7 @@ def summary(conn) -> dict:
         return {"n": int(m.sum()), "zysk": float((k * w - 1).sum()), "roi": float((k * w - 1).mean())} if m.any() else {"n": 0}
     has = s.kurs.notna()
     out = {"n": len(s), "open": int((d.result == "open").sum()), "rows": d.to_dict("records"),
-           "z_kursem": roi(has), "wg_zasady": roi(has & (s.kurs >= (MARGIN / s.p_now).round(2)))}
+           "z_kursem": roi(has), "wg_zasady": roi(has & (s.kurs >= (MARGIN / s.p_now.astype(float)).round(2)))}
     if len(s):
         exp = float(s.p_now.mean())
         out.update(hit=float(win.mean()), exp=exp, band=1.96 * math.sqrt(float((s.p_now * (1 - s.p_now)).sum())) / len(s))

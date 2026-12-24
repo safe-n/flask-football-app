@@ -12,8 +12,8 @@ td.p{text-align:right;font-weight:800;font-size:18px;white-space:nowrap}td.k{tex
 .foot{font-size:11px;color:#666;margin-top:14px}
 @media print{.bar{display:none}body{padding:0;max-width:none}@page{margin:14mm}tr{break-inside:avoid}}
 </style></head><body>
-<div class="bar"><button onclick="window.print()">🖨 Drukuj / zapisz PDF</button><a href="/picks?league={{ league }}">← Moje typy</a></div>
-<h1>⚽ {{ c.title }}</h1>
+<div class="bar"><button onclick="window.print()">Drukuj / zapisz PDF</button><a href="/picks?league={{ league }}">Wróć do Moich typów</a></div>
+<h1>{{ c.title }}</h1>
 <div class="m">{{ c.date }} · {{ c.legs|length }} typ(ów){% if c.note %} · {{ c.note }}{% endif %}</div>
 {% set has_k = c.legs|selectattr('kurs')|list|length > 0 %}
 {% set done = c.legs|rejectattr('status', 'equalto', 'open')|list|length > 0 %}

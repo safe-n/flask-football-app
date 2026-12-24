@@ -1,3 +1,16 @@
+## 0.11.0 - nowy wygląd „Jupitery” (tylko prezentacja, bez zmian w modelu, kursach i zapisie danych)
+- Wygląd przeniesiony z `safe-n/football-saas` (tam 0.12.0). Bez kont i logowania; 1/X/2 na kafelkach liczone jak dotąd (miks model+rynek).
+- Liga wybierana okrągłymi flagami u góry (z liczbą meczów albo LIVE) zamiast listy; ligi z meczami są pierwsze.
+- Mecze: „Wszystkie ligi” (`/?league=ALL`) - ligi jedna pod drugą, każda pod zwijanym paskiem; prognozy dociągają się liga po lidze (`/?league=E0&part=1`).
+  Doszły zakładki dni, tarcze drużyn (skrót nazwy na barwach klubu, nie herby) i pasek szans 1/X/2.
+- Telefon: menu na dole (Mecze, Podpowiedzi, Zestawienie, Moje typy, Więcej), wiersze tabel jako karty; komputer: menu po lewej.
+- Zawsze ciemne kolory (wydruk jasny). Zaznaczony typ: brzoskwiniowy kafelek z ✓; żółta ramka = odwrócony Over.
+- LIVE i Dziennik LIVE w tych samych kolorach; działanie, dźwięk i zapis kursów bez zmian. Tenis zachowuje swój wygląd.
+- CSS i JS w `static/` (adres z numerem wersji), czcionka Figtree (OFL) lokalnie.
+- Poprawka: Podpowiedzi pokazywały „nan” zamiast „–”, gdy brakowało kursu.
+- Poprawka: pusty Dziennik LIVE dawał błąd 500 przy pandas 2 (Python 3.10; testy na `master` były przez to czerwone od 0.10.19).
+- Testy: `tests/test_v110_ui.py`, `tests/pagejs.py` (skrypty czytane z `static/`).
+
 ## 0.10.20 - LIVE sprawdzony na relacjach 8 tys. meczów
 - Minuty goli z własnych danych zamiast z literatury (`params/live_ht.json`: `udzial_goli_5min`); stara krzywa zaniżała szansę po 25. minucie o 2-3 pp.
 - Wykres naporu: relacje nazywają drużyny inaczej niż tabela wyników i ok. 17% zdarzeń przepadało (`live.sides`, teraz 0,1%).

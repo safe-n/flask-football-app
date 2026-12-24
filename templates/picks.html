@@ -8,12 +8,12 @@
 <td>{% if l.n_kurs %}<span class="{{ 'pos' if l.profit > 0 else 'neg' if l.profit < 0 else '' }}">{{ '%+.1f'|format(l.profit) }}</span> <small class="m">({{ l.n_kurs }})</small>{% else %}–{% endif %}</td></tr>{% endfor %}
 </table>{% endmacro %}
 {% macro legrow(r, editable) %}<tr class="{{ r.status }}"><td class="l"><small class="m">{{ r.date[8:10] }}.{{ r.date[5:7] }} · {{ lname(r.league) }}</small><br>{{ r.home }} – {{ r.away }}<br><b>{{ r.label }}</b>{% set s = sila(r.leg, r.grp == 'Zwycięzca – faworyt', r.p) %}{% if s %} <i class="st {{ s.ocena }}" title="{{ s.tip }}">{{ s.znak }}</i>{% endif %}
-{% if r.status == 'open' %}<form class="noprint del" method="post" action="/picks/{{ r.id }}/delete?league={{ league }}" onsubmit='return confirm({{ ("Usunąć typ: " ~ r.home ~ " – " ~ r.away ~ ", " ~ r.label ~ "?")|tojson }})'><button title="usuń typ z kuponu">🗑 usuń</button></form>{% endif %}
-<details class="noprint"><summary class="m">⋯</summary>{% for act, lab in (('hit','✓ wszedł'),('miss','✗ nie wszedł'),('void','zwrot'),('open','w grze')) if act != r.status %}<form method="post" action="/picks/{{ r.id }}/{{ act }}?league={{ league }}"><button title="popraw wynik ręcznie">{{ lab }}</button></form>{% endfor %}</details></td>
+{% if r.status == 'open' %}<br class="noprint"><form class="noprint del" method="post" action="/picks/{{ r.id }}/delete?league={{ league }}" data-confirm="Usunąć typ: {{ r.home }} – {{ r.away }}, {{ r.label }}?"><button title="usuń typ z kuponu">Usuń</button></form>{% endif %}
+<details class="noprint"><summary>Popraw wynik</summary>{% for act, lab in (('hit','✓ wszedł'),('miss','✗ nie wszedł'),('void','zwrot'),('open','w grze')) if act != r.status %}<form method="post" action="/picks/{{ r.id }}/{{ act }}?league={{ league }}"><button title="popraw wynik ręcznie">{{ lab }}</button></form>{% endfor %}</details></td>
 <td class="c"><b>{{ pc(r.p) }}</b>{% if r.ref is not none %}<br><small class="m">odn. {{ pc(r.ref) }}</small>{% endif %}</td>
-<td class="c">{% if editable %}<form method="post" action="/picks/{{ r.id }}/kurs?league={{ league }}"><input name="kurs" inputmode="decimal" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs" onchange="this.form.submit()"></form>{% else %}{{ '%.2f'|format(r.kurs) if r.kurs else '–' }}{% endif %}</td>
+<td class="c">{% if editable %}<form method="post" action="/picks/{{ r.id }}/kurs?league={{ league }}"><input name="kurs" inputmode="decimal" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs" data-autosubmit></form>{% else %}{{ '%.2f'|format(r.kurs) if r.kurs else '–' }}{% endif %}</td>
 <td class="r">{{ {'open':'w grze','hit':'✓','miss':'✗','void':'zwrot'}[r.status] }}</td></tr>{% endmacro %}
-{% macro rada(a, opened) %}{% if a %}<details class="noprint rada"{{ ' open' if opened }}><summary><b>🧭 Doradca kuponu</b>{% if a.warn %} <span class="warn">⚠ kupon wchodzi średnio raz na {{ '%.0f'|format(a.once_in) if a.once_in and a.once_in < 100000 else 'bardzo wiele' }} razy</span>{% endif %}</summary>
+{% macro rada(a, opened) %}{% if a %}<details class="noprint rada"{{ ' open' if opened }}><summary><b>Doradca kuponu</b>{% if a.warn %} <span class="warn">⚠ kupon wchodzi średnio raz na {{ '%.0f'|format(a.once_in) if a.once_in and a.once_in < 100000 else 'bardzo wiele' }} razy</span>{% endif %}</summary>
 <p>Typów: <b>{{ a.n }}</b>. Średnio wejdzie ok. <b>{{ '%.1f'|format(a.exp_hits) }} z {{ a.n }}</b>, ale cały kupon tylko z szansą <b>{{ pc1(a.p_all) }}</b>{% if a.once_in %} (średnio raz na {{ '%.0f'|format(a.once_in) if a.once_in < 100000 else 'ponad 100 tys.' }} kuponów){% endif %}.{% if a.same_match %} <span class="m">Kilka typów z jednego meczu - szansa całości to przybliżenie.</span>{% endif %}</p>
 {% if a.slabe %}<p class="warn">▽ Słabe rynki w swojej lidze ({{ a.slabe|length }}): {% for l in a.slabe %}{{ l.mecz }} - {{ l.label }} <span class="m">({{ l.st.rynek }}: wchodziło {{ pc(l.st.trafnosc) }})</span>{{ ', ' if not loop.last }}{% endfor %}. Te typy warto wyrzucić albo zamienić.</p>{% endif %}
 {% if a.mocne %}<p class="m">⭐ Typy z rynków najpewniejszych w swojej lidze: <b>{{ a.mocne }} z {{ a.n }}</b>.</p>{% endif %}
@@ -26,18 +26,18 @@
 <div class="printonly"><b>Moje typy (piłka nożna)</b> · wydruk {{ now }} · {{ 'ostatnie ' ~ days ~ ' dni' if days != 'all' else 'cały okres' }}{{ ' · ' ~ lname(only) if only else '' }}</div>
 {% if msg %}<div class="card noprint"><b>{{ msg }}</b></div>{% endif %}
 <div class="noprint">
-<p class="m">Kliknij kafelki z procentami w zakładce <a href="/?league={{ league }}">Mecze</a> - trafią do <b>szkicu kuponu</b> poniżej. „Zatwierdź kupon” zapisuje go na stałe (typ usuniesz przyciskiem 🗑, a kurs uzupełnisz - do rozliczenia meczu), a kolejne kliknięcia tworzą nowy szkic. Kursy są opcjonalne: gdy wpiszesz je przy każdym typie, kupon liczy się jako AKO (albo pojedynczy). Po meczach typy rozliczają się same: <b class="ok">zielony = wszedł</b>, <b class="bad">czerwony = nie wszedł</b>. To dziennik trafności bez stawek - pieniądze prowadzisz w „Moich zakładach”.
-{% if not persisted %}<span class="warn"> UWAGA: zapis trwały wyłączony (brak GITHUB_TOKEN/GITHUB_REPO) - typy znikną przy restarcie serwisu.</span>{% endif %}</p>
-<p class="tabs">{% for lab, href in filters.days %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% if filters.only|length > 2 %} · {% for lab, href in filters.only %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% endif %}
- · <a href="#" onclick="window.print();return false">🖨 Drukuj / PDF</a></p>
+<details class="card help"{{ ' open' if not coupons and not draft }}><summary>Jak działają Moje typy</summary><p class="m">Kliknij kafelki z procentami w zakładce <a href="/?league={{ league }}">Mecze</a> - trafią do <b>szkicu kuponu</b> poniżej. „Zatwierdź kupon” zapisuje go na stałe (typ usuniesz przyciskiem „Usuń”, a kurs uzupełnisz - do rozliczenia meczu), a kolejne kliknięcia tworzą nowy szkic. Kursy są opcjonalne: gdy wpiszesz je przy każdym typie, kupon liczy się jako AKO (albo pojedynczy). Po meczach typy rozliczają się same: <b class="ok">zielony = wszedł</b>, <b class="bad">czerwony = nie wszedł</b>. To dziennik trafności bez stawek - pieniądze prowadzisz w „Moich zakładach”.</p></details>
+{% if not persisted %}<p class="warn">UWAGA: zapis trwały wyłączony (brak GITHUB_TOKEN/GITHUB_REPO) - typy znikną przy restarcie serwisu.</p>{% endif %}
+<p class="tabs">{% for lab, href in filters.days %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% if filters.only|length > 2 %}{% for lab, href in filters.only %}<a href="{{ href }}">{{ lab }}</a>{% endfor %}{% endif %}
+<a href="#" data-print>Drukuj / PDF</a></p>
 
-<div class="card cp draft"><div class="hd"><b>📝 Szkic kuponu</b><span class="m">{{ draft|length }} typ(ów){% if draft %} · <a href="/picks/print/szkic?league={{ league }}&auto=1">🖨 Drukuj</a>{% endif %}</span></div>
+<div class="card cp draft"><div class="hd"><b>Szkic kuponu</b><span class="m">{{ draft|length }} typ(ów){% if draft %} · <a href="/picks/print/szkic?league={{ league }}&auto=1">Drukuj</a>{% endif %}</span></div>
 {% if draft %}
 <table class="pt"><tr><th class="l">mecz · typ</th><th>szansa</th><th>kurs</th><th>wynik</th></tr>{% for r in draft %}{{ legrow(r, True) }}{% endfor %}</table>
 <p class="m">{% if d_same %}W szkicu są dwa typy z tego samego meczu - nie są niezależne, więc szansy łącznej nie liczymy (bukmacher zwykle też nie łączy ich w AKO).{% else %}Szansa wszystkich wg modelu: <b>{{ pc1(d_p) }}</b> (uczciwy kurs {{ '%.2f'|format(1/d_p) if d_p and d_p > 0.001 else '–' }}).{% endif %}
 {% if d_odds %}Kurs {{ 'AKO' if draft|length > 1 else '' }} <b>{{ '%.2f'|format(d_odds) }}</b>.{% else %}Bez kompletu kursów - kupon zapisze się jako zestaw typów.{% endif %}</p>
 {{ rada(d_rada, True) }}
-<form method="post" action="/picks/confirm?league={{ league }}" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input name="note" placeholder="notatka (opcjonalnie)" style="flex:1 1 160px;font-size:15px;padding:5px" maxlength="200"><button class="add" style="padding:8px 14px">✅ Zatwierdź kupon</button></form>
+<form method="post" action="/picks/confirm?league={{ league }}" class="acts"><input name="note" placeholder="notatka (opcjonalnie)" aria-label="Notatka" style="flex:1 1 160px" maxlength="200"><button class="cta">Zatwierdź kupon</button></form>
 {% else %}<p class="m">Pusty - kliknij kafelki z procentami w zakładce Mecze.</p>{% endif %}
 </div>
 </div>
@@ -54,17 +54,17 @@
 <h2>Kupony</h2>
 {% if not coupons %}<div class="card"><p class="m">Brak zatwierdzonych kuponów.</p></div>{% endif %}
 {% for c in coupons %}
-<div class="card cp {{ c.status }}" id="kupon{{ c.id }}"><div class="hd"><b>Kupon nr {{ c.id }} · {{ c.kind }}{% if c.odds %} {{ '%.2f'|format(c.odds) }}{% endif %}</b> <a class="noprint" href="/picks/print/{{ c.id }}?league={{ league }}&auto=1">🖨 Drukuj</a>
+<div class="card cp {{ c.status }}" id="kupon{{ c.id }}"><div class="hd"><b>Kupon nr {{ c.id }} · {{ c.kind }}{% if c.odds %} {{ '%.2f'|format(c.odds) }}{% endif %}</b> <a class="noprint" href="/picks/print/{{ c.id }}?league={{ league }}&auto=1">Drukuj</a>
 <span><span class="st {{ c.status }}">{{ {'open':'w grze','won':'wszedł','lost':'nie wszedł','void':'zwrot'}[c.status] }}</span>{% if c.profit is not none %} <span class="{{ 'pos' if c.profit > 0 else 'neg' }}">{{ '%+.2f'|format(c.profit) }} j.</span>{% endif %}</span></div>
 <div class="m">{{ c.date }} · {{ c.n }} typ(ów){% if c.p is not none %} · szansa całości wg modelu {{ pc1(c.p) }}{% else %} · typy z jednego meczu (bez szansy łącznej){% endif %}{% if c.note %} · {{ c.note }}{% endif %}</div>
 <table class="pt">{% for r in c.legs %}{{ legrow(r, False) }}{% endfor %}</table>
 {{ rada(c.rada, False) }}
 {% set open_legs = c.legs|selectattr('status', 'equalto', 'open')|list %}
-{% if open_legs %}<details class="noprint kf"{% if c.legs|rejectattr('kurs')|list and c.status == 'open' %} open{% endif %}><summary><b>✏️ {{ 'Uzupełnij' if c.legs|rejectattr('kurs')|list else 'Popraw' }} kursy</b> <span class="m">(np. przepisane z bukmachera; do rozliczenia typu)</span></summary>
+{% if open_legs %}<details class="noprint kf"{% if c.legs|rejectattr('kurs')|list and c.status == 'open' %} open{% endif %}><summary><b>{{ 'Uzupełnij' if c.legs|rejectattr('kurs')|list else 'Popraw' }} kursy</b> <span class="m">(np. przepisane z bukmachera; do rozliczenia typu)</span></summary>
 <form method="post" action="/picks/coupon/{{ c.id }}/kursy?league={{ league }}">
 <table class="pt">{% for r in open_legs %}<tr><td class="l"><small class="m">{{ loop.index }}.</small> {{ r.home }} – {{ r.away }}<br><b>{{ r.label }}</b> <small class="m">{{ '%.0f'|format(100*r.p) }}%</small></td>
-<td class="c"><input name="kurs_{{ r.id }}" inputmode="decimal" autocomplete="off" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs" style="width:72px;font-size:16px;padding:6px"></td></tr>{% endfor %}</table>
-<button class="add" style="padding:8px 14px;margin-top:6px">💾 Zapisz kursy</button></form></details>{% endif %}
+<td class="c"><input name="kurs_{{ r.id }}" inputmode="decimal" autocomplete="off" value="{{ '%.2f'|format(r.kurs) if r.kurs else '' }}" placeholder="kurs"></td></tr>{% endfor %}</table>
+<button class="cta">Zapisz kursy</button></form></details>{% endif %}
 </div>
 {% endfor %}
 

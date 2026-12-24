@@ -31,6 +31,10 @@ def name(code: str) -> str:
     return CATALOG[code][0] if code in CATALOG else code
 
 
+def country(code: str) -> str:
+    return CATALOG[code][1] if code in CATALOG else ""
+
+
 def label(code: str) -> str:
     return f"{code} · {CATALOG[code][0]}" if code in CATALOG else code
 

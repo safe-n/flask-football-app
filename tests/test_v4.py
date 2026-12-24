@@ -232,7 +232,7 @@ class TestStatsAndWeb(Env):
         for needle in ("Żółte kartki", "Rzuty rożne", "Połowy", "Handicap gospodarzy", "Arsenal – Chelsea"):
             self.assertIn(needle, page)
         self.assertEqual(c.get("/match?league=E0&home=Nikt&away=Chelsea").status_code, 404)
-        self.assertIn("E0 · Premier League", c.get("/stats?league=E0").data.decode())
+        self.assertIn("<b>Premier League</b>", c.get("/stats?league=E0").data.decode())
 
     def test_strengths_page_lists_only_active_teams(self):
         old = [dict(r, fixture_id=900000 + i, season=2019, date="2019-09-01", home="Norwich", away="Watford", hg=1, ag=0)

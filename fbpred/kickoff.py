@@ -39,3 +39,15 @@ def when(kickoff, day, now=None) -> dict:
         status, badge = "done", "zakończony?"
     return {"day": f"{loc:%Y-%m-%d}", "label": f"{DNI[loc.weekday()]} {loc:%d.%m} {loc:%H:%M}", "time": f"{loc:%H:%M}",
             "status": status, "badge": badge, "sort": t}
+
+
+DNI_PELNE = ("Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela")
+MIESIACE = ("stycznia", "lutego", "marca", "kwietnia", "maja", "czerwca", "lipca", "sierpnia", "września", "października", "listopada", "grudnia")
+
+
+def day_name(day: str, short: bool = False) -> str:
+    """„2026-12-22” -> „Wtorek, 22 grudnia” albo krótko „Wt 22.12”."""
+    d = pd.Timestamp(str(day)[:10])
+    if short:
+        return f"{DNI[d.weekday()].capitalize()} {d:%d.%m}"
+    return f"{DNI_PELNE[d.weekday()]}, {d.day} {MIESIACE[d.month - 1]}"

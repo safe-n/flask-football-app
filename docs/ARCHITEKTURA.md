@@ -24,7 +24,7 @@
 | Ścieżka | Zawartość | Właściciel |
 |---|---|---|
 | `fbpred/` | pakiet piłki (poniżej) | wątek piłki |
-| `templates/` | szablony Jinja: `base.html` (CSS + skrypt koszyka i kafelków w `<head>`), `picks.html` (Moje typy), `page.html` (bloki p/h/tabs/html/t), `index.html` (Mecze), `match.html`, `suggest.html`, `coupon.html`, `bets.html` | piłka |
+| `templates/` | szablony Jinja: `base.html` (nagłówek i menu; CSS i JS od 0.11.0 w `static/`: `app.css`, `app.js`, `coupon.js`), `picks.html` (Moje typy), `page.html` (bloki p/h/tabs/html/t), `index.html` (Mecze; `?league=ALL` = paski lig), `_mecze.html` (karty meczów jednej ligi, też `?part=1`), `match.html`, `suggest.html`, `coupon.html`, `bets.html` | piłka |
 | `history/` | `LIGA_ROK.csv` – zakończone mecze (prawda), `odds/` – archiwum kursów przedmeczowych, `UPDATES.log` | piłka |
 | `params/` | `params_LIGA.json` – strojone parametry (ridge, xi, blend_w, shot_weight) | piłka |
 | `ledger/` | `predictions.csv`, `REPORT.md` – zapis codziennej akcji | piłka |
@@ -83,7 +83,7 @@ API/eksport: `/api/coupon`, `/api/predict`, `/api/bets` (POST), `/bets/<id>/<akc
 `/export/recent.pdf`, `/export/journal.pdf`, `/export/coupon.pdf`, `/healthz` (zawsze 200 JSON, gdy proces żyje).
 
 Wzorce interfejsu: kafelki z średnią ligi i kolorami, chipy H2H/formy (W/R/P), pasek formy modelu (✓/✗), wykres trafności rynków (CSS),
-koszyk w `localStorage` z żywym AKO, PDF (reportlab + DejaVu w `fbpred/fonts/`, polskie znaki), tryb jasny/ciemny, układ na 390 px.
+koszyk w `localStorage` z żywym AKO, PDF (reportlab + DejaVu w `fbpred/fonts/`, polskie znaki), jeden ciemny wygląd (wydruk jasny), układ na 390 px.
 
 ## 7. CLI (`python -m fbpred …`)
 

@@ -1,21 +1,23 @@
 {% extends "base.html" %}
 {% block body %}
-<form method="get" class="card">
+{% macro formularz() %}<form method="get" class="card">
   <input type="hidden" name="league" value="{{ league }}">
-  <select name="home">{% for t in teams %}<option {{ 'selected' if t == home }}>{{ t }}</option>{% endfor %}</select> –
-  <select name="away">{% for t in teams %}<option {{ 'selected' if t == away }}>{{ t }}</option>{% endfor %}</select><br><br>
-  <select name="referee"><option value="">(sędzia: dowolny)</option>{% for r in referees %}<option {{ 'selected' if r == referee }}>{{ r }}</option>{% endfor %}</select>
-  <br><br><label class="m">Data meczu (liczy dni odpoczynku): <input type="date" name="date" value="{{ date }}"></label><br><br>
-  <label class="m">Korekta xG gospodarzy ×
-    <select name="adj_h">{% for o in adj_opts %}<option {{ 'selected' if o == adj_h }}>{{ o }}</option>{% endfor %}</select></label>
-  <label class="m">gości ×
-    <select name="adj_a">{% for o in adj_opts %}<option {{ 'selected' if o == adj_a }}>{{ o }}</option>{% endfor %}</select></label>
-  <span class="m">(Twoja wiedza: kontuzje, pauzy za kartki, rotacja po pucharach)</span><br><br>
-  <button>Pokaż prognozę</button>
+  <div class="form">
+    <label>Gospodarz<select name="home">{% for t in teams %}<option {{ 'selected' if t == home }}>{{ t }}</option>{% endfor %}</select></label>
+    <label>Gość<select name="away">{% for t in teams %}<option {{ 'selected' if t == away }}>{{ t }}</option>{% endfor %}</select></label>
+    <label>Sędzia<select name="referee"><option value="">dowolny</option>{% for r in referees %}<option {{ 'selected' if r == referee }}>{{ r }}</option>{% endfor %}</select></label>
+    <label title="Liczy dni odpoczynku">Data meczu<input type="date" name="date" value="{{ date }}"></label>
+    <label>Korekta xG gospodarzy ×<select name="adj_h">{% for o in adj_opts %}<option {{ 'selected' if o == adj_h }}>{{ o }}</option>{% endfor %}</select></label>
+    <label>Korekta xG gości ×<select name="adj_a">{% for o in adj_opts %}<option {{ 'selected' if o == adj_a }}>{{ o }}</option>{% endfor %}</select></label>
+  </div>
+  <p class="m">Data liczy dni odpoczynku. Korekta to Twoja wiedza: kontuzje, pauzy za kartki, rotacja po pucharach.</p>
+  <button class="cta">Pokaż prognozę</button>
 </form>
+{% endmacro %}
+{% if not head %}{{ formularz() }}{% endif %}
 {% if head %}
-<div class="card"><div class="t">{{ head.title }}</div><div class="m">{{ head.sub }}</div>
-  <div class="row">{% for k, v in head.x12 %}<div class="b">{{ k }}<b>{{ v }}</b></div>{% endfor %}</div></div>
+<div class="card" role="group" aria-label="{{ head.title }}"><div class="mx"><span><span class="tm fav">{{ crest(home) }}{{ home }}</span><span class="tm fav">{{ crest(away) }}{{ away }}</span></span></div><div class="m">{{ head.sub }}</div>
+  {% set top_p = head.x12|map(attribute=1)|map('replace', '%', '')|map('int')|max %}<div class="row x12">{% for k, v in head.x12 %}<div class="b{{ ' hl' if v == top_p ~ '%' }}">{{ k }}<b>{{ v }}</b></div>{% endfor %}</div></div>
 <div class="grid">
 {% for title, rows in sections %}
   <div class="card"><div class="t">{{ title }}</div><table>{% for k, v in rows %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div>
@@ -23,7 +25,7 @@
 </div>
 {% for note in notes %}<p class="m">{{ note }}</p>{% endfor %}
 {% if avail %}
-<div class="card"><div class="t">Dostępność zawodników <span class="m">(API-Football, informacyjnie - nie zmienia prognozy; użyj korekty xG powyżej)</span></div>
+<div class="card"><div class="t">Dostępność zawodników <span class="m">(API-Football, informacyjnie - nie zmienia prognozy; użyj korekty xG poniżej)</span></div>
 {% if avail.ok %}<div class="grid">
 {% for side, name in [('home', head.title.split(' – ')[0]), ('away', head.title.split(' – ')[1])] %}
   <div><div class="t">{{ name }}</div>
@@ -33,14 +35,15 @@
 {% endfor %}</div>
 {% if not avail.sklady %}<p class="m"><a href="{{ avail_link }}">Pokaż składy (1 zapytanie do API, dostępne ok. godziny przed meczem)</a></p>{% endif %}
 {% endif %}
-{% for u in avail.uwagi %}<p class="warn" style="font-size:12px">{{ u }}</p>{% endfor %}
+{% for u in avail.uwagi %}<p class="warn">{{ u }}</p>{% endfor %}
 <p class="small">Zapytań dziś (kontuzje/składy): {{ avail.limit_dzis }}.</p></div>
 {% endif %}
 {% if addable %}
 <div class="card"><div class="t">Dodaj do zestawienia</div>
-<table><tr><th>rynek</th><th>szansa</th><th>fair</th><th>kurs</th><th></th></tr>
+<table class="stack"><tr><th>rynek</th><th>szansa</th><th>fair</th><th>kurs</th><th></th></tr>
 {% for r in addable %}<tr><td>{{ r.group }}: {{ r.label }}</td><td>{{ '%.0f'|format(r.p) }}%</td><td>{{ '%.2f'|format(r.fair) }}</td><td>{{ r.odds if r.odds else '–' }}</td>
 <td><button class="add" data-id="{{ r.id }}">＋</button></td></tr>{% endfor %}</table></div>
 {% elif head %}<p class="m">Aby dodawać typy do zestawienia, otwórz mecz z listy Mecze (link niesie datę meczu).</p>{% endif %}
+<details class="card help"><summary>Zmień mecz lub korektę xG</summary>{{ formularz()|replace('class="card"', '')|safe }}</details>
 {% endif %}
 {% endblock %}

@@ -91,7 +91,7 @@ class TestPages(unittest.TestCase):
             import time
             time.sleep(0.5)
         self.assertRegex(html, r"\d\d\.\d\d 1[0-9]:30")                  # godzina lokalna w nagłówku meczu
-        self.assertIn("<h2>" + tom + "</h2>", html)
+        self.assertIn(f'<section data-day="{tom}">', html)
 
 
 if __name__ == "__main__":

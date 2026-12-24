@@ -48,12 +48,12 @@ class TestAdviseWeb(TestPicksWeb):
         for i, m in enumerate(self.up[:3]):
             picks.add(self.conn, bm.leg_id("E0", self.tom, m["home"], m["away"], "1"), "1 – gospodarz wygra", 0.6 + i / 20, fav=True)
         page = self.c.get("/picks?league=E0").get_data(as_text=True)
-        self.assertIn("🧭 Doradca kuponu", page)
+        self.assertIn("Doradca kuponu", page)
         self.assertIn("Najbardziej obniżają szansę", page)
         self.assertIn("Twoja skuteczność", page)
         picks.confirm(self.conn)
         page = self.c.get("/picks?league=E0").get_data(as_text=True)
-        self.assertEqual(page.count("🧭 Doradca kuponu"), 1)                           # zatwierdzony kupon w grze
+        self.assertEqual(page.count("Doradca kuponu"), 1)                           # zatwierdzony kupon w grze
 
 
 if __name__ == "__main__":
