@@ -8,6 +8,7 @@
 - LIVE i Dziennik LIVE w tych samych kolorach; działanie, dźwięk i zapis kursów bez zmian. Tenis zachowuje swój wygląd.
 - CSS i JS w `static/` (adres z numerem wersji), czcionka Figtree (OFL) lokalnie.
 - Poprawka: Podpowiedzi pokazywały „nan” zamiast „–”, gdy brakowało kursu.
+- Poprawka: pusty Dziennik LIVE dawał błąd 500 przy pandas 2 (Python 3.10; testy na `master` były przez to czerwone od 0.10.19).
 - Testy: `tests/test_v110_ui.py`, `tests/pagejs.py` (skrypty czytane z `static/`).
 
 ## 0.10.20 - LIVE sprawdzony na relacjach 8 tys. meczów
