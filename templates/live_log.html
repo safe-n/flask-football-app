@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block ligi %}{% endblock %}
 {% block body %}
 <p class="m"><a href="/live">← LIVE</a> · Sygnał zapisuje się raz na mecz, gdy szansa przed meczem jest ≥ {{ '%.0f'|format(pmin*100) }}%, a uczciwy kurs doszedł do {{ '%.2f'|format(kmin) }}.</p>
 {% if msg %}<p class="card">{{ msg }}</p>{% endif %}
 <div class="card"><b>Strażnik:</b> {{ watch }}<br><b>Telegram:</b> {% if telegram %}ustawiony
-<form method="post" action="/live/telegram-test" style="display:inline"><button>Wyślij próbną wiadomość</button></form>{% else %}nieustawiony (w Renderze brakuje TELEGRAM_BOT_TOKEN lub TELEGRAM_CHAT_ID){% endif %}</div>
+<form method="post" action="/live/telegram-test" class="acts"><button>Wyślij próbną wiadomość</button></form>{% else %}nieustawiony (w Renderze brakuje TELEGRAM_BOT_TOKEN lub TELEGRAM_CHAT_ID){% endif %}</div>
 {% if s.n %}<div class="card">
 <div class="row"><div class="b">sygnały<b>{{ s.n }}</b></div><div class="b">gol do przerwy<b>{{ '%.0f'|format(s.hit*100) }}%</b></div><div class="b">model mówił<b>{{ '%.0f'|format(s.exp*100) }}%</b></div></div>
 <p class="m">{% if s.n < 50 %}Mała próba: przy {{ s.n }} sygnałach sam przypadek daje różnicę do ±{{ '%.0f'|format(s.band*100) }} pp.{% elif (s.hit - s.exp)|abs <= s.band %}Różnica mieści się w przypadku (±{{ '%.0f'|format(s.band*100) }} pp).{% else %}Różnica jest większa niż przypadek (±{{ '%.0f'|format(s.band*100) }} pp) - model {{ 'zaniża' if s.hit > s.exp else 'zawyża' }} szansę w trakcie meczu.{% endif %}</p>

@@ -154,8 +154,8 @@ class TestLiveWeb(TestPicksWeb):
         self.assertEqual(self.c.get("/api/live/napor?league=XX&id=1").status_code, 404)
         html = self.c.get("/live").get_data(as_text=True)
         self.assertIn("gol do przerwy", html)
-        self.assertNotIn('<select name="league"', html)               # LIVE nie dzieli na ligi (0.10.17)
-        self.assertIn('<select name="league"', self.c.get("/?league=E0").get_data(as_text=True))
+        self.assertNotIn('<nav class="ligi"', html)               # LIVE nie dzieli na ligi (0.10.17)
+        self.assertIn('<nav class="ligi"', self.c.get("/?league=E0").get_data(as_text=True))
 
 
 if __name__ == "__main__":

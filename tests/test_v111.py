@@ -32,15 +32,15 @@ class TestRemoveWeb(TestPicksWeb):
         picks.add(self.conn, bm.leg_id("E0", self.tom, "Nott'm Forest", b["away"], "1"), "1", 0.5)
         picks.add(self.conn, bm.leg_id("E0", self.tom, b["home"], b["away"], "o2.5"), "Over 2.5 goli", 0.6)
         page = self.c.get("/picks?league=E0").get_data(as_text=True)
-        self.assertEqual(page.count("🗑 usuń"), 3)
-        self.assertIn('Nott\\u0027m Forest', page)                  # apostrof nie psuje skryptu
+        self.assertEqual(page.count(">Usuń</button>"), 3)
+        self.assertIn('data-confirm="Usunąć typ: Nott&#39;m Forest', page)   # apostrof nie psuje atrybutu
         cid = picks.confirm(self.conn)
         r = self.c.post("/picks/1/delete?league=E0")
         self.assertIn("Usuni%C4%99to", r.headers["Location"])
         self.assertEqual(len(picks.legs(self.conn)), 2)
         db.upsert_matches(self.conn, [{**b, "status": "FT", **RES}])
-        page = self.c.get("/picks?league=E0").get_data(as_text=True)                   # Over rozliczony -> bez 🗑
-        self.assertEqual(page.count("🗑 usuń"), 1)
+        page = self.c.get("/picks?league=E0").get_data(as_text=True)                   # Over rozliczony -> bez „Usuń”
+        self.assertEqual(page.count(">Usuń</button>"), 1)
         r = self.c.post("/picks/3/delete?league=E0")
         self.assertIn("rozliczony", r.headers["Location"].replace("%20", " ").encode().decode())
         self.assertEqual(self._post(la).status_code, 200)                              # usunięty typ można znów kliknąć

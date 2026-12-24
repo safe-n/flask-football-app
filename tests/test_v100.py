@@ -10,6 +10,7 @@ import pandas as pd
 
 from fbpred import betmarkets as bm, bets, config, db, gh_store, picks
 from fbpred.synthetic import generate
+from tests.pagejs import with_js
 
 RES = dict(hg=2, ag=1, hg_ht=1, ag_ht=1, h_yellow=2, a_yellow=3, h_corners=6, a_corners=5)   # 2:1, do przerwy 1:1
 
@@ -308,4 +309,4 @@ class TestPicksWebBusy(TestPicksWeb):
         self.assertEqual(r.status_code, 503)
         self.assertFalse(r.get_json()["ok"])
         self.assertIn("NIE został zapisany", r.get_json()["blad"])
-        self.assertIn("r.json().catch", self.html)                                          # przeglądarka nie pisze „brak połączenia” przy błędzie serwera
+        self.assertIn("r.json().catch", with_js(self.html))                                          # przeglądarka nie pisze „brak połączenia” przy błędzie serwera

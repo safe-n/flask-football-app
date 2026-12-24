@@ -1,14 +1,14 @@
 # Instrukcja użytkownika – football-predictor
 
 Aplikacja: `https://flask-football-app.onrender.com` (Render) lub kopia lokalna `http://localhost:5000` / przez Tailscale z telefonu.
-Menu u góry: **Mecze · Mecz · Podpowiedzi · Zestawienie · Remisy · Statystyki · Tabela · Siła · Ostatnie · Dziennik · Moje zakłady · Moje typy · Dane · 🎾 Tenis**.
-Wybór ligi – lista lig pod menu. Po uśpieniu serwera (Render Free) pierwsze wejście trwa ok. minuty („Ładowanie danych").
+Menu (telefon: pasek na dole, rzadsze zakładki pod „Więcej”; komputer: po lewej): **Mecze · Mecz · Podpowiedzi · Zestawienie · Remisy · Statystyki · Tabela · Siła · Ostatnie · Dziennik · Moje zakłady · Moje typy · Dane · 🎾 Tenis**.
+Wybór ligi – okrągłe flagi u góry (z liczbą meczów albo LIVE), przesuwane w bok na telefonie. „Wszystkie ligi” na stronie Mecze pokazuje ligi jedna pod drugą, pod paskami, które można zwinąć. Po uśpieniu serwera (Render Free) pierwsze wejście trwa ok. minuty („Ładowanie danych").
 
 ## 1. Mecze (strona główna)
 
 Dla każdego nadchodzącego meczu – karta z:
 - **Godziną i statusem:** „pt 06.11 20:45", plakietka „za 45 min" / „▶ rozpoczęty" / „zakończony?"; mecze pogrupowane po dniach.
-- **Paskiem 1X2** (zielony – gospodarz, szary – remis, czerwony – gość) i **kafelkami**: O2.5, BTTS, remis HT, remis 2H, „HT lub 2H",
+- **Paskiem 1X2** (brzoskwiniowy – gospodarz, szary – remis, niebieski – gość) i **kafelkami**: O2.5, BTTS, remis HT, remis 2H, „HT lub 2H",
   „HT lub FT", remis FT, żółte (O3.5 i średnia), rożne (O9.5 i średnia).
 - Każdy kafelek pokazuje **wartość modelu**, pod nią **średnią ligi** i różnicę w nawiasie, np. `liga 49% (+3)`.
   **Kolor tekstu:** zielony = powyżej średniej ligi, czerwony = poniżej; **ramka** = wyraźne odchylenie (próg domyślnie 8 pp, zmienisz `?hl=…`).
@@ -59,7 +59,7 @@ oczekiwany vs rzeczywisty, kurs „na zero"). Przy kilkudziesięciu zakładach t
 ## 6a. Moje typy (od 0.10.0)
 
 Dziennik **trafności bez stawek** (pieniądze prowadzisz w „Moich zakładach”).
-1. **Mecze:** kliknij kafelek z procentem (1/X/2, O2.5, BTTS, remisy, Żółte O3.5, Rożne O9.5) - dostaje niebieską ramkę i ✓. Drugie kliknięcie usuwa typ.
+1. **Mecze:** kliknij kafelek z procentem (1/X/2, O2.5, BTTS, remisy, Żółte O3.5, Rożne O9.5) - robi się brzoskwiniowy i dostaje ✓. Drugie kliknięcie usuwa typ.
 2. **Moje typy → Szkic kuponu:** typy kliknięte od ostatniego zatwierdzenia, przy każdym szansa modelu, odniesienie (rynek dla 1X2, średnia ligi dla reszty) i pole kursu (opcjonalne).
    Pod spodem szansa wszystkich typów naraz i kurs AKO, gdy każdy typ ma kurs. Dwa typy z jednego meczu nie są niezależne - wtedy szansy łącznej nie liczymy.
 3. **✅ Zatwierdź kupon** zamyka szkic **na stałe** (nie usuniesz typu; kurs uzupełnisz do rozliczenia meczu); kolejne kliknięcia tworzą nowy szkic.

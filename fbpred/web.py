@@ -6,22 +6,40 @@ import os
 import sqlite3
 import threading
 import time
+from urllib.parse import urlencode
 
 import numpy as np
 import pandas as pd
 from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
-from . import ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, live as live_mod, params as prm, profile as prof, recent as recent_mod, recent_vis, notify, signals as sig, stats, strength as strength_mod, suggest as sg
+from . import __version__, crest, ai, avail, bets as bets_mod, picks as picks_mod, betmarkets as bm, kickoff as kick_mod, pdfexport, bootstrap, h2h as h2h_mod, config, db, draws, gh_store, history, ledger, leagues as lg_cat, live as live_mod, params as prm, profile as prof, recent as recent_mod, recent_vis, notify, signals as sig, stats, strength as strength_mod, suggest as sg
 from .betmarkets import GROUPS as BET_GROUPS, book_odds, catalogue, parse_leg
 from .odds import apply_blend, value_picks
 from .simulate import simulate_table
 
 TTL = 3600
+ALL = "ALL"
 BUSY = "Serwer właśnie odświeża dane - typ NIE został zapisany. Spróbuj ponownie za kilkanaście sekund."
 
 
 def _pct(x: float) -> str:
     return f"{100 * x:.0f}%"
+
+
+def table_html(df: pd.DataFrame) -> str:
+    """Tabela pandas jako HTML; kolumny z tekstem (nazwy, daty) wyrównane do lewej, liczby do prawej."""
+    text = {i for i, c in enumerate(df.columns) if not pd.api.types.is_numeric_dtype(df[c])}
+    out, i = [], 0
+    for line in df.to_html(index=False, border=0, na_rep="–", float_format=lambda x: f"{x:.4g}" if abs(x) < 1e4 else f"{x:.0f}").splitlines():
+        tag = line.strip()[:4]
+        if tag.startswith("<tr"):
+            i = 0
+        elif tag in ("<th>", "<td>"):
+            if i in text:
+                line = line.replace(tag, tag[:3] + ' class="l">', 1)
+            i += 1
+        out.append(line)
+    return "\n".join(out)
 
 
 def match_sections(p: dict) -> tuple[dict, list[tuple[str, list]], list[str]]:
@@ -76,7 +94,10 @@ def match_sections(p: dict) -> tuple[dict, list[tuple[str, list]], list[str]]:
 
 
 def create_app() -> Flask:
-    app = Flask(__name__, template_folder=str(config.ROOT / "templates"))
+    app = Flask(__name__, template_folder=str(config.ROOT / "templates"), static_folder=str(config.ROOT / "static"), static_url_path="/static")
+    app.jinja_env.globals["asset"] = lambda f: url_for("static", filename=f, v=__version__)   # nowa wersja = świeży CSS/JS w przeglądarce
+    app.jinja_env.globals["crest"] = crest.svg
+    app.jinja_env.filters["dzien"] = kick_mod.day_name
     app.jinja_env.globals["sila"] = strength_mod.for_leg       # ⭐ / ▽ siła rynku w lidze (0.10.15)
     # Pod gunicornem (Render) NIE dotykamy bazy przy wczytaniu aplikacji - robi to proces stron przy pierwszym zapytaniu.
     lazy = bootstrap.under_preloading_server()
@@ -99,7 +120,8 @@ def create_app() -> Flask:
         return val
 
     def league_arg() -> str:
-        return request.args.get("league", config.DEFAULT_LEAGUE)
+        lg = request.args.get("league", config.DEFAULT_LEAGUE)
+        return config.DEFAULT_LEAGUE if lg == ALL else lg      # „wszystkie” umieją tylko Mecze i Podpowiedzi
 
     def model(league: str):
         def build():
@@ -148,9 +170,33 @@ def create_app() -> Flask:
                 codes.append(c)
         return [(c, lg_cat.label(c)) for c in codes]
 
+    def league_tiles() -> list[dict]:
+        """Kafelki lig u góry strony: nazwa, kraj, ile nadchodzących meczów, ile trwa, w które dni."""
+        now, up = pd.Timestamp.now(tz="UTC"), {}
+        for lg, date, ko in db.connect(config.DB_PATH).execute(
+                "SELECT league, date, kickoff FROM matches WHERE hg IS NULL AND date >= ?", (db.today(),)):
+            up.setdefault(lg, []).append(kick_mod.when(ko, date, now))
+        out = []
+        for code, _ in league_options():
+            w = up.get(code, [])[:40]
+            out.append({"code": code, "name": lg_cat.name(code), "country": lg_cat.country(code), "n": len(w),
+                        "live": sum(x["status"] == "live" for x in w), "days": {x["day"] for x in w}})
+        return sorted(out, key=lambda t: not t["n"])            # ligi z meczami najpierw, reszta bez zmiany kolejności
+
+    def league_href(code: str) -> str:
+        """Ta sama strona dla innej ligi; zostają filtry (rynek, widok, dni), znika wybrany mecz."""
+        keep = {k: v for k, v in request.args.items() if k in ("market", "view", "seasons", "days", "hl", "balance")}
+        name = "leagues" if request.path == "/suggest" else "league"
+        if name == "leagues":
+            keep = [(k, v) for k, v in request.args.items(multi=True) if k not in ("leagues", "league")]
+            return "/suggest?" + urlencode([(name, code), *keep])
+        return request.path + "?" + urlencode({name: code, **keep})
+
+    app.jinja_env.globals.update(league_tiles=league_tiles, league_href=league_href, flag=crest.flag)
+
     def page(title, league, *blocks, refresh=False):
         return render_template("page.html", title=title, league=league, leagues=league_options(), blocks=blocks,
-                               refresh=refresh, fmt=lambda x: f"{x:.4g}" if abs(x) < 1e4 else f"{x:.0f}")
+                               refresh=refresh, tbl=table_html)
 
     @app.errorhandler(503)
     @app.errorhandler(404)
@@ -158,24 +204,12 @@ def create_app() -> Flask:
         return page("Dane niedostępne" if e.code == 404 else "Ładowanie danych", league_arg(),
                     ("p", getattr(e, "description", str(e))), refresh=e.code == 503), e.code
 
-    @app.get("/")
-    def index():
-        league = league_arg()
-        conn = db.connect(config.DB_PATH)
-        if config.AUTO_BOOTSTRAP and bootstrap.count_finished(conn, league) == 0:
-            st = bootstrap.STATUS["state"]
-            if st in ("idle", "loading"):
-                return page("Ładowanie danych", league, ("p", bootstrap.STATUS["message"]), refresh=True), 503
-            if st == "error":
-                return page("Brak danych", league, ("p", bootstrap.STATUS["message"] + " Ponowię próbę za kilka minut.")), 503
+    def match_items(league: str, conn, margin: float):
+        """Karty nadchodzących meczów jednej ligi: (items, średnie ligi, ile meczów pominięto)."""
         all_up = db.load_upcoming(conn, league)
         up = db.load_upcoming(conn, league, since=db.today())
         skipped = len(all_up) - len(up)       # rozegrane, ale bez wyniku w źródle danych - nie pokazujemy jako "nadchodzące"
         items, base = [], {}
-        try:
-            margin = min(max(float(request.args.get("hl", 8)), 1.0), 30.0) / 100
-        except ValueError:
-            margin = 0.08
         if not up.empty:
             P, p, hist_df = model(league)
             base = stats.base_rates(hist_df)
@@ -210,8 +244,32 @@ def create_app() -> Flask:
                         it["tiles"][tname] = dict(f, label=ulab, leg=leg, on=leg in mine,
                                                   st=strength_mod.for_leg(leg, p=specs[uk]["p"]))
         items.sort(key=lambda it: (it["when"]["day"], it["when"]["sort"]))
-        return render_template("index.html", items=items, base=base, margin=margin, league=league, leagues=league_options(), skipped=skipped,
-                               sila_tab=strength_mod.table(league),
+        return items, base, skipped
+
+    @app.get("/")
+    def index():
+        league = league_arg()
+        conn = db.connect(config.DB_PATH)
+        if request.args.get("league") == ALL:                    # wszystkie ligi jedna pod drugą; mecze dociąga app.js, liga po lidze
+            tiles = league_tiles()
+            return render_template("index.html", all=True, items=[], league=league, bars=[t for t in tiles if t["n"]],
+                                   empty=[t["name"] for t in tiles if not t["n"]],
+                                   days=sorted({d for t in tiles for d in t["days"]}), title="Mecze · Wszystkie ligi")
+        if config.AUTO_BOOTSTRAP and bootstrap.count_finished(conn, league) == 0:
+            st = bootstrap.STATUS["state"]
+            if st in ("idle", "loading"):
+                return page("Ładowanie danych", league, ("p", bootstrap.STATUS["message"]), refresh=True), 503
+            if st == "error":
+                return page("Brak danych", league, ("p", bootstrap.STATUS["message"] + " Ponowię próbę za kilka minut.")), 503
+        try:
+            margin = min(max(float(request.args.get("hl", 8)), 1.0), 30.0) / 100
+        except ValueError:
+            margin = 0.08
+        items, base, skipped = match_items(league, conn, margin)
+        if request.args.get("part") == "1":                      # sama lista - dokładana do paska ligi w „Wszystkie ligi”
+            return render_template("_mecze.html", items=items, league=league, skipped=skipped)
+        return render_template("index.html", items=items, base=base, margin=margin, league=league, skipped=skipped,
+                               days=sorted({it["when"]["day"] for it in items}), sila_tab=strength_mod.table(league),
                                title=f"Mecze · {lg_cat.name(league)}")
 
     @app.get("/match")
@@ -332,7 +390,7 @@ def create_app() -> Flask:
         if res.empty:
             return page("Ostatnie mecze", league, ("p", f"Brak rozegranych meczów z ostatnich {days} dni w bazie."))
         tabs = ("tabs", [(f"{d} dni", f"/recent?league={league}&days={d}") for d in (7, 14, 30)]
-                + [("📄 PDF (wszystkie ligi)", f"/export/recent.pdf?days={days}")])
+                + [("PDF (wszystkie ligi)", f"/export/recent.pdf?days={days}")])
         last = str(pd.to_datetime(res["date"]).max())[:10]
         fast = bootstrap.get_diag().get(league, {}).get("wyniki_szybkie", "brak informacji (odświeżanie jeszcze się nie wykonało)")
         return page(f"Ostatnie mecze · {lg_cat.name(league)}", league, tabs,
@@ -362,7 +420,7 @@ def create_app() -> Flask:
                                                   "więc dziennik znika przy każdym restarcie serwisu."))
             return page("Dziennik prognoz", league, diag, ("p", why),
                         ("tabs", [("Zobacz ostatnie mecze (retrospektywa)", f"/recent?league={league}"),
-                                  ("📄 PDF dziennika (wszystkie ligi)", "/export/journal.pdf")]))
+                                  ("PDF dziennika (wszystkie ligi)", "/export/journal.pdf")]))
         hist = db.load_matches(conn, league)
         hist = hist[~hist["fixture_id"].isin(s["fixture_id"])]
         tab, sim = ledger.track_summary(s, base=ledger.league_base_rates(hist))

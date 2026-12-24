@@ -40,6 +40,8 @@ Zmiany w obszarze drugiej rozmowy: tylko gdy właściciel poprosi, a jeśli to k
 - **Tenis – łatka ESPN**: wyniki z ostatnich dni + terminarz bez kursów (feed nieoficjalny, może zniknąć; `TN_ESPN=0` wyłącza).
 
 ## Dziennik zmian (najnowsze na górze)
+- **2026-12-24 · piłka 0.11.0** (wątek piłki, na prośbę właściciela): nowy wygląd przeniesiony z `football-saas`; CSS/JS piłki w nowym katalogu `static/`
+  (adres `/static/…`). Tylko prezentacja. Plików tenisa i wspólnych (`combo.py`, `requirements.txt`) nie ruszano.
 - **2026-12-22 · piłka 0.10.20** (wątek piłki): LIVE - rozkład minut goli z 8013 meczów, naprawa nazw na wykresie naporu; badanie na gałęzi `badanie-live`.
 - **2026-12-22 · piłka 0.10.17-0.10.19** (wątek piłki): LIVE - jedna lista, wykres naporu, dziennik sygnałów (`fbpred/signals.py`, tabela `live_signals`, `ledger/live_signals.csv`) i Telegram; wątek `fbpred-live` tylko na Renderze.
 - **2026-12-21 · piłka 0.10.16** (wątek piłki): strona LIVE - gol do przerwy (`fbpred/live.py`, `templates/live.html`, `params/live_ht.json`), wyniki z ESPN. Poza tym aplikacja zamrożona (rozwój SaaS w osobnym repo).

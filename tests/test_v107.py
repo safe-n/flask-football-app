@@ -3,6 +3,7 @@ import unittest
 
 from fbpred import betmarkets as bm, picks
 from tests.test_v100 import TestPicksWeb, _leg, _mem
+from tests.pagejs import with_js
 
 
 class TestAddCoupon(unittest.TestCase):
@@ -40,7 +41,7 @@ class TestFromCouponWeb(TestPicksWeb):
         rows = self.conn.execute("SELECT key, kurs, coupon, grp FROM picks ORDER BY id").fetchall()
         self.assertEqual([(r[0], r[2]) for r in rows], [("d_either", j["kupon"]), ("1X", j["kupon"])])
         self.assertEqual(rows[0][3], "Remisy w połowach")
-        self.assertIn("Zapisz jako kupon w Moich typach", self.c.get("/coupon?league=E0").get_data(as_text=True))
+        self.assertIn("Zapisz jako kupon w Moich typach", with_js(self.c.get("/coupon?league=E0").get_data(as_text=True)))
         page = self.c.get("/picks?league=E0").get_data(as_text=True)
         self.assertIn(f"Kupon nr {j['kupon']}", page)
         self.assertIn("z Zestawienia", page)
