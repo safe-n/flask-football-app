@@ -2,7 +2,7 @@
 
 ## D1
 
-Rozliczone prognozy: **65**, oczekujące: **0**
+Rozliczone prognozy: **65**, oczekujące: **1**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -42,9 +42,9 @@ Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | brier |
 |---|---|---|---|---|
-| 1X2 | 36 | 1.0356 | 1.0928 | – |
-| Over 2.5 | 36 | 0.6383 | 0.6433 | 0.2231 |
-| BTTS | 36 | 0.6412 | 0.6809 | 0.2245 |
+| 1X2 | 36 | 1.0356 | 1.0927 | – |
+| Over 2.5 | 36 | 0.6383 | 0.6409 | 0.2231 |
+| BTTS | 36 | 0.6412 | 0.6795 | 0.2245 |
 
 Symulacja typów (edge ≥ 3%): zakłady 0, ROI 0.0% _(mała próba = głównie szum)_
 
@@ -84,7 +84,7 @@ Symulacja typów (edge ≥ 3%): zakłady 57, ROI -15.84% _(mała próba = głów
 
 ## N1
 
-Rozliczone prognozy: **66**, oczekujące: **0**
+Rozliczone prognozy: **66**, oczekujące: **1**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -101,24 +101,24 @@ Symulacja typów (edge ≥ 3%): zakłady 37, ROI -10.65% _(mała próba = głów
 
 ## P1
 
-Rozliczone prognozy: **58**, oczekujące: **9**
+Rozliczone prognozy: **61**, oczekujące: **6**
 
 Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | rynek_ll | model_na_tych_samych | brier |
 |---|---|---|---|---|---|---|
-| 1X2 | 58 | 0.8758 | 1.0763 | 0.8886 | 0.8974 | – |
-| Over 2.5 | 58 | 0.6753 | 0.6932 | – | – | 0.2414 |
-| BTTS | 58 | 0.7082 | 0.6983 | – | – | 0.2574 |
-| Remis do przerwy | 58 | 0.6390 | 0.6429 | – | – | 0.2236 |
-| Remis HT lub 2H | 58 | 0.7047 | 0.6972 | – | – | 0.2549 |
-| Remis HT lub FT | 58 | 0.6720 | 0.6988 | – | – | 0.2397 |
+| 1X2 | 61 | 0.8666 | 1.0787 | 0.8743 | 0.8853 | – |
+| Over 2.5 | 61 | 0.6748 | 0.6932 | – | – | 0.2411 |
+| BTTS | 61 | 0.7107 | 0.6985 | – | – | 0.2587 |
+| Remis do przerwy | 61 | 0.6436 | 0.6489 | – | – | 0.2258 |
+| Remis HT lub 2H | 61 | 0.6980 | 0.6944 | – | – | 0.2516 |
+| Remis HT lub FT | 61 | 0.6701 | 0.6979 | – | – | 0.2387 |
 
-Symulacja typów (edge ≥ 3%): zakłady 21, ROI 52.71% _(mała próba = głównie szum)_
+Symulacja typów (edge ≥ 3%): zakłady 23, ROI 39.43% _(mała próba = głównie szum)_
 
 ## SP1
 
-Rozliczone prognozy: **77**, oczekujące: **10**
+Rozliczone prognozy: **77**, oczekujące: **11**
 
 Log-loss na żywo (mniej = lepiej):
 
