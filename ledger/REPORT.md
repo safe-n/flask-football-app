@@ -2,7 +2,7 @@
 
 ## D1
 
-Rozliczone prognozy: **65**, oczekujące: **1**
+Rozliczone prognozy: **65**, oczekujące: **7**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -19,18 +19,18 @@ Symulacja typów (edge ≥ 3%): zakłady 37, ROI -32.27% _(mała próba = głów
 
 ## E0
 
-Rozliczone prognozy: **95**, oczekujące: **30**
+Rozliczone prognozy: **98**, oczekujące: **27**
 
 Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | rynek_ll | model_na_tych_samych | brier |
 |---|---|---|---|---|---|---|
-| 1X2 | 95 | 1.0274 | 1.0904 | 1.0841 | 1.0538 | – |
-| Over 2.5 | 95 | 0.6935 | 0.7001 | – | – | 0.2502 |
-| BTTS | 95 | 0.7157 | 0.6940 | – | – | 0.2610 |
-| Remis do przerwy | 95 | 0.6304 | 0.6354 | – | – | 0.2192 |
-| Remis HT lub 2H | 95 | 0.6624 | 0.6662 | – | – | 0.2348 |
-| Remis HT lub FT | 95 | 0.6932 | 0.6924 | – | – | 0.2500 |
+| 1X2 | 98 | 1.0355 | 1.0976 | 1.0841 | 1.0538 | – |
+| Over 2.5 | 98 | 0.6959 | 0.7012 | – | – | 0.2513 |
+| BTTS | 98 | 0.7150 | 0.6949 | – | – | 0.2607 |
+| Remis do przerwy | 98 | 0.6356 | 0.6402 | – | – | 0.2218 |
+| Remis HT lub 2H | 98 | 0.6633 | 0.6657 | – | – | 0.2352 |
+| Remis HT lub FT | 98 | 0.6939 | 0.6926 | – | – | 0.2504 |
 
 Symulacja typów (edge ≥ 3%): zakłady 33, ROI 37.3% _(mała próba = głównie szum)_
 
@@ -42,9 +42,9 @@ Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | brier |
 |---|---|---|---|---|
-| 1X2 | 36 | 1.0356 | 1.0927 | – |
-| Over 2.5 | 36 | 0.6383 | 0.6409 | 0.2231 |
-| BTTS | 36 | 0.6412 | 0.6795 | 0.2245 |
+| 1X2 | 36 | 1.0356 | 1.0928 | – |
+| Over 2.5 | 36 | 0.6383 | 0.6433 | 0.2231 |
+| BTTS | 36 | 0.6412 | 0.6809 | 0.2245 |
 
 Symulacja typów (edge ≥ 3%): zakłady 0, ROI 0.0% _(mała próba = głównie szum)_
 
@@ -67,7 +67,7 @@ Symulacja typów (edge ≥ 3%): zakłady 37, ROI 4.19% _(mała próba = główni
 
 ## I1
 
-Rozliczone prognozy: **85**, oczekujące: **20**
+Rozliczone prognozy: **85**, oczekujące: **23**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -84,7 +84,7 @@ Symulacja typów (edge ≥ 3%): zakłady 57, ROI -15.84% _(mała próba = głów
 
 ## N1
 
-Rozliczone prognozy: **66**, oczekujące: **1**
+Rozliczone prognozy: **66**, oczekujące: **5**
 
 Log-loss na żywo (mniej = lepiej):
 
@@ -101,24 +101,24 @@ Symulacja typów (edge ≥ 3%): zakłady 37, ROI -10.65% _(mała próba = głów
 
 ## P1
 
-Rozliczone prognozy: **61**, oczekujące: **6**
+Rozliczone prognozy: **63**, oczekujące: **4**
 
 Log-loss na żywo (mniej = lepiej):
 
 | rynek | n | model | baseline | rynek_ll | model_na_tych_samych | brier |
 |---|---|---|---|---|---|---|
-| 1X2 | 61 | 0.8666 | 1.0787 | 0.8743 | 0.8853 | – |
-| Over 2.5 | 61 | 0.6748 | 0.6932 | – | – | 0.2411 |
-| BTTS | 61 | 0.7107 | 0.6985 | – | – | 0.2587 |
-| Remis do przerwy | 61 | 0.6436 | 0.6489 | – | – | 0.2258 |
-| Remis HT lub 2H | 61 | 0.6980 | 0.6944 | – | – | 0.2516 |
-| Remis HT lub FT | 61 | 0.6701 | 0.6979 | – | – | 0.2387 |
+| 1X2 | 63 | 0.8724 | 1.0800 | 0.8743 | 0.8853 | – |
+| Over 2.5 | 63 | 0.6750 | 0.6932 | – | – | 0.2412 |
+| BTTS | 63 | 0.7078 | 0.6992 | – | – | 0.2572 |
+| Remis do przerwy | 63 | 0.6430 | 0.6508 | – | – | 0.2256 |
+| Remis HT lub 2H | 63 | 0.6961 | 0.6953 | – | – | 0.2508 |
+| Remis HT lub FT | 63 | 0.6688 | 0.6978 | – | – | 0.2381 |
 
 Symulacja typów (edge ≥ 3%): zakłady 23, ROI 39.43% _(mała próba = głównie szum)_
 
 ## SP1
 
-Rozliczone prognozy: **77**, oczekujące: **11**
+Rozliczone prognozy: **77**, oczekujące: **14**
 
 Log-loss na żywo (mniej = lepiej):
 
