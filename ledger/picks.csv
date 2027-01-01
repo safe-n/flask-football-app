@@ -117,3 +117,4 @@ id,created_at,leg,league,date,home,away,key,label,grp,p,ref,kurs,status,settled_
 125,2026-12-20T12:25:15+00:00,P1~2026-12-20~Estrela~Maritimo~y3.5,P1,2026-12-20,Estrela,Maritimo,y3.5,Żółte kartki over 3.5,Kartki,0.7946,0.7014925373134329,,miss,2026-12-21T23:23:47+00:00,9.0
 127,2026-12-20T12:25:25+00:00,P1~2026-12-20~Santa Clara~Guimaraes~y3.5,P1,2026-12-20,Santa Clara,Guimaraes,y3.5,Żółte kartki over 3.5,Kartki,0.8546,0.7014925373134329,,hit,2026-12-21T23:23:47+00:00,9.0
 128,2027-01-01T01:01:22+00:00,E0~2027-01-01~Leeds~Everton~d_ht,E0,2027-01-01,Leeds,Everton,d_ht,Remis do przerwy,Remisy w połowach,0.4737,0.36914893617021277,,open,,
+129,2027-01-01T01:01:54+00:00,E0~2027-01-02~Brighton~Man United~o2.5,E0,2027-01-02,Brighton,Man United,o2.5,Over 2.5 goli,Over goli,0.5941,0.548936170212766,,open,,
